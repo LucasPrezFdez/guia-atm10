@@ -27,7 +27,7 @@
         {#each r.entradas.filter(Boolean) as h}<Ranura hueco={h} tam={32} {alPulsar} />{/each}
       </div>
     {/if}
-    <img class="flecha" src="/mc/gui/flecha.png" alt="" />
+    <img class="flecha" src="http://icono.localhost/mc/gui/flecha.png" alt="" />
     <div class="salida">
       {#each r.salidas.filter(Boolean) as h, i}<Ranura hueco={h} tam={i === 0 ? 48 : 32} {alPulsar} />{/each}
     </div>

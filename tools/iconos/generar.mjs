@@ -7,7 +7,7 @@ import { Worker } from 'node:worker_threads';
 import { construirIndice, Recursos } from './lib/recursos.mjs';
 import { prepararEncargos } from './lib/preparar.mjs';
 import { Base } from './lib/base.mjs';
-import { SALIDA } from './lib/rutas.mjs';
+import { INFORME, SALIDA } from './lib/rutas.mjs';
 
 const HILOS = Math.min(6, Math.max(1, Number(process.env.HILOS ?? 6)));
 const destino = process.env.DESTINO ?? SALIDA;
@@ -27,12 +27,16 @@ if (solo.length && !filtro) base.conservar(solo);
 
 const informe = {}, notas = [], avisos = [], mods = new Map();
 const tandas = [];
+let hechos = 0;
 // Tandas con objetos del mismo mod: así cada trabajador aprovecha lo que ya tiene leído
 for (let i = 0; i < encargos.length; i += 120) tandas.push(encargos.slice(i, i + 120));
+const total = tandas.length;
 await Promise.all(Array.from({ length: Math.min(HILOS, tandas.length) }, () => new Promise((bien, mal) => {
   const w = new Worker(new URL('./trabajador.mjs', import.meta.url), { workerData: { indice } });
   const dar = () => { const t = tandas.shift(); if (t) w.postMessage(t); else { w.terminate(); bien(); } };
   w.on('message', ({ salida, fallos }) => {
+    hechos++;
+    if (process.env.ATM10_PROGRESO) console.log(`PROGRESO ${(hechos / total).toFixed(3)}`);
     for (const x of fallos) notas.push(`regla\t${x}`);
     for (const s of salida) {
       const r = informe[s.clave.split('/')[0]] ??= { fiel: 0, alternativa: 0, nada: 0, error: 0, bytes: 0 };
@@ -59,7 +63,7 @@ if (!filtro) {
   if (perdidas.length) avisos.push(`${perdidas.length} claves de la base anterior ya no están: ${Object.entries(por).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([g, n]) => `${g} ${n}`).join(', ')}`);
 }
 await base.cerrar();
-fs.writeFileSync(process.env.INFORME ?? new URL('./informe.txt', import.meta.url), notas.sort().join('\n'));
+fs.writeFileSync(process.env.INFORME ?? INFORME, notas.sort().join('\n'));
 for (const t in informe) console.log(`${t}/`, JSON.stringify(informe[t]));
 console.log(`${base.vistas.size} imágenes distintas. ${destino}: ${(fs.statSync(destino).size / 1e6).toFixed(1)} MB en ${seg()}`);
 for (const a of avisos) console.warn(`AVISO: ${a}`);

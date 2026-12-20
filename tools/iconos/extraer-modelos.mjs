@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { leerDirectorio } from './lib/recursos.mjs';
-import { INSTANCIA } from './lib/rutas.mjs';
+import { INSTANCIA, MODELOS } from './lib/rutas.mjs';
 
 // jar → clases de modelo que interesan
 const QUE = [
@@ -243,6 +243,7 @@ for (const jar of fs.readdirSync(carpeta).sort()) {
 }
 if (!soloVer) {
   const t = JSON.stringify(salida).replace(/("[A-Za-z_.0-9]+":\{"hoja")/g, '\n$1');
-  fs.writeFileSync(new URL('./modelos-entidad.json', import.meta.url), t);
+  fs.mkdirSync(path.dirname(MODELOS), { recursive: true });
+  fs.writeFileSync(MODELOS, t);
   console.log(Object.keys(salida).length, 'modelos,', (t.length / 1024).toFixed(0), 'KB:', Object.keys(salida).join(' '));
 }

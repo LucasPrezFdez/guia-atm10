@@ -1,16 +1,19 @@
 {
   "name": "guia-atm10",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "tauri": "tauri",
+    "preparar": "node tools/preparar.mjs",
     "datos": "node tools/datos/generar.mjs",
     "iconos": "node tools/iconos/generar.mjs",
-    "interfaz": "node tools/interfaz/generar.mjs"
+    "interfaz": "node tools/interfaz/generar.mjs",
+    "empaquetar": "node tools/empaquetar.mjs",
+    "instalador": "node tools/instalador.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",

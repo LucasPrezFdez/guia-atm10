@@ -1,42 +1,18 @@
 # Guía ATM10
 
-Programa de Windows para consultar All the Mods 10 con aspecto de Minecraft: tutoriales, recetas, misiones y el árbol de la ATM Star. Se conecta con la partida de quien esté jugando, también en servidores.
+Programa de Windows para consultar All the Mods 10 con aspecto de Minecraft: 225 tutoriales en español, todas las recetas, las misiones y el árbol de la ATM Star. Se conecta con tu partida, también en servidores.
 
-> **Este repositorio solo lleva el código.** Las texturas, la letra, los sonidos y los datos de Minecraft y de los mods no están incluidos: se generan desde tu propia instalación. Por eso tampoco hay instalador para descargar, y el que compiles no debes repartirlo.
+## [⬇ Descargar el instalador](https://github.com/LucasPrezFdez/guia-atm10/releases/latest/download/Guia-ATM10-Instalador.exe)
 
-Es un prototipo. La conexión con la partida está probada con un simulador, pero todavía no dentro del juego.
+Necesitas Windows 10 u 11 (64 bits) y **All the Mods 10 instalado** y abierto al menos una vez.
 
-Proyecto no oficial, sin relación con Mojang, Microsoft ni el equipo de All the Mods.
+1. Descarga el instalador y ábrelo. Windows puede avisar de «editor desconocido» porque el programa no está firmado: «Más información» y «Ejecutar de todas formas».
+2. Abre **Guía ATM10**. La primera vez saca las recetas, las misiones y las imágenes de tu propio ATM10. Tarda unos minutos y no cambia nada del juego.
+3. Pulsa **Conectar con Minecraft** para ver tu vida, tu inventario y tus misiones en directo. Añade un archivo a tu ATM10, `kubejs/client_scripts/guia_atm10.js`, que se quita en Ajustes. Si Minecraft estaba abierto, reinícialo.
 
-## Compilarlo
-
-Hace falta Windows, Node.js, Rust y All the Mods 10 instalado con CurseForge. También una carpeta con los tutoriales en Markdown, que no está incluida: ponla en `tutoriales/`.
-
-Los generadores buscan ATM10 donde lo instala CurseForge. Si lo tienes en otro sitio, indícalo con estas variables de entorno o en un archivo `.env` en la raíz:
-
-| Variable | Qué es |
-|---|---|
-| `ATM10_INSTANCIA` | Carpeta de la instancia de ATM10 |
-| `ATM10_JUEGO` | `1.21.1.jar` de Minecraft |
-| `ATM10_BIBLIOTECAS` y `ATM10_NEOFORGE` | Carpeta `libraries/net/neoforged/neoforge` (la misma en las dos) |
-| `ATM10_TUTORIALES` | Carpeta de los tutoriales |
-
-```
-npm install
-node tools/iconos/extraer-modelos.mjs
-npm run datos
-npm run iconos
-npm run interfaz
-npx tauri build
-```
-
-El instalador queda en `src-tauri/target/release/bundle/nsis/`.
+Está probado con ATM10 8.7 instalado desde CurseForge. Con otro lanzador, elige tú la carpeta del modpack cuando la pida.
 
 ## Usarlo
-
-1. Ejecuta el instalador que has compilado y abre «Guía ATM10». Windows puede avisar de «editor desconocido» porque el programa no está firmado: «Más información» y «Ejecutar de todas formas».
-2. Pulsa **Conectar con Minecraft**. Añade un archivo a tu ATM10: `kubejs/client_scripts/guia_atm10.js`. Se quita con «Desconectar», en Ajustes.
-3. Si Minecraft estaba abierto, reinícialo. Al entrar en tu mundo o servidor aparecen tu vida, tu inventario y tus misiones.
 
 | Tecla | Dónde | Qué hace |
 |---|---|---|
@@ -48,34 +24,51 @@ El instalador queda en `src-tauri/target/release/bundle/nsis/`.
 
 Cerrar la ventana no cierra el programa: se queda en la bandeja esperando. Para cerrarlo del todo, «Salir» en la bandeja.
 
-## Cuando ATM10 se actualice
+**Cuando actualices ATM10**, entra en Ajustes y pulsa «Preparar otra vez».
 
-Los datos y las imágenes salen de tu instalación. Con la versión nueva ya puesta en CurseForge y la guía cerrada:
+**Privacidad:** no usa internet, no manda nada al servidor y no apunta su dirección. Todo se queda en tu PC.
+
+## Qué lleva y qué no
+
+Ni el repositorio ni el instalador llevan texturas, letra, sonidos o datos de Minecraft y de los mods: cada uno los saca de su instalación. **No repartas la carpeta `datos`** que se crea en tu PC, porque esa sí los lleva.
+
+Proyecto no oficial, sin relación con Mojang, Microsoft ni el equipo de All the Mods.
+
+## Compilarlo
+
+Hace falta Windows, Node.js 24, Rust y ATM10 instalado. También una carpeta `tutoriales/` con los tutoriales en Markdown, que no está en el repositorio.
 
 ```
-node tools/iconos/extraer-modelos.mjs   formas de algunos objetos → tools/iconos/modelos-entidad.json
-npm run datos       tutoriales, recetas y misiones   → datos/atm10.db
-npm run iconos      imágenes de objetos y mods       → datos/iconos.db
-npm run interfaz    botones, letra y sonidos         → public/mc/
-npx tauri build     instalador nuevo                 → src-tauri/target/release/bundle/nsis/
+npm install
+npm run preparar      saca los datos de tu ATM10 → datos/
+npm run empaquetar    reúne lo que lleva el instalador → src-tauri/generador/
+npx tauri dev         abre la app para desarrollar
+npm run instalador    hace el instalador → Guia-ATM10-Instalador.exe
 ```
 
-`node tools/datos/comprobar.mjs` avisa si falta algo. Si editas un tutorial, basta con `npm run datos` y compilar.
+Los generadores buscan ATM10 donde lo instala CurseForge. Si lo tienes en otro sitio, indícalo con variables de entorno o en un archivo `.env` en la raíz:
 
-## Cómo está hecho
+| Variable | Qué es |
+|---|---|
+| `ATM10_INSTANCIA` | Carpeta de la instancia de ATM10 |
+| `ATM10_JUEGO` | `1.21.1.jar` de Minecraft |
+| `ATM10_BIBLIOTECAS` | Carpeta `libraries/net/neoforged/neoforge` |
+| `ATM10_RECURSOS` | Carpeta `assets` de Minecraft |
+| `ATM10_TUTORIALES` | Carpeta de los tutoriales |
+| `ATM10_SALIDA` | Dónde dejar los datos generados |
+
+Para repetir solo una parte: `npm run datos`, `npm run iconos` o `npm run interfaz`. `node tools/datos/comprobar.mjs` avisa si falta algo. Si un cambio necesita que todo el mundo prepare los datos de nuevo, sube el número de `tools/formato.txt`.
 
 | Carpeta | Contenido |
 |---|---|
 | `src/` | Interfaz (Svelte 5) |
-| `src-tauri/` | Programa (Rust, Tauri 2): base de datos, bandeja, atajo y lectura de la partida |
+| `src-tauri/` | Programa (Rust, Tauri 2): base de datos, bandeja, atajo, preparación y lectura de la partida |
 | `puente/` | Script que va dentro de Minecraft y un simulador para probar sin abrir el juego |
 | `tools/` | Generadores de datos, imágenes e interfaz |
 | `CONTRATO.md` | Formato de los datos y de los mensajes entre las piezas |
 
-El script escribe el estado en `<ATM10>/local/guia-atm10/partida.json` y la guía lee ese archivo. No usa internet, no manda nada al servidor y no apunta su dirección.
-
-Para probar la partida sin Minecraft: `node puente/simulador.mjs <carpeta de instancia falsa>/local/guia-atm10`.
+El script escribe el estado en `<ATM10>/local/guia-atm10/partida.json` y la guía lee ese archivo. Para probarlo sin Minecraft: `node puente/simulador.mjs <carpeta de instancia falsa>/local/guia-atm10`.
 
 ## Licencia
 
-El código tiene licencia [MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo. No cubre nada de Minecraft ni de los mods, que es de sus autores.
+El código tiene licencia [MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo. No cubre nada de Minecraft ni de los mods, que es de sus autores. El instalador incluye [Node.js](https://nodejs.org), [sharp](https://sharp.pixelplumbing.com), marked y opentype.js, cada uno con su licencia.

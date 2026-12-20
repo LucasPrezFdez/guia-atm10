@@ -22,6 +22,8 @@ export type Capitulo = {
   imagenes: { i: string; x: number; y: number; w: number; h: number; r?: number }[]; misiones: string[];
 };
 export type Conexion = { instancia: string | null; instalado: boolean; alDia: boolean; carpetaElegida: boolean };
+/** `lista`: ya hay datos para usar la guía. `version`: la de ATM10 instalada ahora mismo. */
+export type Preparacion = { lista: boolean; enMarcha: boolean; texto: string; parte: number; error: string | null; instancia: string | null; version: string | null };
 export type EnInventario = { h: number; id: string; n: number; nombre: string };
 export type Partida = {
   v: number; t: number; jugando: boolean;

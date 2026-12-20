@@ -9,8 +9,9 @@
   let error = $state('');
   let inicia = $state(false);
   let atajo = $state('');
+  let versionInstalada = $state<string | null>(null);
   let escuchando = $state(false);
-  onMount(() => { api.autoarranque().then((x) => (inicia = x)).catch(() => {}); api.atajo().then((x) => (atajo = x)).catch(() => {}); });
+  onMount(() => { api.preparacion().then((x) => (versionInstalada = x.version)).catch(() => {}); api.autoarranque().then((x) => (inicia = x)).catch(() => {}); api.atajo().then((x) => (atajo = x)).catch(() => {}); });
   const c = $derived(juego.conexion);
 
   async function haz(f: () => Promise<any>, aviso?: string) {
@@ -22,6 +23,7 @@
   function alterna(k: 'sonido' | 'letraClara') {
     ajustes[k] = !ajustes[k]; guardarAjustes(); suena('clic');
   }
+  async function preparar() { suena('clic'); error = ''; try { await api.preparar(); } catch (e) { error = String(e); } }
   async function cambiaEncima() { suena('clic'); try { juego.encima = await api.siempreEncima(!juego.encima); } catch (e) { error = String(e); } }
   async function cambiaInicio() { suena('clic'); try { inicia = await api.autoarranque(!inicia); } catch (e) { error = String(e); } }
   async function capta(e: KeyboardEvent) {
@@ -39,7 +41,7 @@
 
 {#snippet opcion(titulo: string, texto: string, on: boolean, f: () => void)}
   <button class="op" role="switch" aria-checked={on} onclick={f}>
-    <img src="/mc/gui/widget/checkbox{on ? '_selected' : ''}.png" alt="" width="40" height="40" />
+    <img src="http://icono.localhost/mc/gui/widget/checkbox{on ? '_selected' : ''}.png" alt="" width="40" height="40" />
     <span><b>{titulo}</b><i>{texto}</i></span>
   </button>
 {/snippet}
@@ -76,6 +78,16 @@
       </section>
 
       <section class="panel">
+        <h2>Datos de la guía</h2>
+        {#if versionInstalada && datos.resumen && versionInstalada !== datos.resumen.version}
+          <p>La guía tiene los datos de ATM10 {datos.resumen.version} y tú ya tienes la {versionInstalada}. Prepárala otra vez para ponerla al día.</p>
+        {:else}
+          <p>Sacados de tu ATM10{datos.resumen ? ` ${datos.resumen.version}` : ''}. Cuando actualices el modpack, prepárala otra vez.</p>
+        {/if}
+        <div class="fila"><button class="boton" disabled={ocupado || !c?.instancia} onclick={preparar}>Preparar otra vez</button></div>
+      </section>
+
+      <section class="panel">
         <h2>Aspecto y sonido</h2>
         {@render opcion('Sonidos del juego', 'Clics, páginas y logros', ajustes.sonido, () => alterna('sonido'))}
         {@render opcion('Letra clara en los tutoriales', 'Cambia la letra de bloques por una normal al leer', ajustes.letraClara, () => alterna('letraClara'))}
@@ -91,7 +103,7 @@
         </div>
         <button class="boton salir" onclick={() => api.salir()}>Cerrar del todo</button>
       </section>
-      {#if datos.resumen}<p class="pie">Datos de ATM10 {datos.resumen.version}. Imágenes, letra y sonidos sacados de tu propia instalación de Minecraft.</p>{/if}
+      {#if datos.resumen}<p class="pie">Imágenes, letra y sonidos sacados de tu propia instalación de Minecraft.</p>{/if}
     </div>
   </div>
 </div>

@@ -72,8 +72,8 @@
 
 <style>
   .pestanas { display: flex; gap: 2px; padding-left: 8px; margin-bottom: -8px; position: relative; flex-wrap: wrap; }
-  .pest { width: 52px; height: 64px; padding: 14px 0 0 10px; background: url('/mc/gui/container/creative_inventory/tab_top_unselected_2.png') 0 0 / 52px 64px; image-rendering: pixelated; }
-  .pest[aria-selected='true'] { background-image: url('/mc/gui/container/creative_inventory/tab_top_selected_2.png'); z-index: 1; }
+  .pest { width: 52px; height: 64px; padding: 14px 0 0 10px; background: url('http://icono.localhost/mc/gui/container/creative_inventory/tab_top_unselected_2.png') 0 0 / 52px 64px; image-rendering: pixelated; }
+  .pest[aria-selected='true'] { background-image: url('http://icono.localhost/mc/gui/container/creative_inventory/tab_top_selected_2.png'); z-index: 1; }
   .pest:focus-visible { outline-offset: -8px; outline-color: #000; }
   .caja { padding: 4px 8px 8px; min-height: 420px; }
   .mandos { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }

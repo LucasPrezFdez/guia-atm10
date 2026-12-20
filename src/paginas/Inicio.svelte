@@ -89,8 +89,8 @@
   .tx { min-width: 0; display: grid; }
   .tx b, .tx i { font-weight: 400; font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tx i { color: var(--panel-suave); }
-  .marco { width: 52px; height: 52px; flex: none; display: grid; place-items: center; background: url('/mc/gui/advancements/task_frame_unobtained.png') 0 0 / 52px; image-rendering: pixelated; }
-  .paso:hover .marco { background-image: url('/mc/gui/advancements/task_frame_obtained.png'); }
+  .marco { width: 52px; height: 52px; flex: none; display: grid; place-items: center; background: url('http://icono.localhost/mc/gui/advancements/task_frame_unobtained.png') 0 0 / 52px; image-rendering: pixelated; }
+  .paso:hover .marco { background-image: url('http://icono.localhost/mc/gui/advancements/task_frame_obtained.png'); }
   .hundido { flex: none; }
   .suave { color: var(--panel-suave); }
   .cab { padding: 24px 0 8px; font-size: 24px; line-height: 32px; }

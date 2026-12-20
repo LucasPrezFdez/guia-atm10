@@ -99,10 +99,10 @@
         <div class="texto" bind:this={hoja} onclick={(e) => abre(e)} oncontextmenu={(e) => abre(e, 1)} onkeydown={(e) => e.key === 'Enter' && abre(e)} onmousemove={encima} onmouseleave={() => (globo.dato = null)}>{@html t.html}</div>
         <footer>
           {#if hermanos[i - 1]}
-            <button class="pasa" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: hermanos[i - 1].id }); }}><img src="/mc/gui/widget/page_backward.png" alt="" /><span>{hermanos[i - 1].nombre}</span></button>
+            <button class="pasa" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: hermanos[i - 1].id }); }}><img src="http://icono.localhost/mc/gui/widget/page_backward.png" alt="" /><span>{hermanos[i - 1].nombre}</span></button>
           {/if}
           {#if hermanos[i + 1]}
-            <button class="pasa sig" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: hermanos[i + 1].id }); }}><span>{hermanos[i + 1].nombre}</span><img src="/mc/gui/widget/page_forward.png" alt="" /></button>
+            <button class="pasa sig" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: hermanos[i + 1].id }); }}><span>{hermanos[i + 1].nombre}</span><img src="http://icono.localhost/mc/gui/widget/page_forward.png" alt="" /></button>
           {/if}
         </footer>
       </article>
@@ -129,7 +129,7 @@
   .mods { display: flex; flex-wrap: wrap; gap: 2px; }
   .vacio { grid-column: 2; padding: 20px; }
 
-  .libro { color: var(--tinta); border: solid; border-width: 18px 26px 24px 24px; border-image: url('/mc/gui/pagina.png') 9 13 12 12 / 18px 26px 24px 24px round; background: var(--papel); background-clip: padding-box; image-rendering: pixelated; padding: 12px 16px 12px 20px; user-select: text; cursor: auto; }
+  .libro { color: var(--tinta); border: solid; border-width: 18px 26px 24px 24px; border-image: url('http://icono.localhost/mc/gui/pagina.png') 9 13 12 12 / 18px 26px 24px 24px round; background: var(--papel); background-clip: padding-box; image-rendering: pixelated; padding: 12px 16px 12px 20px; user-select: text; cursor: auto; }
   h1 { font-size: 32px; line-height: 40px; font-weight: 700; overflow-wrap: anywhere; }
   .frase { color: var(--tinta-suave); padding: 6px 0 4px; }
   .indice { position: sticky; top: 24px; display: grid; gap: 2px; text-shadow: var(--sombra); }

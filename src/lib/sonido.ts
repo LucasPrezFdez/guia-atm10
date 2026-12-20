@@ -7,7 +7,7 @@ export function suena(nombre: 'clic' | 'pagina' | 'orbe' | 'nivel' | 'cofre' | '
   if (!ajustes.sonido) return;
   const n = nombre === 'pagina' ? `pagina${1 + Math.floor(Math.random() * 3)}` : nombre;
   let a = sonidos.get(n);
-  if (!a) { a = new Audio(`/mc/sonidos/${n}.ogg`); a.volume = VOLUMEN[n]; sonidos.set(n, a); }
+  if (!a) { a = new Audio(`http://icono.localhost/mc/sonidos/${n}.ogg`); a.volume = VOLUMEN[n]; sonidos.set(n, a); }
   a.currentTime = 0;
   a.play().catch(() => {});
 }

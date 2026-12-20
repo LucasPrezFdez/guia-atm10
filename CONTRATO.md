@@ -4,7 +4,8 @@ App de escritorio para consultar ATM10. Tauri 2 + Svelte 5 + SQLite. Todo en esp
 
 | Carpeta | Qué es |
 |---|---|
-| `src/`, `public/`, `index.html`, `tools/interfaz/` | Interfaz (Svelte) |
+| `src/`, `index.html` | Interfaz (Svelte) |
+| `tools/interfaz/` → `datos/mc/` | Letra, marcos, sonidos y fondos del juego |
 | `tools/iconos/` → `datos/iconos.db` | Imágenes de objetos y de mods |
 | `tools/datos/` → `datos/atm10.db` | Tutoriales, objetos, recetas y misiones |
 | `src-tauri/` | Programa (Rust) |
@@ -14,6 +15,14 @@ Orígenes, **solo lectura** (`<CurseForge>` es la carpeta `curseforge/minecraft`
 - Instancia: `<CurseForge>/Instances/All the Mods 10 - ATM10`
 - Juego base: `<CurseForge>/Install/versions/1.21.1/1.21.1.jar`
 - Tutoriales: la carpeta de `ATM10_TUTORIALES`, o `tutoriales/` si no se indica (carpeta `Mods` y los `.md` de la raíz)
+
+## Preparación
+
+Ni el repositorio ni el instalador llevan material de Minecraft. `tools/preparar.mjs` lanza todos los generadores y, al acabar, escribe `datos/listo.json` con el número de `tools/formato.txt`; sin ese archivo, o con otro número, la app vuelve a preparar los datos.
+
+En la app instalada, Node y los generadores están en `generador/` y los datos van a `%LOCALAPPDATA%/dev.guiaatm10.app/datos`. Se hacen en `datos.nuevos` y solo sustituyen a los anteriores si todo sale bien. Los detalles quedan en `preparacion.log`.
+
+`preparar.mjs` escribe una línea JSON por novedad: `{texto, parte}` mientras trabaja (`parte` de 0 a 1) y al final `{listo: true}` o `{error}`. Con `ATM10_DESDE_APP`, se para si se cierra su entrada.
 
 ## datos/iconos.db
 
@@ -75,6 +84,8 @@ En el `html` de los tutoriales:
 | `misiones({capitulo})` | filas de `mision` con las listas convertidas |
 | `mision({id})` | una fila, o `null` |
 | `siguientes({hechas, cuantas})` | misiones aún sin hacer con las dependencias cumplidas (todas, o una si `modo_deps` es `one_…`). Orden: línea principal, continuaciones de algo hecho, el resto y, al final, los capítulos sin grupo; como mucho 4 seguidas de un capítulo |
+| `preparacion()` | `{lista:bool, enMarcha:bool, texto, parte, error, instancia, version}`. `lista`: hay datos para usar la guía. `version`: la de ATM10 instalada ahora |
+| `preparar()` | nada. Empieza a preparar los datos en segundo plano; si ya está en marcha, no hace nada |
 | `conexion()` | `{instancia:ruta o null, instalado:bool, alDia:bool, carpetaElegida:bool}` |
 | `instalar_puente()` / `quitar_puente()` | igual que `conexion()` |
 | `elegir_instancia({ruta})` | igual que `conexion()`. Sin `ruta` abre el selector de carpetas de Windows (si se cancela, no cambia nada); con `ruta: ""` vuelve a buscarla sola |
@@ -89,9 +100,9 @@ Todas las órdenes de datos dan error como texto en español (por ejemplo, si fa
 
 De la API de ventana de Tauri la interfaz tiene permiso para: arrastrar (`data-tauri-drag-region`), `minimize`, `toggleMaximize`, `isMaximized` y escuchar eventos (`onResized`, `listen`). Para cerrar, `ocultar()`.
 
-Evento `partida`: el mismo objeto cada vez que cambia algo más que `t` (`null` si se cambia a una instancia sin partida). Evento `encima`: `bool`, cuando cambia «Siempre encima» (también desde la bandeja). Evento `abrir`: `{objeto}` cuando se pulsa la tecla de la guía dentro del juego.
+Evento `partida`: el mismo objeto cada vez que cambia algo más que `t` (`null` si se cambia a una instancia sin partida). Evento `preparacion`: lo mismo que `preparacion()`, con cada avance. Evento `encima`: `bool`, cuando cambia «Siempre encima» (también desde la bandeja). Evento `abrir`: `{objeto}` cuando se pulsa la tecla de la guía dentro del juego.
 
-Imágenes: protocolo propio `icono`, es decir `http://icono.localhost/<clave>`, con caché larga. Si la clave no existe: 404.
+Imágenes: protocolo propio `icono`, es decir `http://icono.localhost/<clave>`, con caché larga. Los recursos de `datos/mc/` van en `http://icono.localhost/mc/<ruta>`. Si la clave no existe: 404.
 
 ## Estado de la partida
 

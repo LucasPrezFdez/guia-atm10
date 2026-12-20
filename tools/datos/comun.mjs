@@ -1,16 +1,11 @@
 // Rutas y utilidades que comparten todos los pasos del generador de datos.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { CURSEFORGE } from '../entorno.mjs';
+import { join } from 'node:path';
+import { SALIDA } from '../entorno.mjs';
 
-export const PROYECTO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const INSTANCIA = process.env.ATM10_INSTANCIA || `${CURSEFORGE}/Instances/All the Mods 10 - ATM10`;
-export const JAR_JUEGO = process.env.ATM10_JUEGO || `${CURSEFORGE}/Install/versions/1.21.1/1.21.1.jar`;
-export const BIBLIOTECAS = process.env.ATM10_BIBLIOTECAS || `${CURSEFORGE}/Install/libraries/net/neoforged/neoforge`;
-export const TUTORIALES = process.env.ATM10_TUTORIALES || join(PROYECTO, 'tutoriales');
-export const BASE = join(PROYECTO, 'datos', 'atm10.db');
+export { INSTANCIA, JUEGO as JAR_JUEGO, NEOFORGE as BIBLIOTECAS, TUTORIALES, SALIDA } from '../entorno.mjs';
+export const BASE = join(SALIDA, 'atm10.db');
 
 /** Lee el índice de un zip y devuelve nombre → función que descomprime ese archivo. */
 export function leerZip(buf) {

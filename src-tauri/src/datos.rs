@@ -37,7 +37,7 @@ impl Base {
         if con.is_none() {
             if !self.ruta.is_file() {
                 return Err(format!(
-                    "Falta el archivo de datos «{nombre}». Vuelve a instalar la aplicación."
+                    "Falta el archivo de datos «{nombre}». Cierra la guía del todo y vuelve a abrirla."
                 ));
             }
             *con = Some(abrir(&self.ruta).map_err(|e| format!("No se pudo abrir «{nombre}»: {e}"))?);

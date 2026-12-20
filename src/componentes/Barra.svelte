@@ -40,10 +40,10 @@
   {#if vivo}
     <div class="vida" transition:fly={{ y: 20, duration: 200 }}>
       <div class="fila" use:ayuda={() => ({ titulo: 'Vida', lineas: [`${num(Math.round(p!.vida))} de ${num(p!.vidaMax)}`] })}>
-        {#each corazones as c}<span class="pic" style:background-image="{c ? `url(/mc/gui/hud/heart/${c}.png), ` : ''}url(/mc/gui/hud/heart/container.png)"></span>{/each}
+        {#each corazones as c}<span class="pic" style:background-image="{c ? `url(http://icono.localhost/mc/gui/hud/heart/${c}.png), ` : ''}url(http://icono.localhost/mc/gui/hud/heart/container.png)"></span>{/each}
       </div>
       <div class="fila der" use:ayuda={() => ({ titulo: 'Hambre', lineas: [`${p!.hambre} de 20`] })}>
-        {#each comida as c}<span class="pic" style:background-image="{c ? `url(/mc/gui/hud/food_${c}.png), ` : ''}url(/mc/gui/hud/food_empty.png)"></span>{/each}
+        {#each comida as c}<span class="pic" style:background-image="{c ? `url(http://icono.localhost/mc/gui/hud/food_${c}.png), ` : ''}url(http://icono.localhost/mc/gui/hud/food_empty.png)"></span>{/each}
       </div>
     </div>
     <button class="xp" onclick={() => ir({ p: 'misiones' })} aria-label="Misiones completadas" use:ayuda={() => ({ titulo: 'Misiones', color: 'var(--verde)', lineas: [sabe ? `${num(hechas().size)} de ${num(total)} completadas` : 'Esperando a que lleguen del servidor'] })} transition:fly={{ y: 20, duration: 200 }}>
@@ -77,14 +77,14 @@
   .der { flex-direction: row-reverse; }
   .pic { width: 27px; height: 27px; margin-right: -3px; background-size: 27px; image-rendering: pixelated; }
   .der .pic { margin: 0 0 0 -3px; }
-  .xp { position: relative; width: 546px; height: 15px; margin-bottom: 6px; background: url('/mc/gui/hud/experience_bar_background.png') 0 0 / 546px 15px; image-rendering: pixelated; }
-  .relleno { position: absolute; inset: 0 auto 0 0; background: url('/mc/gui/hud/experience_bar_progress.png') 0 0 / 546px 15px; transition: width .4s steps(8); }
+  .xp { position: relative; width: 546px; height: 15px; margin-bottom: 6px; background: url('http://icono.localhost/mc/gui/hud/experience_bar_background.png') 0 0 / 546px 15px; image-rendering: pixelated; }
+  .relleno { position: absolute; inset: 0 auto 0 0; background: url('http://icono.localhost/mc/gui/hud/experience_bar_progress.png') 0 0 / 546px 15px; transition: width .4s steps(8); }
   .xp b { position: absolute; left: 50%; top: -15px; translate: -50% 0; font-weight: 400; font-size: 24px; line-height: 24px; color: #80ff20; text-shadow: 3px 0 #000, -3px 0 #000, 0 3px #000, 0 -3px #000; }
   .tiras { display: flex; align-items: end; }
-  .mano { width: 87px; height: 72px; margin-bottom: -3px; padding: 12px 0 0 9px; background: url('/mc/gui/hud/hotbar_offhand_left.png') 0 0 / 87px 72px; image-rendering: pixelated; }
-  .barra { width: 546px; height: 66px; display: flex; padding: 3px; background: url('/mc/gui/hud/hotbar.png') 0 0 / 546px 66px; image-rendering: pixelated; }
+  .mano { width: 87px; height: 72px; margin-bottom: -3px; padding: 12px 0 0 9px; background: url('http://icono.localhost/mc/gui/hud/hotbar_offhand_left.png') 0 0 / 87px 72px; image-rendering: pixelated; }
+  .barra { width: 546px; height: 66px; display: flex; padding: 3px; background: url('http://icono.localhost/mc/gui/hud/hotbar.png') 0 0 / 546px 66px; image-rendering: pixelated; }
   .hueco { position: relative; width: 60px; height: 60px; display: grid; place-items: center; }
-  .hueco.activo::before { content: ''; position: absolute; left: -6px; top: -6px; width: 72px; height: 69px; background: url('/mc/gui/hud/hotbar_selection.png') 0 0 / 72px 69px; pointer-events: none; }
+  .hueco.activo::before { content: ''; position: absolute; left: -6px; top: -6px; width: 72px; height: 69px; background: url('http://icono.localhost/mc/gui/hud/hotbar_selection.png') 0 0 / 72px 69px; pointer-events: none; }
   .hueco:hover :global(img), .mano:hover :global(img) { translate: 0 -3px; }
   .hueco:active :global(img), .mano:active :global(img) { translate: 0 0; }
   .estado { position: fixed; right: 26px; bottom: 14px; z-index: 10; display: flex; align-items: center; gap: 10px; color: #8d8d8d; text-shadow: var(--sombra); max-width: calc(50vw - 340px); text-align: left; }

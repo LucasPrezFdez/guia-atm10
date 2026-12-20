@@ -3,7 +3,7 @@
   import { api } from './lib/api';
   import { avisar, cargarDatos, datos, ir, juego, nav, volver } from './lib/estado.svelte';
   import { suena } from './lib/sonido';
-  import type { Partida } from './lib/tipos';
+  import type { Partida, Preparacion } from './lib/tipos';
   import BarraTitulo from './componentes/BarraTitulo.svelte';
   import Barra from './componentes/Barra.svelte';
   import Globo from './componentes/Globo.svelte';
@@ -17,9 +17,12 @@
   import Estrella from './paginas/Estrella.svelte';
   import Jugador from './paginas/Jugador.svelte';
   import Ajustes from './paginas/Ajustes.svelte';
+  import Preparar from './paginas/Preparar.svelte';
 
-  let barra: ReturnType<typeof Barra>;
+  let barra = $state<ReturnType<typeof Barra>>();
   let semilla = $state('');
+  let preparacion = $state<Preparacion | null>(null);
+  const preparando = $derived(!!preparacion && (!preparacion.lista || preparacion.enMarcha || !!preparacion.error));
 
   async function llegaPartida(p: Partida | null) {
     const antes = juego.partida;
@@ -41,7 +44,9 @@
     if (nuevas.length > 2) avisar({ titulo: '¡Más misiones!', texto: `Y otras ${nuevas.length - 2} a la vez`, icono: 'i/ftbquests:book' });
   }
 
-  onMount(() => {
+  let parar: (() => void) | undefined;
+  function empezar() {
+    if (parar) return;
     cargarDatos();
     api.conexion().then((c) => (juego.conexion = c)).catch(() => {});
     api.partida().then((p) => { juego.partida ??= p; }).catch(() => {});
@@ -49,15 +54,34 @@
     const bajas = [api.alCambiarPartida(llegaPartida), api.alCambiarEncima((x) => (juego.encima = x)), api.alAbrir((id) => { ir({ p: 'recetas', id, rol: 0 }); suena('pagina'); })];
     // Objeto pedido desde el juego cuando la ventana aún no existía
     api.lista().then((x) => { if (x?.objeto) ir({ p: 'recetas', id: x.objeto, rol: 0 }); }).catch(() => {});
-    return () => bajas.forEach((b) => b.then((f) => f()));
+    parar = () => bajas.forEach((b) => b.then((f) => f()));
+  }
+  function seguir() { if (preparacion) preparacion.error = null; empezar(); }
+
+  onMount(() => {
+    const llega = (p: Preparacion) => {
+      const trabajaba = preparacion?.enMarcha;
+      preparacion = p;
+      // Con datos nuevos se vuelve a cargar la página entera: cambian hasta la letra y los botones
+      if (trabajaba && !p.enMarcha && !p.error) location.reload();
+    };
+    const baja = api.alPreparar(llega);
+    api.preparacion().then((p) => {
+      // Un fallo de antes no importa si ya hay datos con los que funcionar
+      if (p.lista) p.error = null;
+      llega(p);
+      if (p.lista && !p.enMarcha) empezar();
+    }).catch((e) => (datos.error = String(e)));
+    return () => { parar?.(); baja.then((f) => f()); };
   });
 
   function tecla(e: KeyboardEvent) {
+    if (!preparacion || preparando) return;
     const k = e.key.toLowerCase();
     if (e.ctrlKey && (k === 'k' || k === 'f')) { e.preventDefault(); semilla = ''; nav.buscador = true; return; }
     if (e.key === 'Escape' && nav.buscador) { nav.buscador = false; return; }
     if ((e.target as HTMLElement).matches?.('input, textarea, select') || nav.buscador || e.ctrlKey || e.altKey || e.metaKey) return;
-    if (/^[1-9]$/.test(e.key)) { barra.tecla(+e.key); return; }
+    if (/^[1-9]$/.test(e.key)) { barra?.tecla(+e.key); return; }
     if (e.key === 'Backspace') { volver(); return; }
     if (/^[\p{L}/]$/u.test(e.key)) { e.preventDefault(); semilla = e.key === '/' ? '' : e.key; nav.buscador = true; }
   }
@@ -72,8 +96,10 @@
 <div class="app">
   <BarraTitulo />
   <main>
-    {#if datos.error}
+    {#if preparacion && preparando}<Preparar p={preparacion} {seguir} />
+    {:else if datos.error}
       <div class="error"><div class="panel"><p>No se han podido abrir los datos de la guía.</p><p class="d">{datos.error}</p></div></div>
+    {:else if !preparacion}<!-- Se está comprobando si hay datos: un instante -->
     {:else if nav.ruta.p === 'inicio'}<Inicio />
     {:else if nav.ruta.p === 'mods'}<Mods categoria={nav.ruta.categoria} vista={nav.ruta.vista ?? 'tutoriales'} />
     {:else if nav.ruta.p === 'tutorial'}{#key nav.ruta.id}<Tutorial id={nav.ruta.id} seccion={nav.ruta.seccion} />{/key}
@@ -83,7 +109,7 @@
     {:else if nav.ruta.p === 'jugador'}<Jugador />
     {:else}<Ajustes />{/if}
   </main>
-  <Barra bind:this={barra} />
+  {#if preparacion && !preparando}<Barra bind:this={barra} />{/if}
   {#if nav.buscador}<Buscador {semilla} />{/if}
   <Avisos />
   <Globo />

@@ -36,7 +36,7 @@
           {#if enPartida()}
             <span class="nom">{p!.jugador.nombre}</span>
             <span class="niv">{p!.nivel}</span>
-            <span class="arm" use:ayuda={() => ({ titulo: 'Armadura', lineas: [`${p!.armadura} puntos`] })}><img src="/mc/gui/hud/armor_full.png" alt="Armadura" width="27" height="27" />{p!.armadura}</span>
+            <span class="arm" use:ayuda={() => ({ titulo: 'Armadura', lineas: [`${p!.armadura} puntos`] })}><img src="http://icono.localhost/mc/gui/hud/armor_full.png" alt="Armadura" width="27" height="27" />{p!.armadura}</span>
           {/if}
         </div>
         {#if enPartida()}
@@ -78,7 +78,7 @@
 <style>
   .aviso { max-width: 900px; margin: 0 auto 16px; }
   .cuerpo { display: flex; gap: 16px; justify-content: center; align-items: start; flex-wrap: wrap; }
-  .inv { position: relative; width: 528px; height: 498px; background: url('/mc/gui/inventario.png') 0 0 / 528px 498px; image-rendering: pixelated; flex: none; }
+  .inv { position: relative; width: 528px; height: 498px; background: url('http://icono.localhost/mc/gui/inventario.png') 0 0 / 528px 498px; image-rendering: pixelated; flex: none; }
   .apagado { filter: brightness(.55); }
   .negro { position: absolute; left: 78px; top: 24px; width: 147px; height: 210px; display: grid; justify-items: center; align-content: space-evenly; text-align: center; }
   .nom { max-width: 140px; overflow-wrap: anywhere; }

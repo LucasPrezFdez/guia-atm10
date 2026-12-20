@@ -1,5 +1,5 @@
-@font-face { font-family: 'Guia MC'; src: url('/mc/mc.otf'); font-weight: 400; font-display: block; }
-@font-face { font-family: 'Guia MC'; src: url('/mc/mc-negrita.otf'); font-weight: 700; font-display: block; }
+@font-face { font-family: 'Guia MC'; src: url('http://icono.localhost/mc/mc.otf'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'Guia MC'; src: url('http://icono.localhost/mc/mc-negrita.otf'); font-weight: 700; font-display: block; }
 
 :root {
   /* Un píxel de Minecraft = 2 px en paneles y 3 px en la barra rápida. Las letras van siempre en múltiplos de 8 px */
@@ -31,16 +31,16 @@ h1, h2, h3, p { margin: 0; font-weight: 400; }
 ::-webkit-scrollbar-corner { background: #000; }
 
 /* Marcos */
-.panel { border: 8px solid; border-image: url('/mc/gui/recipe_book/overlay_recipe.png') 4 fill / 8px; image-rendering: pixelated; color: var(--panel-letra); padding: 2px 6px 6px; }
-.panel-negro { border: 8px solid; border-image: url('/mc/gui/toast/advancement.png') 4 fill / 8px; image-rendering: pixelated; }
+.panel { border: 8px solid; border-image: url('http://icono.localhost/mc/gui/recipe_book/overlay_recipe.png') 4 fill / 8px; image-rendering: pixelated; color: var(--panel-letra); padding: 2px 6px 6px; }
+.panel-negro { border: 8px solid; border-image: url('http://icono.localhost/mc/gui/toast/advancement.png') 4 fill / 8px; image-rendering: pixelated; }
 .hundido { background: var(--ranura); box-shadow: inset 2px 2px 0 var(--ranura-sombra), inset -2px -2px 0 var(--ranura-luz); padding: 2px; }
 .titulo-panel { color: var(--panel-letra); font-size: 16px; line-height: 24px; }
 
 .boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 2px 16px 4px; color: #fff; text-shadow: var(--sombra); text-align: center;
-  border: 6px solid; border-width: 4px 6px 6px; border-image: url('/mc/gui/widget/button.png') 3 fill / 6px; image-rendering: pixelated; white-space: nowrap; }
-.boton:hover:not(:disabled), .boton:focus-visible { border-image-source: url('/mc/gui/widget/button_highlighted.png'); color: #ffffa0; outline: 0; }
-.boton:disabled { border-image-source: url('/mc/gui/widget/button_disabled.png'); color: #a0a0a0; cursor: default; }
-.boton.activo { border-image-source: url('/mc/gui/widget/button_disabled.png'); color: var(--amarillo); }
+  border: 6px solid; border-width: 4px 6px 6px; border-image: url('http://icono.localhost/mc/gui/widget/button.png') 3 fill / 6px; image-rendering: pixelated; white-space: nowrap; }
+.boton:hover:not(:disabled), .boton:focus-visible { border-image-source: url('http://icono.localhost/mc/gui/widget/button_highlighted.png'); color: #ffffa0; outline: 0; }
+.boton:disabled { border-image-source: url('http://icono.localhost/mc/gui/widget/button_disabled.png'); color: #a0a0a0; cursor: default; }
+.boton.activo { border-image-source: url('http://icono.localhost/mc/gui/widget/button_disabled.png'); color: var(--amarillo); }
 .campo { height: 40px; padding: 0 12px; color: #fff; background: #000; border: 2px solid #a0a0a0; outline: 0; text-shadow: var(--sombra); width: 100%; }
 .campo:focus { border-color: #fff; }
 .campo::placeholder { color: #707070; text-shadow: none; }

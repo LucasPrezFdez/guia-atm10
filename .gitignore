@@ -1,15 +1,15 @@
 node_modules/
 /dist/
 /datos/
-public/mc/
 src-tauri/target/
 src-tauri/gen/
 .prueba/
 *.exe
 
-# Geometría sacada de los mods: se regenera con tools/iconos/extraer-modelos.mjs
-tools/iconos/modelos-entidad.json
-
 # Propio de cada PC
 .env
 /tutoriales/
+
+# Lo que se mete en el instalador (lo hace tools/empaquetar.mjs) y los retoques a los tutoriales del autor
+/src-tauri/generador/
+/tutoriales-publicos.json

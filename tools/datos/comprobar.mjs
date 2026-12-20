@@ -3,7 +3,7 @@
 import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { BASE, PROYECTO, cifra } from './comun.mjs';
+import { BASE, SALIDA, cifra } from './comun.mjs';
 
 const db = new DatabaseSync(BASE, { readOnly: true });
 const todas = (s, ...p) => db.prepare(s).all(...p);
@@ -76,7 +76,7 @@ ver('totales de capítulo que no cuadran', capitulos.filter((c) => c.total !== m
 ver('misiones: total distinto de 4.826', misiones.length === 4826 ? [] : [misiones.length]);
 
 // ───────────────────────── Iconos ─────────────────────────
-const rutaIconos = join(PROYECTO, 'datos', 'iconos.db');
+const rutaIconos = join(SALIDA, 'iconos.db');
 if (existsSync(rutaIconos)) {
   const claves = new Set(new DatabaseSync(rutaIconos, { readOnly: true }).prepare('SELECT clave FROM icono').all().map((x) => x.clave));
   const faltan = (l) => [...new Set(l)].filter((k) => !claves.has(k));

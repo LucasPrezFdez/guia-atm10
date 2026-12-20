@@ -4,12 +4,13 @@
 
 mod autoarranque;
 mod estado;
+mod generador;
 mod ordenes;
 mod ventana;
 mod vigilancia;
 
 use estado::Estado;
-use guia_atm10::datos;
+use guia_atm10::{datos, preparacion};
 use std::{sync::mpsc, time::Duration};
 use tauri::{
     http::{Request, Response},
@@ -58,6 +59,8 @@ fn main() {
             ordenes::misiones,
             ordenes::mision,
             ordenes::siguientes,
+            ordenes::preparacion,
+            ordenes::preparar,
             ordenes::conexion,
             ordenes::instalar_puente,
             ordenes::quitar_puente,
@@ -145,12 +148,19 @@ fn bandeja(app: &AppHandle) -> tauri::Result<()> {
     Ok(())
 }
 
-/// Protocolo `icono`: `http://icono.localhost/<clave>` devuelve una imagen de `iconos.db`.
+/// Protocolo `icono`: `http://icono.localhost/<clave>` devuelve una imagen de `iconos.db`, y
+/// `http://icono.localhost/mc/<ruta>`, un recurso de la interfaz (letra, marcos, sonidos y fondos).
 fn icono(app: &AppHandle, peticion: &Request<Vec<u8>>) -> Response<Vec<u8>> {
     let ruta = peticion.uri().path().trim_start_matches('/');
     let clave = percent_encoding::percent_decode_str(ruta).decode_utf8_lossy();
+    let estado = app.state::<Estado>();
+    let imagen = match clave.strip_prefix("mc/") {
+        Some(ruta) => Ok(preparacion::recurso(&estado.carpeta_datos, ruta)
+            .map(|(tipo, datos)| (tipo.to_string(), datos))),
+        None => estado.iconos.usar(|c| datos::icono(c, &clave)),
+    };
     let (codigo, tipo, cache, cuerpo) =
-        match app.state::<Estado>().iconos.usar(|c| datos::icono(c, &clave)) {
+        match imagen {
             Ok(Some((tipo, imagen))) => (200, tipo, "public, max-age=31536000, immutable", imagen),
             Ok(None) => (404, "text/plain".into(), "no-store", Vec::new()),
             Err(error) => (500, "text/plain; charset=utf-8".into(), "no-store", error.into_bytes()),

@@ -158,10 +158,10 @@
   path.ok { stroke: #ffd34d; }
   path.fuera { stroke: #000; stroke-width: 6; }
   .nodo { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 4px; width: 296px; text-shadow: var(--sombra); transition: translate .18s steps(6); }
-  .marco { position: relative; width: 52px; height: 52px; flex: none; display: grid; place-items: center; background: url('/mc/gui/advancements/task_frame_unobtained.png') 0 0 / 52px; image-rendering: pixelated; }
-  .raiz { background-image: url('/mc/gui/advancements/challenge_frame_unobtained.png'); }
-  .listo .marco { background-image: url('/mc/gui/advancements/task_frame_obtained.png'); }
-  .listo .raiz { background-image: url('/mc/gui/advancements/challenge_frame_obtained.png'); }
+  .marco { position: relative; width: 52px; height: 52px; flex: none; display: grid; place-items: center; background: url('http://icono.localhost/mc/gui/advancements/task_frame_unobtained.png') 0 0 / 52px; image-rendering: pixelated; }
+  .raiz { background-image: url('http://icono.localhost/mc/gui/advancements/challenge_frame_unobtained.png'); }
+  .listo .marco { background-image: url('http://icono.localhost/mc/gui/advancements/task_frame_obtained.png'); }
+  .listo .raiz { background-image: url('http://icono.localhost/mc/gui/advancements/challenge_frame_obtained.png'); }
   .nodo:hover .marco { filter: brightness(1.2); }
   /* Fondo opaco, como los rótulos de los logros: tapa la línea que pasa por detrás */
   .tx { min-width: 0; display: grid; text-align: left; background: #101c20; padding: 2px 10px 3px 8px; box-shadow: 0 0 0 2px #000; }

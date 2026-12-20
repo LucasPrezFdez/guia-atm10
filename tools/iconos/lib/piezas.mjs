@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { partir } from './recursos.mjs';
 import { Matriz, caja } from './cajas.mjs';
+import { MODELOS } from './rutas.mjs';
 
 // [objeto, modelos, textura, {giro, sin, base, capa}] · giro: cómo da la vuelta el juego al modelo ('x': 1,-1,-1 · 'z': -1,-1,1)
 const ARMA = { giro: 'x' };
@@ -47,7 +48,7 @@ const TABLA = {
 
 export function crearPiezas(I) {
   const { M } = I;
-  const modelos = JSON.parse(fs.readFileSync(new URL('../modelos-entidad.json', import.meta.url), 'utf8'));
+  const modelos = JSON.parse(fs.readFileSync(MODELOS, 'utf8'));
   modelos.cubo = { hoja: [64, 32], c: [[0, 0, -8, -8, -8, 16, 16, 16, 0, 0]] };
   const textura = (ns, r) => {
     if (!r.startsWith('@')) return M.textura(`${ns}:${r}`);

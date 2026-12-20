@@ -1,16 +1,15 @@
 // Saca del Minecraft instalado lo que necesita la interfaz: tipografía, marcos, sonidos y fondos.
-// El resultado va a public/mc, que no se sube a ningún repositorio porque son recursos del juego.
+// El resultado va a datos/mc, que no se sube ni se reparte porque son recursos del juego.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import sharp from 'sharp';
 import opentype from 'opentype.js';
+import * as entorno from '../entorno.mjs';
 
-const RAIZ = path.resolve(import.meta.dirname, '../..');
-const SALIDA = path.join(RAIZ, 'public/mc');
-const CF = path.join(process.env.USERPROFILE, 'curseforge/minecraft');
-const JUEGO = path.join(CF, 'Install/versions/1.21.1/1.21.1.jar');
-const MODS = path.join(CF, 'Instances/All the Mods 10 - ATM10/mods');
+const { JUEGO, RECURSOS } = entorno;
+const SALIDA = path.join(entorno.SALIDA, 'mc');
+const MODS = path.join(entorno.INSTANCIA, 'mods');
 
 // Lector de zip mínimo: nombre -> función que devuelve el contenido
 function abrirZip(archivo) {
@@ -135,11 +134,11 @@ for (const f of ['book', 'recipe_book', 'container/crafting_table', 'container/i
 console.log('piezas de interfaz', n);
 
 // ---------- Sonidos ----------
-const indice = JSON.parse(fs.readFileSync(path.join(CF, 'Install/assets/indexes/17.json'), 'utf8')).objects;
+const indice = JSON.parse(fs.readFileSync(path.join(RECURSOS, 'indexes/17.json'), 'utf8')).objects;
 const SONIDOS = { clic: 'random/click', pagina1: 'item/book/open_flip1', pagina2: 'item/book/open_flip2', pagina3: 'item/book/open_flip3', orbe: 'random/orb', nivel: 'random/levelup', cofre: 'random/chestopen', logro: 'ui/toast/in' };
 for (const [nombre, s] of Object.entries(SONIDOS)) {
   const h = indice[`minecraft/sounds/${s}.ogg`].hash;
-  guardar(`sonidos/${nombre}.ogg`, fs.readFileSync(path.join(CF, 'Install/assets/objects', h.slice(0, 2), h)));
+  guardar(`sonidos/${nombre}.ogg`, fs.readFileSync(path.join(RECURSOS, 'objects', h.slice(0, 2), h)));
 }
 console.log('sonidos', Object.keys(SONIDOS).length);
 

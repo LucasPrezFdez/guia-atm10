@@ -1,6 +1,6 @@
 //! Lo que comparten las órdenes, la ventana y el hilo que vigila la partida.
 
-use crate::vigilancia::Aviso;
+use crate::{generador::Marcha, vigilancia::Aviso};
 use guia_atm10::{ajustes::Ajustes, conexion, datos::Base, partida::Seguimiento};
 use std::{
     path::{Path, PathBuf},
@@ -10,6 +10,11 @@ use std::{
 use tauri::{menu::CheckMenuItem, AppHandle, Manager, Wry};
 
 pub struct Estado {
+    /// Lo que se ha sacado del ATM10 de esta persona: bases de datos y recursos de la interfaz.
+    pub carpeta_datos: PathBuf,
+    /// Donde están Node, los generadores y los tutoriales.
+    pub generador: PathBuf,
+    pub marcha: Mutex<Marcha>,
     pub datos: Base,
     pub iconos: Base,
     pub partida: Mutex<Seguimiento>,
@@ -39,7 +44,12 @@ impl Estado {
         let datos = match std::env::var_os("GUIA_ATM10_DATOS") {
             Some(ruta) => ruta.into(),
             None if cfg!(debug_assertions) => Path::new(env!("CARGO_MANIFEST_DIR")).join("../datos"),
-            None => app.path().resource_dir()?.join("datos"),
+            None => app.path().app_local_data_dir()?.join("datos"),
+        };
+        let generador = if cfg!(debug_assertions) {
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
+        } else {
+            app.path().resource_dir()?.join("generador")
         };
         let carpeta_ajustes = match std::env::var_os("GUIA_ATM10_AJUSTES") {
             Some(ruta) => ruta.into(),
@@ -47,8 +57,12 @@ impl Estado {
         };
         let ruta_ajustes = carpeta_ajustes.join("ajustes.json");
         Ok(Self {
+            // Node no entiende las rutas que empiezan por «\\?\»
+            generador: sin_prefijo(generador),
+            marcha: Mutex::default(),
             datos: Base::nueva(datos.join("atm10.db")),
             iconos: Base::nueva(datos.join("iconos.db")),
+            carpeta_datos: datos,
             partida: Mutex::new(Seguimiento::nuevo(ahora())),
             interfaz: Mutex::default(),
             apertura: Mutex::default(),
@@ -91,6 +105,13 @@ impl Estado {
     pub fn soltar_memoria(&self) {
         self.datos.cerrar();
         self.iconos.cerrar();
+    }
+}
+
+fn sin_prefijo(ruta: PathBuf) -> PathBuf {
+    match ruta.to_str().and_then(|r| r.strip_prefix(r"\\?\")) {
+        Some(r) if !r.starts_with("UNC") => r.into(),
+        _ => ruta,
     }
 }
 

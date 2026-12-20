@@ -2,7 +2,13 @@
 //!
 //! Las de datos llevan `async` para que se ejecuten fuera del hilo de la ventana.
 
-use crate::{autoarranque, estado::Estado, ventana, vigilancia::Aviso};
+use crate::{
+    autoarranque,
+    estado::Estado,
+    generador::{self, Situacion},
+    ventana,
+    vigilancia::Aviso,
+};
 use guia_atm10::{
     conexion::{self, Conexion},
     datos::{self, Json},
@@ -96,6 +102,19 @@ pub fn mision(e: State<'_, Estado>, id: String) -> Respuesta<Json> {
 #[tauri::command(async)]
 pub fn siguientes(e: State<'_, Estado>, hechas: Vec<String>, cuantas: Option<usize>) -> Respuesta<Json> {
     e.datos.usar(|c| datos::siguientes(c, &hechas, cuantas.unwrap_or(12)))
+}
+
+// ---------------------------------------------------------------------------------------------
+// Preparación de los datos
+
+#[tauri::command(async)]
+pub fn preparacion(e: State<'_, Estado>) -> Situacion {
+    generador::situacion(&e)
+}
+
+#[tauri::command(async)]
+pub fn preparar(app: AppHandle) -> Respuesta<()> {
+    generador::empezar(&app)
 }
 
 // ---------------------------------------------------------------------------------------------

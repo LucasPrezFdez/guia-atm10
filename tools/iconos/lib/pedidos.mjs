@@ -1,16 +1,14 @@
 // Lo que la app enseña de verdad, según datos/atm10.db (la hace tools/datos). Si todavía no existe, null.
 import fs from 'node:fs';
-import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { PROYECTO } from './rutas.mjs';
+import { BASE_DATOS } from './rutas.mjs';
 
 /** {objetos, fluidos, imagenes} citados por recetas, misiones, tutoriales y listas. */
 export function leerPedidos() {
-  const archivo = path.join(PROYECTO, 'datos', 'atm10.db');
-  if (!fs.existsSync(archivo)) return null;
+  if (!fs.existsSync(BASE_DATOS)) return null;
   const r = { objetos: new Set(), fluidos: new Set(), imagenes: new Set() };
   try {
-    const db = new DatabaseSync(archivo, { readOnly: true });
+    const db = new DatabaseSync(BASE_DATOS, { readOnly: true });
     for (const { id } of db.prepare('SELECT id FROM objeto').iterate()) r.objetos.add(id);
     // Claves de imagen y de fluido que aparezcan en cualquier sitio
     const mirar = (t) => {
