@@ -15,7 +15,8 @@ const PASOS = [
   ['interfaz/generar.mjs', 'Copiando los botones, la letra y los sonidos', 0.03],
   ['iconos/extraer-modelos.mjs', 'Leyendo los mods', 0.03],
   ['datos/generar.mjs', 'Reuniendo recetas y misiones', 0.2],
-  ['iconos/generar.mjs', 'Dibujando las imágenes de los objetos', 0.74],
+  ['iconos/generar.mjs', 'Dibujando las imágenes de los objetos', 0.72],
+  ['mesas/generar.mjs', 'Copiando las pantallas de las máquinas', 0.02],
 ];
 const decir = (x) => console.log(JSON.stringify(x));
 const fallar = (error) => { decir({ error }); process.exit(1); };

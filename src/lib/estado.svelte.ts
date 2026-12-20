@@ -6,7 +6,7 @@ const leer = <T>(k: string, def: T): T => { try { const v = localStorage.getItem
 const leerLista = (k: string): string[] => { try { return JSON.parse(localStorage.getItem(k) ?? '[]'); } catch { return []; } };
 const guardar = (k: string, v: unknown) => localStorage.setItem(k, JSON.stringify(v));
 
-export const ajustes = $state(leer('ajustes', { sonido: true, letraClara: false }));
+export const ajustes = $state(leer('ajustes', { sonido: true, letraClara: false, ordenGuardados: 'recientes' as 'recientes' | 'nombre' | 'tema', tecla: 'Shift', teclaNombre: 'Shift' }));
 export const guardarAjustes = () => guardar('ajustes', ajustes);
 
 // ---------- Navegación ----------
@@ -21,10 +21,10 @@ export type Ruta =
   | { p: 'ajustes' };
 
 const rutaInicial = (() => { try { return JSON.parse(localStorage.getItem('ruta') ?? 'null') as Ruta | null; } catch { return null; } })();
-export const nav = $state<{ ruta: Ruta; atras: Ruta[]; buscador: boolean }>({ ruta: rutaInicial ?? { p: 'inicio' }, atras: [], buscador: false });
+export const nav = $state<{ ruta: Ruta; atras: Ruta[]; buscador: boolean; guardados: boolean }>({ ruta: rutaInicial ?? { p: 'inicio' }, atras: [], buscador: false, guardados: false });
 
 export function ir(r: Ruta) {
-  nav.buscador = false;
+  nav.buscador = nav.guardados = false;
   if (JSON.stringify(r) === JSON.stringify(nav.ruta)) return;
   nav.atras = [...nav.atras.slice(-40), $state.snapshot(nav.ruta) as Ruta];
   nav.ruta = r;
@@ -58,11 +58,48 @@ export function nombreMod(id: string) {
 }
 export const tutorialDe = (id: string) => datos.tutoriales.find((t) => t.id === id);
 
-// ---------- Fijados y vistos ----------
-export const marcas = $state({ fijados: leerLista('fijados'), vistos: leerLista('vistos'), obtenidos: leerLista('obtenidos') });
-export function fijar(id: string) {
-  marcas.fijados = marcas.fijados.includes(id) ? marcas.fijados.filter((x) => x !== id) : [...marcas.fijados, id].slice(-2);
-  guardar('fijados', marcas.fijados);
+// ---------- Guardados, barra y vistos ----------
+// Cada guardado es la clave de su imagen: «t/<tutorial>», o «m/<mod>» si comparte tutorial con otros mods.
+// La barra («fijados» en el disco) son dos huecos con una de esas claves o vacíos. Hasta la 0.2.0 no había
+// guardados, solo como mucho dos tutoriales fijados sin el «t/»: esos pasan a la lista.
+const barraGuardada = leerLista('fijados').map((x) => (!x || x.includes('/') ? x : 't/' + x));
+if (localStorage.getItem('guardados') === null) guardar('guardados', barraGuardada.filter(Boolean));
+export const marcas = $state({ guardados: leerLista('guardados'), barra: [barraGuardada[0] ?? '', barraGuardada[1] ?? ''], vistos: leerLista('vistos'), obtenidos: leerLista('obtenidos') });
+const guardadosSet = $derived(new Set(marcas.guardados));
+export const estaGuardado = (clave: string) => guardadosSet.has(clave);
+/** Guarda un mod, o lo quita si ya estaba. Nunca echa a otro: la lista no tiene límite. */
+export function guardarMod(clave: string) {
+  if (estaGuardado(clave)) {
+    marcas.guardados = marcas.guardados.filter((x) => x !== clave);
+    const h = marcas.barra.indexOf(clave);
+    if (h >= 0) ponerEnBarra(h, '');
+  } else {
+    marcas.guardados = [clave, ...marcas.guardados];
+    const libre = marcas.barra.indexOf('');
+    if (libre >= 0) ponerEnBarra(libre, clave);
+  }
+  guardar('guardados', marcas.guardados);
+}
+/** Pone un guardado en el hueco 0 o 1 de la barra (teclas 7 y 8); con una clave vacía, lo deja libre. */
+export function ponerEnBarra(hueco: number, clave: string) {
+  marcas.barra = marcas.barra.map((x, i) => (i === hueco ? clave : x === clave ? '' : x));
+  if (clave && !estaGuardado(clave)) { marcas.guardados = [clave, ...marcas.guardados]; guardar('guardados', marcas.guardados); }
+  guardar('fijados', marcas.barra);
+}
+
+export type Ficha = { clave: string; nombre: string; detalle: string; tema: string; orden: number; ruta: Ruta | null };
+/** Lo que se enseña de un guardado. Si una versión nueva del modpack ya no lo trae, se conserva igualmente. */
+export function fichaDe(clave: string): Ficha {
+  const id = clave.slice(2), mod = clave.startsWith('m/') ? datos.mods.find((m) => m.id === id) : undefined;
+  const t = tutorialDe(mod ? mod.tutorial ?? '' : clave.startsWith('t/') ? id : '');
+  const c = datos.categorias.find((x) => x.id === t?.categoria);
+  if (!t) return { clave, nombre: mod?.nombre ?? legible(id.replace(/-/g, '_')), detalle: 'Ya no está en tu ATM10', tema: 'Ya no están', orden: 999, ruta: null };
+  return { clave, nombre: mod?.nombre ?? t.nombre, detalle: mod ? `En el tutorial ${t.nombre}` : c?.nombre ?? '', tema: c?.nombre ?? '', orden: c?.orden ?? 998, ruta: { p: 'tutorial', id: t.id } };
+}
+/** Clave con la que se guarda un mod de la lista: la de su tutorial si es solo suyo */
+export function claveDeMod(m: Mod) {
+  const t = tutorialDe(m.tutorial ?? ''), igual = (a: string) => a.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return t && ((t.mods.length === 1 && t.mods[0] === m.id) || igual(t.nombre) === igual(m.nombre)) ? 't/' + t.id : 'm/' + m.id;
 }
 export function marcarVisto(id: string) { marcas.vistos = [id, ...marcas.vistos.filter((x) => x !== id)].slice(0, 9); guardar('vistos', marcas.vistos); }
 export function alternarObtenido(id: string) {
@@ -97,6 +134,11 @@ export function avisar(a: Omit<Aviso, 'id'>) {
 // ---------- Globo de ayuda que sigue al ratón ----------
 export type Globo = { titulo: string; color?: string; lineas?: string[]; mod?: string; pista?: string };
 export const globo = $state<{ dato: Globo | null; x: number; y: number }>({ dato: null, x: 0, y: 0 });
+
+/** Lo que se puede hacer sobre cualquier objeto */
+export const pistaObjeto = () => `${ajustes.teclaNombre}: ver el crafteo · Clic: recetas · Clic derecho: para qué sirve`;
+/** Ventana de crafteo. Con ella abierta, el globo solo sale para lo que tiene dentro */
+export const crafteo = $state({ abierto: false, dentro: false });
 
 // ---------- Nombres de objetos, pedidos en grupo ----------
 const nombresCache = $state<Record<string, string>>({});

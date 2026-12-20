@@ -1,0 +1,10 @@
+{
+  "cobblegengalore:blockgen": {
+    "tam": [126,70],
+    "piezas": [
+      { "t": "cobblegengalore:textures/gui/jei/block_generator.png", "u": 0, "v": 0, "w": 126, "h": 70, "x": 0, "y": 0 }
+    ],
+    "e": [{"i":0,"en":[10,27]}, {"i":1,"en":[101,27]}, {"i":2,"en":[55,46]}],
+    "s": [[55,27]]
+  }
+}

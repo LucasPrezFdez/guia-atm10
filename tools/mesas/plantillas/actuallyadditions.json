@@ -1,0 +1,80 @@
+{
+  "actuallyadditions:crushing": {
+    "tam": [56,79],
+    "piezas": [
+      {"t":"actuallyadditions:textures/gui/gui_grinder.png","u":60,"v":13,"w":56,"h":79,"x":0,"y":0}
+    ],
+    "e": [[20,8]],
+    "s": [[8,56],[32,56]]
+  },
+  "actuallyadditions:laser": {
+    "tam": [96,60],
+    "piezas": [
+      {"t":"actuallyadditions:textures/gui/gui_nei_atomic_reconstructor.png","u":0,"v":0,"w":96,"h":60,"x":0,"y":0},
+      {"icono":"i/actuallyadditions:atomic_reconstructor","x":34,"y":19}
+    ],
+    "e": [[5,19]],
+    "s": [[67,19]]
+  },
+  "actuallyadditions:mining_lens": {
+    "tam": [96,60],
+    "piezas": [
+      {"t":"actuallyadditions:textures/gui/gui_nei_atomic_reconstructor.png","u":0,"v":0,"w":96,"h":60,"x":0,"y":0},
+      {"icono":"i/actuallyadditions:atomic_reconstructor","x":26,"y":19},
+      {"icono":"i/actuallyadditions:lens_of_the_miner","x":42,"y":19}
+    ],
+    "e": [[5,19]],
+    "s": [[67,19]]
+  },
+  "actuallyadditions:color_change": {
+    "tam": [96,60],
+    "piezas": [
+      {"t":"actuallyadditions:textures/gui/gui_nei_atomic_reconstructor.png","u":0,"v":0,"w":96,"h":60,"x":0,"y":0},
+      {"icono":"i/actuallyadditions:atomic_reconstructor","x":26,"y":19},
+      {"icono":"i/actuallyadditions:lens_of_color","x":42,"y":19}
+    ],
+    "e": [[5,19]],
+    "s": [[67,19]]
+  },
+  "actuallyadditions:empowering": {
+    "tam": [135,80],
+    "piezas": [
+      {"t":"actuallyadditions:textures/gui/gui_nei_empowerer.png","u":0,"v":0,"w":135,"h":80,"x":0,"y":0}
+    ],
+    "e": [[32,32],[2,32],[32,2],[62,32],[32,62]],
+    "s": [[113,32]]
+  },
+  "actuallyadditions:coffee_ingredient": {
+    "tam": [126,92],
+    "piezas": [
+      {"t":"actuallyadditions:textures/gui/gui_nei_coffee_machine.png","u":0,"v":0,"w":126,"h":92,"x":0,"y":0},
+      {"icono":"i/actuallyadditions:coffee_beans","x":2,"y":39},
+      {"icono":"i/actuallyadditions:empty_cup","x":45,"y":39},
+      {"icono":"i/actuallyadditions:coffee_cup","x":45,"y":70}
+    ],
+    "e": [[90,21]]
+  },
+  "actuallyadditions:fermenting": {
+    "tam": [94,86],
+    "piezas": [
+      {"t":"actuallyadditions:textures/gui/gui_fermenting_barrel.png","u":41,"v":4,"w":94,"h":86,"x":0,"y":0},
+      {"t":"actuallyadditions:textures/gui/gui_inventory.png","u":0,"v":171,"w":18,"h":85,"x":19,"y":0},
+      {"t":"actuallyadditions:textures/gui/gui_inventory.png","u":0,"v":171,"w":18,"h":85,"x":57,"y":0},
+      {"t":"actuallyadditions:textures/gui/gui_fermenting_barrel.png","u":176,"v":0,"w":12,"h":29,"x":41,"y":30}
+    ],
+    "e": [{"i":0,"en":[20,1,16,83]}],
+    "s": [{"i":0,"en":[58,1,16,83]}]
+  },
+  "actuallyadditions:liquid_fuel": {
+    "tam": [96,87],
+    "piezas": [
+      {"t":"actuallyadditions:textures/gui/gui_oil_generator.png","u":40,"v":4,"w":96,"h":87,"x":0,"y":0},
+      {"t":"actuallyadditions:textures/gui/gui_inventory.png","u":18,"v":171,"w":18,"h":85,"x":2,"y":1},
+      {"t":"actuallyadditions:textures/gui/gui_inventory.png","u":36,"v":172,"w":16,"h":83,"x":3,"y":2},
+      {"color":"#d0202090","x":3,"y":2,"w":16,"h":83},
+      {"t":"actuallyadditions:textures/gui/gui_inventory.png","u":0,"v":171,"w":18,"h":85,"x":76,"y":1},
+      {"t":"actuallyadditions:textures/gui/gui_oil_generator.png","u":176,"v":83,"w":14,"h":13,"x":32,"y":39}
+    ],
+    "e": [{"i":0,"en":[77,2,16,83]}]
+  }
+}

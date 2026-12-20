@@ -1,0 +1,337 @@
+{
+  "immersiveengineering:cloche": {
+    "tam": [176,77],
+    "piezas": [
+      { "t": "immersiveengineering:textures/gui/cloche.png", "u": 0, "v": 0, "w": 176, "h": 77, "x": 0, "y": 0 },
+      { "icono": "f/minecraft:water", "x": 6, "y": 6, "tam": 20 },
+      { "icono": "f/minecraft:water", "x": 6, "y": 26, "tam": 20 },
+      { "icono": "f/minecraft:water", "x": 6, "y": 37, "tam": 20 },
+      { "t": "immersiveengineering:textures/gui/cloche.png", "u": 176, "v": 30, "w": 20, "h": 51, "x": 6, "y": 6 },
+      { "t": "immersiveengineering:textures/gui/cloche.png", "u": 181, "v": 1, "w": 13, "h": 13, "x": 101, "y": 35 }
+    ],
+    "e": [[62,34], [62,54]],
+    "s": [[116,34], [134,34], [116,52], [134,52]]
+  },
+  "immersiveengineering:fertilizer": {
+    "tam": [58,48],
+    "piezas": [
+      { "icono": "i/immersiveengineering:cloche", "x": 0, "y": 0, "tam": 48 },
+      { "ranura": [39,13] }
+    ],
+    "e": [[39,13]]
+  },
+  "immersiveengineering:arc_furnace": [
+    {
+      "tam": [148,54],
+      "si": "102.400 FE",
+      "piezas": [
+        { "t": "immersiveengineering:textures/gui/jei_elements.png", "u": 19, "v": 4, "w": 24, "h": 18, "x": 71, "y": 10 },
+        { "ranura": [[40,1],[32,19],[50,19],[32,37],[50,37],[100,1],[100,37]] }
+      ],
+      "e": [[40,1], [32,19], [50,19], [32,37], [50,37]],
+      "s": [[100,1], [100,37]]
+    },
+    {
+      "tam": [148,54],
+      "piezas": [
+        { "t": "immersiveengineering:textures/gui/jei_elements.png", "u": 19, "v": 4, "w": 24, "h": 18, "x": 71, "y": 10 },
+        { "ranura": [[40,1],[32,19],[50,19],[32,37],[50,37],[100,1],[100,37]] }
+      ],
+      "e": [[40,1], [32,19], [50,19], [32,37], [50,37]],
+      "s": [[100,1]]
+    },
+    {
+      "tam": [148,54],
+      "no": "512.000 FE",
+      "piezas": [
+        { "t": "immersiveengineering:textures/gui/jei_elements.png", "u": 19, "v": 4, "w": 24, "h": 18, "x": 51, "y": 10 },
+        { "ranura": [[20,1],[12,19],[30,19],[12,37],[30,37],[80,1],[80,37],[100,1]] }
+      ],
+      "e": [[20,1]],
+      "s": [[80,1], [100,1]]
+    },
+    {
+      "tam": [148,54],
+      "piezas": [
+        { "t": "immersiveengineering:textures/gui/jei_elements.png", "u": 19, "v": 4, "w": 24, "h": 18, "x": 71, "y": 10 },
+        { "ranura": [[40,1],[32,19],[50,19],[32,37],[50,37],[100,1],[100,37]] }
+      ],
+      "e": [[40,1], [32,19], [50,19], [32,37], [50,37]],
+      "s": [[100,1], [100,37]]
+    }
+  ],
+  "immersiveengineering:crusher": [
+    {
+      "tam": [140,54],
+      "piezas": [
+        { "icono": "i/immersiveengineering:crusher", "x": 24, "y": 0, "tam": 48 },
+        { "ranura": [[2,20],[78,19]] }
+      ],
+      "e": [[2,20]],
+      "s": [[78,19]]
+    },
+    {
+      "tam": [140,54],
+      "piezas": [
+        { "icono": "i/immersiveengineering:crusher", "x": 24, "y": 0, "tam": 48 },
+        { "ranura": [[2,20],[78,10],[78,28]] }
+      ],
+      "e": [[2,20]],
+      "s": [[78,10], [78,28]]
+    },
+    {
+      "tam": [140,54],
+      "piezas": [
+        { "icono": "i/immersiveengineering:crusher", "x": 24, "y": 0, "tam": 48 },
+        { "ranura": [[2,20],[78,1],[78,19],[78,37]] }
+      ],
+      "e": [[2,20]],
+      "s": [[78,1], [78,19], [78,37]]
+    }
+  ],
+  "immersiveengineering:metal_press": {
+    "tam": [100,50],
+    "piezas": [
+      { "icono": "i/immersiveengineering:metal_press", "x": 15, "y": 0, "tam": 48 },
+      { "ranura": [[1,13],[57,1],[83,13]] }
+    ],
+    "e": [[1,13], [57,1]],
+    "s": [[83,13]]
+  },
+  "immersiveengineering:sawmill": [
+    {"tam":[128,64],"piezas":[{"t":"immersiveengineering:textures/gui/jei_elements.png","u":0,"v":0,"w":114,"h":26,"x":2,"y":2},{"t":"immersiveengineering:textures/gui/jei_elements.png","u":0,"v":26,"w":29,"h":16,"x":36,"y":7},{"t":"immersiveengineering:textures/gui/jei_elements.png","u":29,"v":42,"w":66,"h":17,"x":22,"y":6},{"ranura":[[91,29]]}],"e":[[3,7]],"s":[{"i":0,"en":[95,7]},{"i":1,"en":[91,29]}]},
+    {"tam":[128,64],"piezas":[{"t":"immersiveengineering:textures/gui/jei_elements.png","u":0,"v":0,"w":114,"h":26,"x":2,"y":2},{"t":"immersiveengineering:textures/gui/jei_elements.png","u":0,"v":26,"w":29,"h":16,"x":36,"y":7},{"t":"immersiveengineering:textures/gui/jei_elements.png","u":29,"v":42,"w":66,"h":17,"x":22,"y":6},{"ranura":[[47,29]]}],"e":[[3,7]],"s":[{"i":0,"en":[95,7]},{"i":3,"en":[47,29]}]},
+    {"tam":[128,64],"piezas":[{"t":"immersiveengineering:textures/gui/jei_elements.png","u":0,"v":0,"w":114,"h":26,"x":2,"y":2},{"t":"immersiveengineering:textures/gui/jei_elements.png","u":0,"v":26,"w":29,"h":16,"x":36,"y":7},{"t":"immersiveengineering:textures/gui/jei_elements.png","u":29,"v":42,"w":66,"h":17,"x":22,"y":6},{"ranura":[[47,29],[65,29]]}],"e":[[3,7]],"s":[{"i":0,"en":[95,7]},{"i":3,"en":[47,29]},{"i":4,"en":[65,29]}]},
+    {"tam":[128,64],"piezas":[{"t":"immersiveengineering:textures/gui/jei_elements.png","u":0,"v":0,"w":114,"h":26,"x":2,"y":2},{"t":"immersiveengineering:textures/gui/jei_elements.png","u":29,"v":26,"w":66,"h":16,"x":22,"y":6},{"ranura":[[91,29],[47,29]]}],"e":[[3,7]],"s":[{"i":0,"en":[95,7]},{"i":1,"en":[91,29]},{"i":2,"en":[47,7]},{"i":3,"en":[47,29]}]}
+  ],
+  "immersiveengineering:blueprint": [
+    {
+      "tam": [176,54],
+      "piezas": [
+        { "t": "immersiveengineering:textures/gui/workbench.png", "u": 0, "v": 11, "w": 176, "h": 54, "x": 0, "y": 0 },
+        { "ranura": [[25,6],[81,13],[99,13],[141,15]] },
+        { "icono": "i/immersiveengineering:blueprint", "x": 25, "y": 6 }
+      ],
+      "e": [[81,13], [99,13]],
+      "s": [[141,15]]
+    },
+    {
+      "tam": [176,54],
+      "piezas": [
+        { "t": "immersiveengineering:textures/gui/workbench.png", "u": 0, "v": 11, "w": 176, "h": 54, "x": 0, "y": 0 },
+        { "ranura": [[25,6],[81,13],[99,13],[81,31],[99,31],[141,15]] },
+        { "icono": "i/immersiveengineering:blueprint", "x": 25, "y": 6 }
+      ],
+      "e": [[81,13], [99,13], [81,31], [99,31]],
+      "s": [[141,15]]
+    },
+    {
+      "tam": [176,54],
+      "piezas": [
+        { "t": "immersiveengineering:textures/gui/workbench.png", "u": 0, "v": 11, "w": 176, "h": 54, "x": 0, "y": 0 },
+        { "ranura": [[25,6],[81,1],[99,1],[81,19],[99,19],[81,37],[99,37],[141,15]] },
+        { "icono": "i/immersiveengineering:blueprint", "x": 25, "y": 6 }
+      ],
+      "e": [[81,1], [99,1], [81,19], [99,19], [81,37], [99,37]],
+      "s": [[141,15]]
+    }
+  ],
+  "immersiveengineering:bottling_machine": [
+    {
+      "tam": [120,56],
+      "piezas": [
+        { "color": "#373737", "x": 23, "y": 1, "w": 17, "h": 53 },
+        { "color": "#ffffff", "x": 24, "y": 2, "w": 17, "h": 53 },
+        { "color": "#8b8b8b", "x": 24, "y": 2, "w": 16, "h": 52 },
+        { "icono": "i/immersiveengineering:bottling_machine", "x": 42, "y": 0, "tam": 48 },
+        { "ranura": [[1,20],[101,20]] }
+      ],
+      "e": [[1,20]],
+      "fe": [[24,2,16,52]],
+      "s": [[101,20]]
+    },
+    {
+      "tam": [120,56],
+      "piezas": [
+        { "color": "#373737", "x": 23, "y": 1, "w": 17, "h": 53 },
+        { "color": "#ffffff", "x": 24, "y": 2, "w": 17, "h": 53 },
+        { "color": "#8b8b8b", "x": 24, "y": 2, "w": 16, "h": 52 },
+        { "icono": "i/immersiveengineering:bottling_machine", "x": 42, "y": 0, "tam": 48 },
+        { "ranura": [[1,20],[101,11],[101,29]] }
+      ],
+      "e": [[1,20]],
+      "fe": [[24,2,16,52]],
+      "s": [[101,11], [101,29]]
+    },
+    {
+      "tam": [120,56],
+      "piezas": [
+        { "color": "#373737", "x": 23, "y": 1, "w": 17, "h": 53 },
+        { "color": "#ffffff", "x": 24, "y": 2, "w": 17, "h": 53 },
+        { "color": "#8b8b8b", "x": 24, "y": 2, "w": 16, "h": 52 },
+        { "icono": "i/immersiveengineering:bottling_machine", "x": 42, "y": 0, "tam": 48 },
+        { "ranura": [[1,11],[1,29],[101,11],[101,29]] }
+      ],
+      "e": [[1,11], [1,29]],
+      "fe": [[24,2,16,52]],
+      "s": [[101,11], [101,29]]
+    },
+    {
+      "tam": [120,56],
+      "piezas": [
+        { "color": "#373737", "x": 23, "y": 1, "w": 17, "h": 53 },
+        { "color": "#ffffff", "x": 24, "y": 2, "w": 17, "h": 53 },
+        { "color": "#8b8b8b", "x": 24, "y": 2, "w": 16, "h": 52 },
+        { "icono": "i/immersiveengineering:bottling_machine", "x": 42, "y": 0, "tam": 48 },
+        { "ranura": [[1,2],[1,20],[1,38],[101,11],[101,29]] }
+      ],
+      "e": [[1,2], [1,20], [1,38]],
+      "fe": [[24,2,16,52]],
+      "s": [[101,11], [101,29]]
+    }
+  ],
+  "immersiveengineering:alloy": {
+    "tam": [106,56],
+    "piezas": [
+      { "t": "immersiveengineering:textures/gui/alloy_smelter.png", "u": 36, "v": 15, "w": 106, "h": 56, "x": 0, "y": 0 },
+      { "t": "immersiveengineering:textures/gui/alloy_smelter.png", "u": 177, "v": 0, "w": 14, "h": 14, "x": 18, "y": 21 },
+      { "t": "immersiveengineering:textures/gui/alloy_smelter.png", "u": 176, "v": 14, "w": 24, "h": 17, "x": 47, "y": 20 }
+    ],
+    "e": [[2,2], [30,2]],
+    "s": [[84,20]]
+  },
+  "immersiveengineering:blast_furnace": {
+    "tam": [100,64],
+    "piezas": [
+      { "t": "immersiveengineering:textures/gui/blast_furnace.png", "u": 42, "v": 9, "w": 100, "h": 64, "x": 0, "y": 0 },
+      { "t": "immersiveengineering:textures/gui/blast_furnace.png", "u": 177, "v": 0, "w": 14, "h": 14, "x": 12, "y": 27 },
+      { "t": "immersiveengineering:textures/gui/blast_furnace.png", "u": 176, "v": 14, "w": 24, "h": 17, "x": 33, "y": 26 }
+    ],
+    "e": [[10,8]],
+    "s": [[70,8], [70,44]]
+  },
+  "immersiveengineering:blast_furnace_fuel": {
+    "tam": [62,36],
+    "piezas": [
+      { "t": "minecraft:textures/gui/container/furnace.png", "u": 55, "v": 36, "w": 18, "h": 36, "x": 0, "y": 0 },
+      { "llama": [1,0] },
+      { "icono": "i/immersiveengineering:blast_furnace", "x": 28, "y": 2, "tam": 32 }
+    ],
+    "e": [[1,17]]
+  },
+  "immersiveengineering:coke_oven": {
+    "tam": [123,55],
+    "piezas": [
+      { "t": "immersiveengineering:textures/gui/coke_oven.png", "u": 26, "v": 16, "w": 123, "h": 55, "x": 0, "y": 0 },
+      { "t": "immersiveengineering:textures/gui/coke_oven.png", "u": 177, "v": 0, "w": 14, "h": 14, "x": 31, "y": 20 },
+      { "icono": "f/immersiveengineering:creosote", "x": 103, "y": 4 },
+      { "icono": "f/immersiveengineering:creosote", "x": 103, "y": 20 },
+      { "icono": "f/immersiveengineering:creosote", "x": 103, "y": 35 },
+      { "t": "immersiveengineering:textures/gui/coke_oven.png", "u": 178, "v": 33, "w": 16, "h": 47, "x": 103, "y": 4 }
+    ],
+    "e": [[4,19]],
+    "s": [[59,19]],
+    "fs": [[103,4,16,47]]
+  },
+  "immersiveengineering:squeezer": {
+    "tam": [126,59],
+    "piezas": [
+      { "t": "immersiveengineering:textures/gui/squeezer.png", "u": 6, "v": 12, "w": 126, "h": 59, "x": 0, "y": 0 }
+    ],
+    "e": [[2,23]],
+    "s": [[85,41]],
+    "fs": [[106,9,16,47]]
+  },
+  "immersiveengineering:fermenter": {
+    "tam": [126,59],
+    "piezas": [
+      { "t": "immersiveengineering:textures/gui/fermenter.png", "u": 6, "v": 12, "w": 126, "h": 59, "x": 0, "y": 0 }
+    ],
+    "e": [[2,7]],
+    "s": [[85,41]],
+    "fs": [[106,9,16,47]]
+  },
+  "immersiveengineering:refinery": {
+    "tam": [125,62],
+    "piezas": [
+      { "t": "immersiveengineering:textures/gui/refinery.png", "u": 6, "v": 10, "w": 125, "h": 62, "x": 0, "y": 0 }
+    ],
+    "e": [[67,16]],
+    "fe": [[7,10,16,47], [34,10,16,47]],
+    "fs": [[103,10,16,47]]
+  },
+  "immersiveengineering:mixer": [
+    {
+      "tam": [156,60],
+      "piezas": [
+        { "t": "immersiveengineering:textures/gui/mixer.png", "u": 68, "v": 8, "w": 74, "h": 60, "x": 40, "y": 0 },
+        { "t": "immersiveengineering:textures/gui/mixer.png", "u": 178, "v": 17, "w": 18, "h": 13, "x": 117, "y": 19 },
+        { "color": "#373737", "x": 138, "y": 2, "w": 17, "h": 48 },
+        { "color": "#ffffff", "x": 139, "y": 3, "w": 17, "h": 48 },
+        { "color": "#8b8b8b", "x": 139, "y": 3, "w": 16, "h": 47 },
+        { "ranura": [[1,1]] }
+      ],
+      "e": [[1,1]],
+      "fe": [[48,3,58,47]],
+      "fs": [[139,3,16,47]]
+    },
+    {
+      "tam": [156,60],
+      "piezas": [
+        { "t": "immersiveengineering:textures/gui/mixer.png", "u": 68, "v": 8, "w": 74, "h": 60, "x": 40, "y": 0 },
+        { "t": "immersiveengineering:textures/gui/mixer.png", "u": 178, "v": 17, "w": 18, "h": 13, "x": 117, "y": 19 },
+        { "color": "#373737", "x": 138, "y": 2, "w": 17, "h": 48 },
+        { "color": "#ffffff", "x": 139, "y": 3, "w": 17, "h": 48 },
+        { "color": "#8b8b8b", "x": 139, "y": 3, "w": 16, "h": 47 },
+        { "ranura": [[1,1],[19,1]] }
+      ],
+      "e": [[1,1], [19,1]],
+      "fe": [[48,3,58,47]],
+      "fs": [[139,3,16,47]]
+    },
+    {
+      "tam": [156,60],
+      "piezas": [
+        { "t": "immersiveengineering:textures/gui/mixer.png", "u": 68, "v": 8, "w": 74, "h": 60, "x": 40, "y": 0 },
+        { "t": "immersiveengineering:textures/gui/mixer.png", "u": 178, "v": 17, "w": 18, "h": 13, "x": 117, "y": 19 },
+        { "color": "#373737", "x": 138, "y": 2, "w": 17, "h": 48 },
+        { "color": "#ffffff", "x": 139, "y": 3, "w": 17, "h": 48 },
+        { "color": "#8b8b8b", "x": 139, "y": 3, "w": 16, "h": 47 },
+        { "ranura": [[1,1],[19,1],[1,19]] }
+      ],
+      "e": [[1,1], [19,1], [1,19]],
+      "fe": [[48,3,58,47]],
+      "fs": [[139,3,16,47]]
+    }
+  ],
+  "immersiveengineering:generator_fuel": {
+    "tam": [96,56],
+    "piezas": [
+      { "color": "#373737", "x": 3, "y": 3, "w": 17, "h": 49 },
+      { "color": "#ffffff", "x": 4, "y": 4, "w": 17, "h": 49 },
+      { "color": "#8b8b8b", "x": 4, "y": 4, "w": 16, "h": 48 },
+      { "flecha": [25,19] },
+      { "icono": "i/immersiveengineering:diesel_generator", "x": 52, "y": 8, "tam": 40 }
+    ],
+    "fe": [[4,4,16,48]]
+  },
+  "immersiveengineering:mineral_mix": {
+    "tam": [154,48],
+    "marco": true,
+    "piezas": [
+      { "icono": "i/immersiveengineering:excavator", "x": 0, "y": 0, "tam": 48 },
+      { "flecha": [51,15] }
+    ],
+    "s": [{"rejilla":[81,7,4,18,8]}]
+  },
+  "immersiveengineering:hammer_crushing": {
+    "tam": [118,56],
+    "piezas": [
+      { "t": "minecraft:textures/gui/container/crafting_table.png", "u": 29, "v": 16, "w": 116, "h": 54, "x": 1, "y": 1 },
+      { "icono": "i/immersiveengineering:hammer", "x": 20, "y": 2 }
+    ],
+    "e": [[2,2]],
+    "s": [[96,20]]
+  },
+  "immersiveengineering:no_container_item": "minecraft:crafting_shaped"
+}

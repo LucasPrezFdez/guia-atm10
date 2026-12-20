@@ -1,0 +1,10 @@
+{
+  "functionalstorage:custom_compacting": {
+    "tam": [64,64],
+    "piezas": [
+      {"t":"functionalstorage:textures/block/compacting_drawer_front.png","u":0,"v":0,"w":64,"h":64,"x":0,"y":0,"sw":16,"sh":16}
+    ],
+    "e": [[8,40]],
+    "s": [[24,8]]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "modularbees:treater_food": {
+    "tam": [90, 38],
+    "piezas": [
+      { "t": "modularbees:textures/gui/jei_treater.png", "u": 0, "v": 0, "w": 90, "h": 38, "x": 0, "y": 0 },
+      { "flecha": [33, 1] }
+    ],
+    "e": [[12, 1]],
+    "s": [[62, 1]]
+  }
+}

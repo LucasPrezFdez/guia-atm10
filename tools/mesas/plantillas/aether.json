@@ -1,0 +1,43 @@
+{
+  "aether:repairing": {
+    "tam": [82, 54],
+    "piezas": [
+      { "t": "aether:textures/gui/menu/altar.png", "u": 55, "v": 16, "w": 82, "h": 54, "x": 0, "y": 0 },
+      { "t": "aether:textures/gui/sprites/menu/burn_progress.png", "u": 0, "v": 0, "w": 24, "h": 16, "x": 24, "y": 18 },
+      { "t": "aether:textures/gui/sprites/menu/lit_progress.png", "u": 0, "v": 0, "w": 14, "h": 14, "x": 1, "y": 20 }
+    ],
+    "e": [[1, 1]],
+    "s": [[61, 19]]
+  },
+  "aether:enchanting": "aether:repairing",
+  "aether:freezing": {
+    "tam": [82, 54],
+    "piezas": [
+      { "t": "aether:textures/gui/menu/freezer.png", "u": 55, "v": 16, "w": 82, "h": 54, "x": 0, "y": 0 },
+      { "t": "aether:textures/gui/sprites/menu/burn_progress.png", "u": 0, "v": 0, "w": 24, "h": 16, "x": 24, "y": 18 },
+      { "t": "aether:textures/gui/sprites/menu/lit_progress.png", "u": 0, "v": 0, "w": 14, "h": 14, "x": 1, "y": 20 }
+    ],
+    "e": [[1, 1]],
+    "s": [[61, 19]]
+  },
+  "aether:incubation": {
+    "tam": [74, 54],
+    "piezas": [
+      { "t": "aether:textures/gui/menu/incubator.png", "u": 72, "v": 16, "w": 74, "h": 54, "x": 0, "y": 0 },
+      { "t": "aether:textures/gui/sprites/menu/incubation_progress.png", "u": 0, "v": 0, "w": 10, "h": 54, "x": 31, "y": 0 },
+      { "t": "aether:textures/gui/sprites/menu/lit_progress.png", "u": 0, "v": 0, "w": 14, "h": 14, "x": 1, "y": 20 },
+      { "ranura_salida": [52, 19] }
+    ],
+    "e": [[1, 1]],
+    "s": [[52, 19]]
+  },
+  "aether:swet_ball_conversion": {
+    "tam": [84, 28],
+    "piezas": [{ "t": "aether:textures/gui/menu/jei_render.png", "u": 0, "v": 0, "w": 84, "h": 28, "x": 0, "y": 0 }],
+    "e": [[8, 6]],
+    "s": [[60, 6]]
+  },
+  "aether:icestone_freezable": "aether:swet_ball_conversion",
+  "aether:accessory_freezable": "aether:swet_ball_conversion",
+  "aether:ambrosium_enchanting": "aether:swet_ball_conversion"
+}

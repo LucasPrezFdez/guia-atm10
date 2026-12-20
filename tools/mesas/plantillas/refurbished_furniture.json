@@ -1,0 +1,137 @@
+{
+  "refurbished_furniture:workbench_constructing": [
+    {
+      "tam": [118, 64],
+      "piezas": [
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 0, "w": 118, "h": 64, "x": 0, "y": 0 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 23, "y": 23 }
+      ],
+      "e": [[24, 24]],
+      "s": [[96, 24]]
+    },
+    {
+      "tam": [118, 64],
+      "piezas": [
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 0, "w": 118, "h": 64, "x": 0, "y": 0 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 14, "y": 23 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 32, "y": 23 }
+      ],
+      "e": [[15, 24], [33, 24]],
+      "s": [[96, 24]]
+    },
+    {
+      "tam": [118, 64],
+      "piezas": [
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 0, "w": 118, "h": 64, "x": 0, "y": 0 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 5, "y": 23 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 23, "y": 23 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 41, "y": 23 }
+      ],
+      "e": [[6, 24], [24, 24], [42, 24]],
+      "s": [[96, 24]]
+    },
+    {
+      "tam": [118, 64],
+      "piezas": [
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 0, "w": 118, "h": 64, "x": 0, "y": 0 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 5, "y": 14 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 23, "y": 14 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 41, "y": 14 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 5, "y": 32 }
+      ],
+      "e": [[6, 15], [24, 15], [42, 15], [6, 33]],
+      "s": [[96, 24]]
+    },
+    {
+      "tam": [118, 64],
+      "piezas": [
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 0, "w": 118, "h": 64, "x": 0, "y": 0 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 5, "y": 14 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 23, "y": 14 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 41, "y": 14 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 5, "y": 32 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 23, "y": 32 }
+      ],
+      "e": [[6, 15], [24, 15], [42, 15], [6, 33], [24, 33]],
+      "s": [[96, 24]]
+    },
+    {
+      "tam": [118, 64],
+      "piezas": [
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 0, "w": 118, "h": 64, "x": 0, "y": 0 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 5, "y": 14 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 23, "y": 14 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 41, "y": 14 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 5, "y": 32 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 23, "y": 32 },
+        { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 0, "v": 64, "w": 18, "h": 18, "x": 41, "y": 32 }
+      ],
+      "e": [[6, 15], [24, 15], [42, 15], [6, 33], [24, 33], [42, 33]],
+      "s": [[96, 24]]
+    }
+  ],
+  "refurbished_furniture:cutting_board_slicing": {
+    "tam": [133, 36],
+    "piezas": [
+      { "t": "refurbished_furniture:textures/gui/jei.png", "u": 0, "v": 36, "w": 133, "h": 36, "x": 0, "y": 0 },
+      { "icono": "i/refurbished_furniture:knife", "x": 73, "y": 11 }
+    ],
+    "e": [[25, 6]],
+    "s": [[111, 10]]
+  },
+  "refurbished_furniture:cutting_board_combining": {
+    "tam": [99, 100],
+    "piezas": [{ "t": "refurbished_furniture:textures/gui/jei.png", "u": 157, "v": 156, "w": 99, "h": 100, "x": 0, "y": 0 }],
+    "e": [[25, 69], [25, 53], [25, 37], [25, 21], [25, 5]],
+    "s": [[77, 69]]
+  },
+  "refurbished_furniture:oven_baking": {
+    "tam": [79, 62],
+    "piezas": [
+      { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 177, "v": 0, "w": 79, "h": 62, "x": 0, "y": 0 },
+      { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 120, "v": 0, "w": 40, "h": 40, "x": 5, "y": 10 },
+      { "t": "refurbished_furniture:textures/gui/jei2.png", "u": 160, "v": 0, "w": 17, "h": 16, "x": 57, "y": 23 }
+    ],
+    "e": [[58, 5]],
+    "s": [[58, 41]]
+  },
+  "refurbished_furniture:frying_pan_cooking": {
+    "tam": [124, 82],
+    "piezas": [
+      { "t": "refurbished_furniture:textures/gui/jei.png", "u": 0, "v": 72, "w": 124, "h": 82, "x": 0, "y": 0 },
+      { "t": "refurbished_furniture:textures/gui/jei.png", "u": 93, "v": 0, "w": 24, "h": 17, "x": 71, "y": 36 },
+      { "color": "#00000033", "x": 102, "y": 5, "w": 16, "h": 16 },
+      { "icono": "i/minecraft:campfire", "x": 102, "y": 5 },
+      { "icono": "i/refurbished_furniture:spatula", "x": 74, "y": 8 }
+    ],
+    "e": [[27, 6]],
+    "s": [[102, 36]]
+  },
+  "refurbished_furniture:freezer_solidifying": {
+    "tam": [93, 36],
+    "piezas": [
+      { "t": "refurbished_furniture:textures/gui/jei.png", "u": 0, "v": 0, "w": 93, "h": 36, "x": 0, "y": 0 },
+      { "t": "refurbished_furniture:textures/gui/jei.png", "u": 93, "v": 0, "w": 24, "h": 17, "x": 30, "y": 9 }
+    ],
+    "e": [[7, 10]],
+    "s": [[67, 10]]
+  },
+  "refurbished_furniture:toaster_heating": {
+    "tam": [105, 57],
+    "piezas": [
+      { "t": "refurbished_furniture:textures/gui/jei.png", "u": 151, "v": 0, "w": 105, "h": 57, "x": 0, "y": 0 },
+      { "t": "refurbished_furniture:textures/gui/jei.png", "u": 93, "v": 0, "w": 24, "h": 17, "x": 52, "y": 19 }
+    ],
+    "e": [[18, 4]],
+    "s": [[83, 19]]
+  },
+  "refurbished_furniture:microwave_heating": {
+    "tam": [93, 36],
+    "piezas": [
+      { "t": "refurbished_furniture:textures/gui/jei.png", "u": 0, "v": 154, "w": 93, "h": 36, "x": 0, "y": 0 },
+      { "t": "refurbished_furniture:textures/gui/jei.png", "u": 93, "v": 154, "w": 24, "h": 17, "x": 30, "y": 9 }
+    ],
+    "e": [[7, 10]],
+    "s": [[67, 10]]
+  }
+}

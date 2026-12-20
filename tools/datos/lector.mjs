@@ -35,6 +35,8 @@ function leerArchivo(z, archivo, nivel) {
         const j = leerJson(abrir());
         if (j) salida.etiquetas.push([m[2], m[1] + ':' + m[3], (j.values || []), !!j.replace]);
       } else if ((m = nombre.match(/^data\/([^/]+)\/(forbidden_arcanus\/hephaestus_forge\/ritual|productivebees|mysticalcustomization|rechiseled|chipped|chiselingrecipes|chiseling_recipes|hostilenetworks?|data_models)\/(.+)\.json$/))) salida.extras.push([m[2], m[1] + ':' + m[3], abrir().toString('utf8')]);
+      // Lo que sueltan las plantas en la Botany Pot
+      else if ((m = nombre.match(/^data\/(botanypots|botanytrees)\/loot_table\/(.+)\.json$/))) salida.extras.push(['botin', m[1] + ':' + m[2], abrir().toString('utf8')]);
     } else if (nombre.startsWith('assets/')) {
       if ((m = nombre.match(/^assets\/([^/]+)\/models\/item\/(.+)\.json$/))) salida.modelos.push(m[1] + ':' + m[2]);
       else if ((m = nombre.match(/^assets\/([^/]+)\/blockstates\/(.+)\.json$/))) salida.estados.push(m[1] + ':' + m[2]);

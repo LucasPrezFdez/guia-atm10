@@ -1,0 +1,20 @@
+{
+  "hostilenetworks:loot_fabricator": {
+    "tam": [103,30],
+    "piezas": [
+      {"t":"hostilenetworks:textures/jei/loot_fabricator.png","u":0,"v":0,"w":103,"h":30,"x":0,"y":0},
+      {"t":"hostilenetworks:textures/jei/loot_fabricator.png","u":0,"v":30,"w":35,"h":6,"x":34,"y":12}
+    ],
+    "e": [[9,7]],
+    "s": [[79,7]]
+  },
+  "hostilenetworks:sim_chamber": {
+    "tam": [116,43],
+    "piezas": [
+      {"t":"hostilenetworks:textures/jei/sim_chamber.png","u":0,"v":0,"w":116,"h":43,"x":0,"y":0},
+      {"t":"hostilenetworks:textures/jei/sim_chamber.png","u":0,"v":43,"w":35,"h":6,"x":52,"y":9}
+    ],
+    "e": [{"i":0,"en":[28,4]},{"i":1,"en":[4,4]}],
+    "s": [[96,4],[66,26]]
+  }
+}

@@ -20,7 +20,7 @@ export function recetasExtra(m) {
       const mejora = /upgrade_tier/.test(r.type || '') ? r.upgraded_tier || r.tier || (j.forge_tier || 1) + 1 : 0;
       salida.push([id + '/ritual', {
         type: 'forbidden_arcanus:hephaestus_forge_ritual', nivel: j.forge_tier || 1, esencias: j.essences || {},
-        base: j.main_ingredient, ingredients: (j.inputs || []).map((x) => ({ count: x.amount || 1, ingredient: x.ingredient })),
+        base: j.main_ingredient, ingredients: (j.inputs || []).flatMap((x) => Array(x.amount || 1).fill({ ingredient: x.ingredient })),  // un pedestal por unidad
         result: mejora ? { id: 'forbidden_arcanus:hephaestus_forge_tier_' + mejora } : resultado,
       }]);
     } else if (carpeta === 'data_models') {

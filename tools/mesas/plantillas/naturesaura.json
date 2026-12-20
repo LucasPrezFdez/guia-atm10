@@ -1,0 +1,18 @@
+{
+  "naturesaura:altar": [
+    {"tam":[103,57],"piezas":[{"t":"naturesaura:textures/gui/jei/altar.png","u":0,"v":0,"w":103,"h":57,"x":0,"y":0},{"icono":"i/naturesaura:nature_altar","x":38,"y":19,"tam":16}],"e":[[1,19]],"s":[[81,19]]},
+    {"tam":[103,57],"piezas":[{"t":"naturesaura:textures/gui/jei/altar.png","u":0,"v":0,"w":103,"h":57,"x":0,"y":0}],"e":[[1,19],[38,19]],"s":[[81,19]]}
+  ],
+  "naturesaura:animal_spawner": {"tam":[72,86],"piezas":[{"t":"naturesaura:textures/gui/jei/animal_spawner.png","u":0,"v":0,"w":72,"h":86,"x":0,"y":0}],"e":[[1,69],[19,69],[37,69],[55,69]],"s":[[28,25]]},
+  "naturesaura:offering": {"tam":[87,36],"piezas":[{"t":"naturesaura:textures/gui/jei/offering.png","u":0,"v":0,"w":87,"h":36,"x":0,"y":0}],"e":[[1,15],[28,1]],"s":[[66,15]]},
+  "naturesaura:tree_ritual": [
+    {"tam":[146,86],"piezas":[{"t":"naturesaura:textures/gui/jei/tree_ritual.png","u":0,"v":0,"w":146,"h":86,"x":0,"y":0}],"e":[[35,1],{"i":1,"en":[35,35]}],"s":[[125,35]]},
+    {"tam":[146,86],"piezas":[{"t":"naturesaura:textures/gui/jei/tree_ritual.png","u":0,"v":0,"w":146,"h":86,"x":0,"y":0}],"e":[[35,1],[35,69],{"i":2,"en":[35,35]}],"s":[[125,35]]},
+    {"tam":[146,86],"piezas":[{"t":"naturesaura:textures/gui/jei/tree_ritual.png","u":0,"v":0,"w":146,"h":86,"x":0,"y":0}],"e":[[35,1],[35,69],[1,35],{"i":3,"en":[35,35]}],"s":[[125,35]]},
+    {"tam":[146,86],"piezas":[{"t":"naturesaura:textures/gui/jei/tree_ritual.png","u":0,"v":0,"w":146,"h":86,"x":0,"y":0}],"e":[[35,1],[35,69],[1,35],[69,35],{"i":4,"en":[35,35]}],"s":[[125,35]]},
+    {"tam":[146,86],"piezas":[{"t":"naturesaura:textures/gui/jei/tree_ritual.png","u":0,"v":0,"w":146,"h":86,"x":0,"y":0}],"e":[[35,1],[35,69],[1,35],[69,35],[12,12],{"i":5,"en":[35,35]}],"s":[[125,35]]},
+    {"tam":[146,86],"piezas":[{"t":"naturesaura:textures/gui/jei/tree_ritual.png","u":0,"v":0,"w":146,"h":86,"x":0,"y":0}],"e":[[35,1],[35,69],[1,35],[69,35],[12,12],[58,58],{"i":6,"en":[35,35]}],"s":[[125,35]]},
+    {"tam":[146,86],"piezas":[{"t":"naturesaura:textures/gui/jei/tree_ritual.png","u":0,"v":0,"w":146,"h":86,"x":0,"y":0}],"e":[[35,1],[35,69],[1,35],[69,35],[12,12],[58,58],[58,12],{"i":7,"en":[35,35]}],"s":[[125,35]]},
+    {"tam":[146,86],"piezas":[{"t":"naturesaura:textures/gui/jei/tree_ritual.png","u":0,"v":0,"w":146,"h":86,"x":0,"y":0}],"e":[[35,1],[35,69],[1,35],[69,35],[12,12],[58,58],[58,12],[12,58],{"i":8,"en":[35,35]}],"s":[[125,35]]}
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "apothic_enchanting:infusion": {"tam":[170,56],"piezas":[{"t":"apothic_enchanting:textures/gui/enchanting_jei.png","u":0,"v":0,"w":170,"h":56,"x":0,"y":0}],"e":[[6,6]],"s":[[37,6]]},
+  "apothic_enchanting:keep_nbt_infusion": "apothic_enchanting:infusion"
+}

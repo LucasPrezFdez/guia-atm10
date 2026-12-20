@@ -1,0 +1,29 @@
+{
+  "rechiseled:chiseling": {
+    "tam": [260,152],
+    "piezas": [
+      {"t":"rechiseled:textures/screen/chiseling_background.png","u":0,"v":0,"w":260,"h":152,"x":0,"y":0},
+      {"t":"rechiseled:textures/screen/buttons.png","u":0,"v":22,"w":20,"h":22,"x":9,"y":34},
+      {"t":"rechiseled:textures/screen/scroller.png","u":0,"v":30,"w":12,"h":15,"x":132,"y":34},
+      {"t":"rechiseled:textures/screen/filter_buttons.png","u":0,"v":0,"w":12,"h":12,"x":131,"y":18},
+      {"t":"rechiseled:textures/screen/grey_buttons.png","u":0,"v":0,"w":19,"h":21,"sw":19,"sh":21,"x":227,"y":21},
+      {"t":"rechiseled:textures/screen/icon_3x3_grey.png","w":17,"h":17,"sw":641,"sh":641,"x":228,"y":23},
+      {"t":"rechiseled:textures/screen/grey_buttons.png","u":0,"v":0,"w":19,"h":21,"sw":19,"sh":21,"x":227,"y":44},
+      {"t":"rechiseled:textures/screen/icon_3x1_grey.png","w":17,"h":17,"sw":452,"sh":452,"x":228,"y":46},
+      {"t":"rechiseled:textures/screen/grey_buttons.png","u":0,"v":21,"w":19,"h":21,"sw":19,"sh":21,"x":227,"y":67},
+      {"t":"rechiseled:textures/screen/icon_1x1.png","w":17,"h":17,"sw":251,"sh":251,"x":228,"y":69},
+      {"t":"rechiseled:textures/screen/grey_buttons.png","u":0,"v":21,"w":12,"h":13,"sw":19,"sh":21,"x":210,"y":99},
+      {"t":"rechiseled:textures/screen/icon_1x1.png","w":10,"h":9,"sw":251,"sh":251,"x":211,"y":101},
+      {"t":"rechiseled:textures/screen/grey_buttons.png","u":0,"v":0,"w":12,"h":13,"sw":19,"sh":21,"x":210,"y":113},
+      {"t":"rechiseled:textures/screen/icon_stairs.png","w":10,"h":9,"sw":251,"sh":251,"x":211,"y":115},
+      {"t":"rechiseled:textures/screen/grey_buttons.png","u":0,"v":0,"w":12,"h":13,"sw":19,"sh":21,"x":210,"y":127},
+      {"t":"rechiseled:textures/screen/icon_slab.png","w":10,"h":9,"sw":251,"sh":251,"x":211,"y":129},
+      {"t":"rechiseled:textures/screen/grey_buttons.png","u":0,"v":0,"w":15,"h":16,"sw":19,"sh":21,"x":229,"y":112},
+      {"t":"rechiseled:textures/screen/icon_connecting_false.png","w":13,"h":12,"sw":678,"sh":615,"x":230,"y":114},
+      {"t":"rechiseled:textures/screen/grey_buttons.png","u":0,"v":0,"w":19,"h":21,"sw":19,"sh":21,"x":157,"y":109},
+      {"t":"rechiseled:textures/item/chisel.png","w":17,"h":17,"sw":16,"sh":16,"x":158,"y":111}
+    ],
+    "e": [[185,112]],
+    "s": [{"i":0,"en":[11,37]},{"i":0,"en":[165,30,48,48]}]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "irons_spellbooks:alchemist_cauldron_fill": [
+    {
+      "tam": [125, 39],
+      "piezas": [
+        { "t": "irons_spellbooks:textures/gui/jei_alchemist_cauldron.png", "u": 0, "v": 0, "w": 125, "h": 19, "x": 0, "y": 0 },
+        { "icono": "i/irons_spellbooks:alchemist_cauldron", "x": 51, "y": 17, "tam": 22 }
+      ],
+      "e": [[1, 1]],
+      "fe": [[54, 1, 16, 16]],
+      "s": [[108, 1]]
+    },
+    {
+      "tam": [125, 39],
+      "piezas": [
+        { "t": "irons_spellbooks:textures/gui/jei_alchemist_cauldron.png", "u": 0, "v": 0, "w": 125, "h": 19, "x": 0, "y": 0 },
+        { "icono": "i/irons_spellbooks:alchemist_cauldron", "x": 51, "y": 17, "tam": 22 }
+      ],
+      "e": [[1, 1]],
+      "fe": [[54, 1, 16, 16]],
+      "s": [[108, 17]],
+      "fs": [[108, 1, 16, 16]]
+    }
+  ],
+  "irons_spellbooks:alchemist_cauldron_empty": "irons_spellbooks:alchemist_cauldron_fill",
+  "irons_spellbooks:alchemist_cauldron_brew": "irons_spellbooks:alchemist_cauldron_fill"
+}

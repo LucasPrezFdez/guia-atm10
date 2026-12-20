@@ -1,0 +1,68 @@
+{
+  "ad_astra:compressing": {
+    "tam": [184,111],
+    "piezas": [
+      { "t": "ad_astra:textures/gui/container/compressor.png", "u": 0, "v": 0, "w": 184, "h": 104, "x": 0, "y": 0 },
+      { "t": "ad_astra:textures/gui/container/compressor.png", "u": 0, "v": 194, "w": 184, "h": 7, "x": 0, "y": 104 },
+      { "t": "ad_astra:textures/gui/sprites/hammer.png", "u": 0, "v": 0, "w": 15, "h": 16, "x": 72, "y": 59 },
+      { "t": "ad_astra:textures/gui/sprites/energy_bar.png", "u": 0, "v": 0, "w": 13, "h": 46, "x": 150, "y": 43 }
+    ],
+    "e": [[47,58]],
+    "s": [[95,58]]
+  },
+  "ad_astra:alloying": {
+    "tam": [184,117],
+    "piezas": [
+      { "t": "ad_astra:textures/gui/container/etrionic_blast_furnace.png", "u": 0, "v": 0, "w": 184, "h": 110, "x": 0, "y": 0 },
+      { "t": "ad_astra:textures/gui/container/etrionic_blast_furnace.png", "u": 0, "v": 194, "w": 184, "h": 7, "x": 0, "y": 110 },
+      { "t": "ad_astra:textures/gui/sprites/etrionic_blast_furnace_overlay.png", "u": 0, "v": 0, "w": 32, "h": 43, "x": 30, "y": 51 },
+      { "t": "ad_astra:textures/gui/sprites/arrow.png", "u": 0, "v": 0, "w": 20, "h": 12, "x": 75, "y": 50 },
+      { "t": "ad_astra:textures/gui/sprites/energy_bar.png", "u": 0, "v": 0, "w": 13, "h": 46, "x": 152, "y": 36 }
+    ],
+    "e": [[29,38], [47,38], [29,57], [47,57]],
+    "s": [[101,38], [119,38], [101,57], [119,57]]
+  },
+  "ad_astra:cryo_freezing": {
+    "tam": [177,103],
+    "piezas": [
+      { "t": "ad_astra:textures/gui/container/cryo_freezer.png", "u": 0, "v": 0, "w": 177, "h": 96, "x": 0, "y": 0 },
+      { "t": "ad_astra:textures/gui/container/cryo_freezer.png", "u": 0, "v": 177, "w": 177, "h": 7, "x": 0, "y": 96 },
+      { "t": "ad_astra:textures/gui/sprites/energy_bar.png", "u": 0, "v": 0, "w": 13, "h": 46, "x": 149, "y": 28 },
+      { "t": "ad_astra:textures/gui/sprites/snowflake.png", "u": 0, "v": 0, "w": 13, "h": 13, "x": 54, "y": 71 },
+      { "t": "ad_astra:textures/gui/sprites/fluid_bar.png", "u": 0, "v": 0, "w": 12, "h": 46, "x": 86, "y": 38 }
+    ],
+    "e": [[26,70]],
+    "fs": [[86,38,12,46]]
+  },
+  "ad_astra:oxygen_loading": {
+    "tam": [177,100],
+    "piezas": [
+      { "t": "ad_astra:textures/gui/container/oxygen_loader.png", "u": 0, "v": 0, "w": 177, "h": 93, "x": 0, "y": 0 },
+      { "t": "ad_astra:textures/gui/container/oxygen_loader.png", "u": 0, "v": 177, "w": 177, "h": 7, "x": 0, "y": 93 },
+      { "t": "ad_astra:textures/gui/sprites/energy_bar.png", "u": 0, "v": 0, "w": 13, "h": 46, "x": 150, "y": 23 },
+      { "t": "ad_astra:textures/gui/sprites/fluid_bar.png", "u": 0, "v": 0, "w": 12, "h": 46, "x": 43, "y": 22 },
+      { "t": "ad_astra:textures/gui/sprites/fluid_bar.png", "u": 0, "v": 0, "w": 12, "h": 46, "x": 100, "y": 22 }
+    ],
+    "fe": [[43,22,12,46]],
+    "fs": [[100,22,12,46]]
+  },
+  "ad_astra:refining": {"tam":[177,100],"piezas":[{"t":"ad_astra:textures/gui/container/fuel_refinery.png","u":0,"v":0,"w":177,"h":93,"x":0,"y":0},{"t":"ad_astra:textures/gui/container/fuel_refinery.png","u":0,"v":177,"w":177,"h":7,"x":0,"y":93},{"t":"ad_astra:textures/gui/sprites/energy_bar.png","u":0,"v":0,"w":13,"h":46,"x":150,"y":23},{"t":"ad_astra:textures/gui/sprites/fluid_bar.png","u":0,"v":0,"w":12,"h":46,"x":43,"y":22},{"t":"ad_astra:textures/gui/sprites/fluid_bar.png","u":0,"v":0,"w":12,"h":46,"x":100,"y":22}],"fe":[[43,22,12,46]],"fs":[[100,22,12,46]]},
+  "ad_astra:nasa_workbench": {
+    "tam": [177,147],
+    "piezas": [
+      { "t": "ad_astra:textures/gui/container/nasa_workbench.png", "u": 0, "v": 0, "w": 177, "h": 140, "x": 0, "y": 0 },
+      { "t": "ad_astra:textures/gui/container/nasa_workbench.png", "u": 0, "v": 217, "w": 177, "h": 7, "x": 0, "y": 140 }
+    ],
+    "e": [[56,20], [47,38], [65,38], [47,56], [65,56], [47,74], [65,74], [29,92], [47,92], [65,92], [83,92], [29,110], [56,110], [83,110]],
+    "s": [[129,56]]
+  },
+  "ad_astra:space_station_recipe": {
+    "tam": [146,32],
+    "piezas": [
+      { "ranura": [[3,8],[21,8],[39,8],[57,8]] },
+      { "flecha": [80,8] },
+      { "icono": "i/ad_astra:earth_globe", "x": 112, "y": 0, "tam": 32 }
+    ],
+    "e": [[3,8], [21,8], [39,8], [57,8]]
+  }
+}

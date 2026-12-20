@@ -1,0 +1,4 @@
+{
+  "minecolonies:composting": {"tam":[82,50],"piezas":[{"icono":"i/minecolonies:barrel_block","x":21,"y":8,"tam":40},{"ranura":[[1,1],[63,1]]}],"e":[[1,1]],"s":[[63,1]]},
+  "minecolonies:zero_waste": "minecraft:crafting_shaped"
+}

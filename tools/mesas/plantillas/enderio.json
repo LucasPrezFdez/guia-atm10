@@ -1,0 +1,104 @@
+{
+  "enderio:sag_milling": {
+    "tam": [123,65],
+    "piezas": [
+      {"t":"enderio:textures/gui/viewer/sag_mill.png","u":0,"v":0,"w":123,"h":65,"x":0,"y":0}
+    ],
+    "e": [[32,1]],
+    "s": [[1,48],[22,48],[43,48],[64,48]]
+  },
+  "enderio:alloy_smelting": {
+    "tam": [107,73],
+    "piezas": [
+      {"t":"enderio:textures/gui/viewer/alloy_smelter.png","u":0,"v":0,"w":107,"h":73,"x":0,"y":0},
+      {"t":"enderio:textures/gui/screen/stirling_generator.png","u":176,"v":0,"w":14,"h":14,"x":3,"y":29},
+      {"t":"enderio:textures/gui/screen/stirling_generator.png","u":176,"v":0,"w":14,"h":14,"x":51,"y":29}
+    ],
+    "e": [[1,11],[26,1],[50,11]],
+    "s": [[26,52]]
+  },
+  "enderio:slicing": {
+    "tam": [108,60],
+    "piezas": [
+      {"t":"enderio:textures/gui/viewer/slice_and_splice.png","u":0,"v":0,"w":108,"h":60,"x":0,"y":0},
+      {"icono":"i/minecraft:iron_axe","x":11,"y":1,"tam":16},
+      {"icono":"i/minecraft:shears","x":29,"y":1,"tam":16}
+    ],
+    "e": [[1,25],[19,25],[37,25],[1,43],[19,43],[37,43]],
+    "s": [[91,34]]
+  },
+  "enderio:enchanting": {
+    "tam": [146,40],
+    "piezas": [
+      {"t":"enderio:textures/gui/screen/enchanter.png","u":15,"v":24,"w":146,"h":40,"x":0,"y":0}
+    ],
+    "e": [[1,11],[50,11],[70,11]],
+    "s": [[129,11]]
+  },
+  "enderio:soul_binding": {
+    "tam": [118,44],
+    "piezas": [
+      {"t":"enderio:textures/gui/screen/soul_binder.png","u":35,"v":30,"w":118,"h":44,"x":0,"y":0},
+      {"icono":"i/enderio:soul_vial","x":77,"y":4,"tam":16}
+    ],
+    "e": [[3,4],[24,4]],
+    "s": [[99,4]]
+  },
+  "enderio:tank": [{
+    "tam": [94,53],
+    "piezas": [
+      {"t":"enderio:textures/gui/screen/tank.png","u":41,"v":18,"w":94,"h":53,"x":0,"y":0}
+    ],
+    "e": [[3,3]],
+    "s": [[3,34]],
+    "fs": [[39,3,16,47]]
+  }, {
+    "tam": [94,53],
+    "piezas": [
+      {"t":"enderio:textures/gui/screen/tank.png","u":41,"v":18,"w":94,"h":53,"x":0,"y":0}
+    ],
+    "e": [[75,3]],
+    "s": [[75,34]],
+    "fe": [[39,3,16,47]]
+  }],
+  "enderio:vat_fermenting": {
+    "tam": [120,53],
+    "piezas": [
+      {"t":"enderio:textures/gui/screen/vat.png","u":28,"v":10,"w":120,"h":53,"x":0,"y":0}
+    ],
+    "e": [[28,2],[77,2]],
+    "s": [],
+    "fe": [[2,2,15,47]],
+    "fs": [[104,2,15,47]]
+  },
+  "enderio:painting": {
+    "tam": [134,48],
+    "piezas": [
+      {"t":"enderio:textures/gui/screen/painting_machine.png","u":14,"v":12,"w":134,"h":48,"x":0,"y":0}
+    ],
+    "e": [[53,22]],
+    "s": [[106,22]]
+  },
+  "enderio:fire_crafting": [{
+    "tam": [109,62],
+    "piezas": [
+      {"t":"enderio:textures/gui/jei_infinity.png","u":0,"v":0,"w":109,"h":62,"x":0,"y":0},
+      {"icono":"i/minecraft:deepslate","x":15,"y":22,"tam":32},
+      {"t":"minecraft:textures/block/fire_0.png","u":0,"v":0,"w":22,"h":22,"x":20,"y":7,"sw":16,"sh":16},
+      {"icono":"i/minecraft:flint_and_steel","x":88,"y":8,"tam":16}
+    ],
+    "e": [],
+    "s": [[88,39]]
+  }, {
+    "tam": [128,62],
+    "piezas": [
+      {"t":"enderio:textures/gui/jei_infinity.png","u":0,"v":0,"w":109,"h":62,"x":0,"y":0},
+      {"ranura":[108,39]},
+      {"icono":"i/minecraft:bedrock","x":15,"y":22,"tam":32},
+      {"t":"minecraft:textures/block/fire_0.png","u":0,"v":0,"w":22,"h":22,"x":20,"y":7,"sw":16,"sh":16},
+      {"icono":"i/minecraft:flint_and_steel","x":88,"y":8,"tam":16}
+    ],
+    "e": [],
+    "s": [[88,39],[108,39]]
+  }]
+}

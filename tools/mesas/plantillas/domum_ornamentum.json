@@ -1,0 +1,16 @@
+{
+  "domum_ornamentum:architects_cutter": {
+    "tam": [178, 88],
+    "piezas": [
+      { "t": "domum_ornamentum:textures/gui/container/architectscutter2.png", "u": 55, "v": 14, "w": 178, "h": 88, "x": 0, "y": 0 },
+      { "t": "domum_ornamentum:textures/gui/container/architectscutter2.png", "u": 48, "v": 202, "w": 18, "h": 18, "x": 40, "y": 51 },
+      { "t": "domum_ornamentum:textures/gui/container/architectscutter2.png", "u": 48, "v": 202, "w": 18, "h": 18, "x": 40, "y": 71 },
+      { "t": "domum_ornamentum:textures/gui/container/architectscutter2.png", "u": 12, "v": 220, "w": 12, "h": 15, "x": 165, "y": 3 },
+      { "t": "domum_ornamentum:textures/gui/container/architectscutter2.png", "u": 12, "v": 220, "w": 12, "h": 15, "x": 165, "y": 26 },
+      { "t": "domum_ornamentum:textures/gui/container/architectscutter2.png", "u": 32, "v": 202, "w": 16, "h": 18, "x": 2, "y": 3 },
+      { "t": "domum_ornamentum:textures/gui/container/architectscutter2.png", "u": 32, "v": 202, "w": 16, "h": 18, "x": 2, "y": 26 }
+    ],
+    "e": [[41, 52], [41, 72]],
+    "s": [[128, 63]]
+  }
+}

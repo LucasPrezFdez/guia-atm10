@@ -1,0 +1,5 @@
+{
+  "ars_elemental:netherite_upgrade": {"tam":[98,90],"marco":true,"piezas":[{"ranura":[78,4]},{"icono":"i/ars_nouveau:novice_spell_book","x":78,"y":4,"tam":16}],"e":[[36,7],[66,29],[55,65],[17,65],[6,29],{"i":5,"en":[36,39]}],"s":[[78,4]]},
+  "ars_elemental:head_cut": {"tam":[82,44],"marco":true,"piezas":[{"flecha":[28,21]},{"icono":"i/ars_nouveau:glyph_cut","x":31,"y":4,"tam":16}],"e":[[5,22]],"s":[[59,22]]},
+  "ars_elemental:set_horn": "minecraft:crafting_shaped"
+}

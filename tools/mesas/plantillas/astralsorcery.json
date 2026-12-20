@@ -1,0 +1,129 @@
+{
+  "astralsorcery:altar_crafting": [
+    {
+      "tam": [148, 152],
+      "si": "Altar: Illumination",
+      "piezas": [{ "t": "astralsorcery:textures/screen/jei/altar_grid_1.png", "u": 0, "v": 0, "w": 148, "h": 152, "x": 0, "y": 0 }],
+      "e": [{ "i": 0, "en": [48, 94] }, { "i": 1, "en": [66, 94] }, { "i": 2, "en": [84, 94] }, { "i": 3, "en": [48, 112] }, { "i": 4, "en": [66, 112] }, { "i": 5, "en": [84, 112] }, { "i": 6, "en": [48, 130] }, { "i": 7, "en": [66, 130] }, { "i": 8, "en": [84, 130] }],
+      "s": [[65, 18]]
+    },
+    {
+      "tam": [148, 170],
+      "si": "Altar: Resonance",
+      "piezas": [{ "t": "astralsorcery:textures/screen/jei/altar_grid_2.png", "u": 0, "v": 0, "w": 148, "h": 170, "x": 0, "y": 0 }],
+      "e": [{ "i": 0, "en": [48, 94] }, { "i": 1, "en": [66, 94] }, { "i": 2, "en": [84, 94] }, { "i": 3, "en": [48, 112] }, { "i": 4, "en": [66, 112] }, { "i": 5, "en": [84, 112] }, { "i": 6, "en": [48, 130] }, { "i": 7, "en": [66, 130] }, { "i": 8, "en": [84, 130] }, { "i": 27, "en": [29, 75] }, { "i": 28, "en": [66, 75] }, { "i": 29, "en": [103, 75] }, { "i": 32, "en": [29, 112] }, { "i": 33, "en": [66, 112] }, { "i": 34, "en": [103, 112] }, { "i": 37, "en": [29, 149] }, { "i": 38, "en": [66, 149] }, { "i": 39, "en": [103, 149] }],
+      "s": [[65, 18]]
+    },
+    {
+      "tam": [148, 222],
+      "si": "Altar: Resonance",
+      "piezas": [
+        { "t": "astralsorcery:textures/screen/jei/altar_grid_2.png", "u": 0, "v": 0, "w": 148, "h": 220, "x": 0, "y": 0 },
+        { "color": "#c6c6c6", "x": 0, "y": 220, "w": 148, "h": 2 },
+        { "t": "astralsorcery:textures/screen/jei/altar_grid_additional.png", "u": 0, "v": 0, "w": 130, "h": 34, "x": 9, "y": 187 }
+      ],
+      "e": [{ "i": 0, "en": [48, 94] }, { "i": 1, "en": [66, 94] }, { "i": 2, "en": [84, 94] }, { "i": 3, "en": [48, 112] }, { "i": 4, "en": [66, 112] }, { "i": 5, "en": [84, 112] }, { "i": 6, "en": [48, 130] }, { "i": 7, "en": [66, 130] }, { "i": 8, "en": [84, 130] }, { "i": 9, "en": [10, 188] }, { "i": 10, "en": [26, 188] }, { "i": 11, "en": [42, 188] }, { "i": 12, "en": [58, 188] }, { "i": 13, "en": [74, 188] }, { "i": 14, "en": [90, 188] }, { "i": 15, "en": [106, 188] }, { "i": 16, "en": [122, 188] }, { "i": 17, "en": [10, 204] }, { "i": 18, "en": [26, 204] }, { "i": 19, "en": [42, 204] }, { "i": 20, "en": [58, 204] }, { "i": 27, "en": [29, 75] }, { "i": 28, "en": [66, 75] }, { "i": 29, "en": [103, 75] }, { "i": 32, "en": [29, 112] }, { "i": 33, "en": [66, 112] }, { "i": 34, "en": [103, 112] }, { "i": 37, "en": [29, 149] }, { "i": 38, "en": [66, 149] }, { "i": 39, "en": [103, 149] }],
+      "s": [[65, 18]]
+    },
+    {
+      "tam": [148, 188],
+      "piezas": [{ "t": "astralsorcery:textures/screen/jei/altar_grid_3.png", "u": 0, "v": 0, "w": 148, "h": 188, "x": 0, "y": 0 }],
+      "e": [{ "i": 0, "en": [48, 94] }, { "i": 1, "en": [66, 94] }, { "i": 2, "en": [84, 94] }, { "i": 3, "en": [48, 112] }, { "i": 4, "en": [66, 112] }, { "i": 5, "en": [84, 112] }, { "i": 6, "en": [48, 130] }, { "i": 7, "en": [66, 130] }, { "i": 8, "en": [84, 130] }, { "i": 21, "en": [10, 56] }, { "i": 22, "en": [29, 56] }, { "i": 23, "en": [66, 56] }, { "i": 24, "en": [103, 56] }, { "i": 25, "en": [122, 56] }, { "i": 26, "en": [10, 75] }, { "i": 27, "en": [29, 75] }, { "i": 28, "en": [66, 75] }, { "i": 29, "en": [103, 75] }, { "i": 30, "en": [122, 75] }, { "i": 31, "en": [10, 112] }, { "i": 32, "en": [29, 112] }, { "i": 33, "en": [66, 112] }, { "i": 34, "en": [103, 112] }, { "i": 35, "en": [122, 112] }, { "i": 36, "en": [10, 149] }, { "i": 37, "en": [29, 149] }, { "i": 38, "en": [66, 149] }, { "i": 39, "en": [103, 149] }, { "i": 40, "en": [122, 149] }, { "i": 41, "en": [10, 168] }, { "i": 42, "en": [29, 168] }, { "i": 43, "en": [66, 168] }, { "i": 44, "en": [103, 168] }, { "i": 45, "en": [122, 168] }],
+      "s": [[65, 18]]
+    },
+    {
+      "tam": [148, 222],
+      "piezas": [
+        { "t": "astralsorcery:textures/screen/jei/altar_grid_3.png", "u": 0, "v": 0, "w": 148, "h": 220, "x": 0, "y": 0 },
+        { "color": "#c6c6c6", "x": 0, "y": 220, "w": 148, "h": 2 },
+        { "t": "astralsorcery:textures/screen/jei/altar_grid_additional.png", "u": 0, "v": 0, "w": 130, "h": 34, "x": 9, "y": 187 }
+      ],
+      "e": [{ "i": 0, "en": [48, 94] }, { "i": 1, "en": [66, 94] }, { "i": 2, "en": [84, 94] }, { "i": 3, "en": [48, 112] }, { "i": 4, "en": [66, 112] }, { "i": 5, "en": [84, 112] }, { "i": 6, "en": [48, 130] }, { "i": 7, "en": [66, 130] }, { "i": 8, "en": [84, 130] }, { "i": 9, "en": [10, 188] }, { "i": 10, "en": [26, 188] }, { "i": 11, "en": [42, 188] }, { "i": 12, "en": [58, 188] }, { "i": 13, "en": [74, 188] }, { "i": 14, "en": [90, 188] }, { "i": 15, "en": [106, 188] }, { "i": 16, "en": [122, 188] }, { "i": 17, "en": [10, 204] }, { "i": 18, "en": [26, 204] }, { "i": 19, "en": [42, 204] }, { "i": 20, "en": [58, 204] }, { "i": 21, "en": [10, 56] }, { "i": 22, "en": [29, 56] }, { "i": 23, "en": [66, 56] }, { "i": 24, "en": [103, 56] }, { "i": 25, "en": [122, 56] }, { "i": 26, "en": [10, 75] }, { "i": 27, "en": [29, 75] }, { "i": 28, "en": [66, 75] }, { "i": 29, "en": [103, 75] }, { "i": 30, "en": [122, 75] }, { "i": 31, "en": [10, 112] }, { "i": 32, "en": [29, 112] }, { "i": 33, "en": [66, 112] }, { "i": 34, "en": [103, 112] }, { "i": 35, "en": [122, 112] }, { "i": 36, "en": [10, 149] }, { "i": 37, "en": [29, 149] }, { "i": 38, "en": [66, 149] }, { "i": 39, "en": [103, 149] }, { "i": 40, "en": [122, 149] }, { "i": 41, "en": [10, 168] }, { "i": 42, "en": [29, 168] }, { "i": 43, "en": [66, 168] }, { "i": 44, "en": [103, 168] }, { "i": 45, "en": [122, 168] }],
+      "s": [[65, 18]]
+    }
+  ],
+  "astralsorcery:liquid_starlight": [
+    {
+      "tam": [116, 36],
+      "piezas": [
+        { "flecha": [58, 10] },
+        { "icono": "f/astralsorcery:liquid_starlight", "x": 84, "y": 2, "tam": 32 }
+      ],
+      "e": [{ "fila": [28, 10, 18] }],
+      "marco": true
+    },
+    {
+      "tam": [178, 36],
+      "piezas": [
+        { "flecha": [58, 10] },
+        { "icono": "f/astralsorcery:liquid_starlight", "x": 84, "y": 2, "tam": 32 },
+        { "flecha": [122, 10] }
+      ],
+      "e": [{ "fila": [28, 10, 18] }],
+      "s": [[154, 10]],
+      "marco": true
+    }
+  ],
+  "astralsorcery:focal_transmutation": {
+    "tam": [116, 54],
+    "piezas": [{ "t": "astralsorcery:textures/screen/jei/focal_transmutation.png", "u": 0, "v": 0, "w": 116, "h": 54, "x": 0, "y": 0 }],
+    "e": [[22, 18]],
+    "s": [[95, 19]]
+  },
+  "astralsorcery:lightwell": {
+    "tam": [116, 54],
+    "piezas": [
+      { "t": "astralsorcery:textures/screen/jei/lightwell.png", "u": 0, "v": 0, "w": 116, "h": 54, "x": 0, "y": 0 },
+      { "icono": "i/astralsorcery:lightwell", "x": 50, "y": 19, "tam": 16 }
+    ],
+    "e": [[3, 19]],
+    "fs": [[95, 19, 16, 16]]
+  },
+  "astralsorcery:focal_combine": [
+    {
+      "tam": [116, 54],
+      "piezas": [{ "t": "astralsorcery:textures/screen/jei/focal_combination.png", "u": 0, "v": 0, "w": 116, "h": 54, "x": 0, "y": 0 }],
+      "e": [[21, 19]],
+      "s": [[95, 19]],
+      "marco": true
+    },
+    {
+      "tam": [116, 54],
+      "piezas": [{ "t": "astralsorcery:textures/screen/jei/focal_combination.png", "u": 0, "v": 0, "w": 116, "h": 54, "x": 0, "y": 0 }],
+      "e": [[3, 1], [21, 1], [39, 1], [3, 19], [21, 19], [39, 19], [3, 37], [21, 37], [39, 37]],
+      "s": [[95, 19]],
+      "marco": true
+    }
+  ],
+  "astralsorcery:liquid_interaction": {
+    "tam": [112, 54],
+    "piezas": [
+      { "t": "astralsorcery:textures/screen/jei/liquid_interaction.png", "u": 0, "v": 0, "w": 112, "h": 54, "x": 0, "y": 0, "sw": 116 },
+      { "icono": "i/astralsorcery:chalice", "x": 3, "y": 36, "tam": 16 },
+      { "icono": "i/astralsorcery:chalice", "x": 93, "y": 36, "tam": 16 }
+    ],
+    "fe": [[3, 19, 16, 16], [93, 19, 16, 16]],
+    "s": [[47, 18]],
+    "marco": true
+  },
+  "astralsorcery:infusion": {
+    "tam": [116, 162],
+    "piezas": [
+      { "t": "astralsorcery:textures/screen/jei/infusion.png", "u": 0, "v": 0, "w": 116, "h": 162, "x": 0, "y": 0 },
+      { "icono": "f/astralsorcery:liquid_starlight", "x": 31, "y": 134, "tam": 16 },
+      { "icono": "f/astralsorcery:liquid_starlight", "x": 50, "y": 58, "tam": 16 },
+      { "icono": "f/astralsorcery:liquid_starlight", "x": 50, "y": 134, "tam": 16 },
+      { "icono": "f/astralsorcery:liquid_starlight", "x": 69, "y": 58, "tam": 16 },
+      { "icono": "f/astralsorcery:liquid_starlight", "x": 69, "y": 134, "tam": 16 },
+      { "icono": "f/astralsorcery:liquid_starlight", "x": 12, "y": 77, "tam": 16 },
+      { "icono": "f/astralsorcery:liquid_starlight", "x": 88, "y": 77, "tam": 16 },
+      { "icono": "f/astralsorcery:liquid_starlight", "x": 12, "y": 96, "tam": 16 },
+      { "icono": "f/astralsorcery:liquid_starlight", "x": 88, "y": 96, "tam": 16 },
+      { "icono": "f/astralsorcery:liquid_starlight", "x": 12, "y": 115, "tam": 16 },
+      { "icono": "f/astralsorcery:liquid_starlight", "x": 88, "y": 115, "tam": 16 }
+    ],
+    "e": [[50, 96]],
+    "fe": [[31, 58, 16, 16]],
+    "s": [[49, 18]]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "morered:soldering": {
+    "tam": [116,54],
+    "piezas": [
+      { "t": "minecraft:textures/gui/container/crafting_table.png", "u": 29, "v": 16, "w": 116, "h": 54, "x": 0, "y": 0 }
+    ],
+    "e": [[1,1], [19,1], [37,1], [1,19], [19,19], [37,19], [1,37], [19,37], [37,37]],
+    "s": [[95,19]]
+  }
+}

@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { globo, nombreMod } from '../lib/estado.svelte';
+  import { crafteo, globo, nombreMod } from '../lib/estado.svelte';
   let an = $state(0), al = $state(0), vw = $state(0), vh = $state(0);
   const x = $derived(globo.x + 18 + an > vw ? Math.max(4, globo.x - an - 14) : globo.x + 18);
   const y = $derived(Math.max(4, Math.min(globo.y - 22, vh - al - 4)));
 </script>
 
 <svelte:window bind:innerWidth={vw} bind:innerHeight={vh} />
-{#if globo.dato}
+{#if globo.dato && (!crafteo.abierto || crafteo.dentro)}
   <div class="globo" bind:offsetWidth={an} bind:offsetHeight={al} style:translate="{x}px {y}px">
     <div style:color={globo.dato.color}>{globo.dato.titulo}</div>
     {#each globo.dato.lineas ?? [] as l}<div class="linea">{l}</div>{/each}

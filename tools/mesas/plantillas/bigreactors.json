@@ -1,0 +1,44 @@
+{
+  "bigreactors:reprocessor": {
+    "tam": [106,106],
+    "piezas": [
+      { "t": "bigreactors:textures/gui/jei/reprocessor.png", "u": 0, "v": 0, "w": 96, "h": 96, "x": 5, "y": 5 },
+      { "t": "zerocore:textures/gui/base_icons.png", "u": 0, "v": 128, "w": 16, "h": 64, "x": 6, "y": 23 }
+    ],
+    "e": [[84,6]],
+    "fe": [[34,23,16,64]],
+    "s": [[84,71]]
+  },
+  "bigreactors:fluidizersolid": {
+    "tam": [94,98],
+    "piezas": [
+      { "t": "bigreactors:textures/gui/jei/fluidizer.png", "u": 0, "v": 0, "w": 84, "h": 88, "x": 5, "y": 5 },
+      { "t": "bigreactors:textures/gui/jei/fluidizer.png", "u": 0, "v": 176, "w": 24, "h": 16, "x": 45, "y": 47 },
+      { "t": "zerocore:textures/gui/base_icons.png", "u": 0, "v": 128, "w": 16, "h": 64, "x": 6, "y": 23 }
+    ],
+    "e": [[26,47]],
+    "fs": [[71,23,16,64]]
+  },
+  "bigreactors:fluidizersolidmixing": {
+    "tam": [138,98],
+    "piezas": [
+      { "t": "bigreactors:textures/gui/jei/fluidizer.png", "u": 128, "v": 0, "w": 128, "h": 88, "x": 5, "y": 5 },
+      { "t": "bigreactors:textures/gui/jei/fluidizer.png", "u": 0, "v": 176, "w": 24, "h": 16, "x": 45, "y": 47 },
+      { "t": "bigreactors:textures/gui/jei/fluidizer.png", "u": 0, "v": 192, "w": 24, "h": 16, "x": 89, "y": 47 },
+      { "t": "zerocore:textures/gui/base_icons.png", "u": 0, "v": 128, "w": 16, "h": 64, "x": 6, "y": 23 }
+    ],
+    "e": [[26,47], [116,47]],
+    "fs": [[71,23,16,64]]
+  },
+  "bigreactors:fluidizerfluidmixing": {
+    "tam": [138,98],
+    "piezas": [
+      { "t": "bigreactors:textures/gui/jei/fluidizer.png", "u": 0, "v": 88, "w": 128, "h": 88, "x": 5, "y": 5 },
+      { "t": "bigreactors:textures/gui/jei/fluidizer.png", "u": 0, "v": 176, "w": 24, "h": 16, "x": 45, "y": 47 },
+      { "t": "bigreactors:textures/gui/jei/fluidizer.png", "u": 0, "v": 192, "w": 24, "h": 16, "x": 89, "y": 47 },
+      { "t": "zerocore:textures/gui/base_icons.png", "u": 0, "v": 128, "w": 16, "h": 64, "x": 6, "y": 23 }
+    ],
+    "fe": [[26,23,16,64], [116,23,16,64]],
+    "fs": [[71,23,16,64]]
+  }
+}

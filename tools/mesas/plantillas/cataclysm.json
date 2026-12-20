@@ -1,0 +1,14 @@
+{
+  "cataclysm:weapon_fusion": {
+    "tam": [125, 18],
+    "piezas": [{ "t": "cataclysm:textures/gui/fusion.png", "u": 26, "v": 46, "w": 125, "h": 18, "x": 0, "y": 0 }],
+    "e": [[1, 1], [50, 1]],
+    "s": [[108, 1]]
+  },
+  "cataclysm:amethyst_bless": {
+    "tam": [125, 59],
+    "piezas": [{ "t": "cataclysm:textures/gui/altar_of_amethyst_jei.png", "u": 0, "v": 0, "w": 125, "h": 59, "x": 0, "y": 0 }],
+    "e": [[21, 23]],
+    "s": [[94, 23]]
+  }
+}

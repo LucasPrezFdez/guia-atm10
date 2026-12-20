@@ -11,7 +11,7 @@ fs.rmSync(DESTINO, { recursive: true, force: true });
 const copiar = (de, a, filter = () => true) => fs.cpSync(de, path.join(DESTINO, a), { recursive: true, filter });
 
 // ---------- Generadores ----------
-for (const f of ['entorno.mjs', 'formato.txt', 'preparar.mjs', 'datos', 'interfaz']) copiar(path.join(PROYECTO, 'tools', f), `tools/${f}`);
+for (const f of ['entorno.mjs', 'formato.txt', 'preparar.mjs', 'datos', 'interfaz', 'mesas/comun.mjs', 'mesas/generar.mjs', 'mesas/plantillas']) copiar(path.join(PROYECTO, 'tools', f), `tools/${f}`);
 copiar(path.join(PROYECTO, 'tools/iconos'), 'tools/iconos', (f) => !/informe\.txt$|modelos-entidad\.json$|\.gitignore$/.test(f));
 fs.writeFileSync(path.join(DESTINO, 'package.json'), '{ "type": "module" }\n');
 

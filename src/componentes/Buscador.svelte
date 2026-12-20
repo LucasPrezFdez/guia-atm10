@@ -23,9 +23,9 @@
     return () => clearTimeout(id);
   });
 
-  type Fila = { clave: string; nombre: string; sub: string; icono: string; ruta: Ruta };
+  type Fila = { clave: string; nombre: string; sub: string; icono: string; ruta: Ruta; obj?: string };
   const tut = $derived<Fila[]>((r?.tutoriales ?? []).map((t) => ({ clave: 't' + t.id, nombre: t.nombre, sub: t.frase, icono: 't/' + t.id, ruta: { p: 'tutorial', id: t.id } })));
-  const obj = $derived<Fila[]>((r?.objetos ?? []).map((o) => ({ clave: 'o' + o.id, nombre: o.nombre, sub: nombreMod(o.mod), icono: 'i/' + o.id, ruta: { p: 'recetas', id: o.id, rol: 0 } })));
+  const obj = $derived<Fila[]>((r?.objetos ?? []).map((o) => ({ clave: 'o' + o.id, nombre: o.nombre, sub: nombreMod(o.mod), icono: 'i/' + o.id, ruta: { p: 'recetas', id: o.id, rol: 0 }, obj: o.id })));
   const mis = $derived<Fila[]>((r?.misiones ?? []).map((m) => ({ clave: 'm' + m.id, nombre: m.titulo, sub: 'Misión', icono: m.icono, ruta: { p: 'misiones', capitulo: m.capitulo, mision: m.id } })));
   // Los tutoriales que llevan la búsqueda en el nombre van primero; los que solo la citan, al final
   const plano = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -62,7 +62,7 @@
             <h3>{g.t}</h3>
             <div class:rejilla={g.t === 'Objetos'}>
               {#each g.l as f, i (f.clave)}
-                <button class="fila" class:sel={sel === g.ini + i} onclick={() => abre(f)} onmousemove={() => (sel = g.ini + i)}>
+                <button class="fila" class:sel={sel === g.ini + i} data-obj={f.obj} onclick={() => abre(f)} onmousemove={() => (sel = g.ini + i)}>
                   <Icono clave={f.icono} tam={32} /><span><b>{f.nombre}</b><i>{f.sub}</i></span>
                 </button>
               {/each}

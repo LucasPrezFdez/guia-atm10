@@ -1,0 +1,41 @@
+{
+  "silentgear:alloy_making/metal": {
+    "tam": [132, 27],
+    "piezas": [
+      { "t": "silentgear:textures/gui/alloy_maker.png", "u": 15, "v": 29, "w": 132, "h": 27, "x": 0, "y": 0 },
+      { "t": "silentgear:textures/gui/alloy_maker.png", "u": 176, "v": 14, "w": 24, "h": 17, "x": 78, "y": 5 }
+    ],
+    "e": [[2, 6], [20, 6], [38, 6], [56, 6]],
+    "s": [[111, 6]]
+  },
+  "silentgear:alloy_making/gem": "silentgear:alloy_making/metal",
+  "silentgear:salvaging": {
+    "tam": [107, 54],
+    "piezas": [
+      { "t": "silentgear:textures/gui/salvager.png", "u": 8, "v": 16, "w": 107, "h": 54, "x": 0, "y": 0 },
+      { "t": "silentgear:textures/gui/salvager.png", "u": 176, "v": 14, "w": 24, "h": 17, "x": 24, "y": 18 }
+    ],
+    "e": [[1, 19]],
+    "s": [[54, 1], [72, 1], [90, 1], [54, 19], [72, 19], [90, 19], [54, 37], [72, 37], [90, 37]]
+  },
+  "silentgear:tool_action": {
+    "tam": [100, 41],
+    "piezas": [
+      { "t": "silentgear:textures/gui/tool_action_jei.png", "u": 0, "v": 0, "w": 100, "h": 41, "x": 0, "y": 0 },
+      { "icono": "i/silentgear:stone_anvil", "x": 22, "y": 22 }
+    ],
+    "e": [[22, 3], [3, 3]],
+    "s": [[76, 12]]
+  },
+  "silentgear:pressing/material": {
+    "tam": [90, 34],
+    "piezas": [
+      { "t": "silentgear:textures/gui/metal_press.png", "u": 50, "v": 26, "w": 90, "h": 34, "x": 0, "y": 0 },
+      { "t": "silentgear:textures/gui/metal_press.png", "u": 176, "v": 14, "w": 24, "h": 17, "x": 29, "y": 9 }
+    ],
+    "e": [[6, 9]],
+    "s": [[67, 9]]
+  },
+  "silentgear:compound_part": "minecraft:crafting_shaped",
+  "silentgear:conversion": "minecraft:crafting_shaped"
+}

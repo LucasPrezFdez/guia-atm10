@@ -1,0 +1,175 @@
+{
+  "oritech:pulverizer": {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 18 },
+      { "ranura": [[33, 21], [94, 21], [112, 21]] }
+    ],
+    "e": [[33, 21]],
+    "s": [[94, 21], [112, 21]]
+  },
+  "oritech:grinder": {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 18 },
+      { "ranura": [[33, 21], [94, 3], [94, 21], [94, 39]] }
+    ],
+    "e": [[33, 21]],
+    "s": [[94, 3], [94, 21], [94, 39]]
+  },
+  "oritech:centrifuge": {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 18 },
+      { "ranura": [[33, 21], [90, 21], [90, 39]] }
+    ],
+    "e": [[33, 21]],
+    "s": [[90, 21], [90, 39]]
+  },
+  "oritech:centrifuge_fluid": {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 18 },
+      { "ranura": [[33, 21], [90, 21], [90, 39]] },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 8, "y": 4 },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 118, "y": 4 }
+    ],
+    "e": [[33, 21]],
+    "fe": [[10, 6, 10, 46]],
+    "s": [[90, 21], [90, 39]],
+    "fs": [[120, 6, 10, 46]]
+  },
+  "oritech:foundry": {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 18 },
+      { "ranura": [[33, 9], [33, 27], [94, 19]] }
+    ],
+    "e": [[33, 9], [33, 27]],
+    "s": [[94, 19]]
+  },
+  "oritech:assembler": {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 18 },
+      { "ranura": [[15, 9], [33, 9], [15, 27], [33, 27], [94, 19]] }
+    ],
+    "e": [[15, 9], [33, 9], [15, 27], [33, 27]],
+    "s": [[94, 19]]
+  },
+  "oritech:atomic_forge": {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 18 },
+      { "ranura": [[27, 19], [51, 2], [51, 38], [94, 19]] }
+    ],
+    "e": [[27, 19], [51, 2], [51, 38]],
+    "s": [[94, 19]]
+  },
+  "oritech:refinery": [{
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 31, "y": 18 },
+      { "ranura": [[39, 2], [39, 44]] },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 8, "y": 4 },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 118, "y": 4 }
+    ],
+    "e": [[39, 2]],
+    "fe": [[10, 6, 10, 46]],
+    "s": [[39, 44]],
+    "fs": [[120, 6, 10, 46]]
+  }, {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 31, "y": 18 },
+      { "ranura": [[39, 2], [39, 44]] },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 8, "y": 4 },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 78, "y": 4 },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 98, "y": 4 }
+    ],
+    "e": [[39, 2]],
+    "fe": [[10, 6, 10, 46]],
+    "s": [[39, 44]],
+    "fs": [[80, 6, 10, 46], [100, 6, 10, 46]]
+  }, {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 31, "y": 18 },
+      { "ranura": [[39, 2], [39, 44]] },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 8, "y": 4 },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 78, "y": 4 },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 98, "y": 4 },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 118, "y": 4 }
+    ],
+    "e": [[39, 2]],
+    "fe": [[10, 6, 10, 46]],
+    "s": [[39, 44]],
+    "fs": [[80, 6, 10, 46], [100, 6, 10, 46], [120, 6, 10, 46]]
+  }],
+  "oritech:cooler": {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 18 },
+      { "ranura": [[94, 19]] },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 8, "y": 4 }
+    ],
+    "fe": [[10, 6, 10, 46]],
+    "s": [[94, 19]]
+  },
+  "oritech:bio_generator": {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 18 },
+      { "ranura": [[57, 4]] }
+    ],
+    "e": [[57, 4]]
+  },
+  "oritech:fuel_generator": {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 18 },
+      { "t": "oritech:textures/gui/modular/machine_gui_components.png", "u": 48, "v": 0, "w": 14, "h": 50, "x": 8, "y": 4 }
+    ],
+    "fe": [[10, 6, 10, 46]]
+  },
+  "oritech:lava_generator": "oritech:fuel_generator",
+  "oritech:steam_engine": "oritech:fuel_generator",
+  "oritech:reactor": {
+    "tam": [150, 70],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 18 },
+      { "ranura": [[32, 18]] }
+    ],
+    "e": [[32, 18]]
+  },
+  "oritech:particle_collision": {
+    "tam": [170, 66],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 57, "y": 24 },
+      { "ranura": [[25, 10], [25, 33], [90, 24]] }
+    ],
+    "e": [[25, 10], [25, 33]],
+    "s": [[90, 24]]
+  },
+  "oritech:laser": {
+    "tam": [165, 80],
+    "piezas": [
+      { "t": "jei:textures/gui/sprites/recipe_arrow.png", "u": 0, "v": 0, "w": 22, "h": 16, "x": 105, "y": 15 },
+      { "t": "oritech:textures/gui/modular/laser_recipe_background_jei.png", "u": 0, "v": 0, "w": 80, "h": 75, "x": 10, "y": 5 },
+      { "ranura": [[80, 15], [135, 15]] }
+    ],
+    "e": [[80, 15]],
+    "s": [[135, 15]]
+  },
+  "oritech:deep_drill": {
+    "tam": [118, 56],
+    "piezas": [
+      { "icono": "i/oritech:deep_drill_block", "x": 8, "y": 4, "tam": 28 },
+      { "flecha": [46, 20] },
+      { "ranura": [[14, 34]] },
+      { "ranura_salida": [86, 20] }
+    ],
+    "e": [[14, 34]],
+    "s": [[86, 20]]
+  }
+}

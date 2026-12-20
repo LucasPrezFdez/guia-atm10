@@ -1,0 +1,14 @@
+{
+  "productivetrees:sawmill": {
+    "tam": [130, 60],
+    "piezas": [{ "t": "productivetrees:textures/gui/jei/sawmill.png", "u": 0, "v": 0, "w": 130, "h": 60, "x": 0, "y": 0 }],
+    "e": [[30, 24]],
+    "s": [[88, 15], [79, 33], [97, 33]]
+  },
+  "productivetrees:tree_pollination": {
+    "tam": [130, 60],
+    "piezas": [{ "t": "productivetrees:textures/gui/jei/tree_pollination.png", "u": 0, "v": 0, "w": 130, "h": 60, "x": 0, "y": 0 }],
+    "e": [[13, 27], [56, 27]],
+    "s": [[109, 27]]
+  }
+}

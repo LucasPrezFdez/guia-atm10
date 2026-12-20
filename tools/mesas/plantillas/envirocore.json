@@ -1,0 +1,135 @@
+{
+  "envirocore:assembler": [{
+      "tam": [160,68],
+      "piezas": [
+        {"t":"envirocore:textures/gui/themes/default/assembler.png","u":0,"v":0,"w":160,"h":68,"x":0,"y":0},
+        {"t":"envirocore:textures/gui/themes/default/machines.png","u":88,"v":0,"w":8,"h":48,"x":4,"y":4},
+        {"t":"envirocore:textures/gui/themes/default/assembler.png","u":168,"v":0,"w":36,"h":6,"x":87,"y":31}
+      ],
+      "e": [{"i":0,"en":[45,5]},{"i":1,"en":[45,26]}],
+      "s": [[126,26]]
+    }, {
+      "tam": [160,68],
+      "piezas": [
+        {"t":"envirocore:textures/gui/themes/default/assembler.png","u":0,"v":0,"w":160,"h":68,"x":0,"y":0},
+        {"t":"envirocore:textures/gui/themes/default/machines.png","u":88,"v":0,"w":8,"h":48,"x":4,"y":4},
+        {"t":"envirocore:textures/gui/themes/default/assembler.png","u":168,"v":0,"w":36,"h":6,"x":87,"y":31}
+      ],
+      "e": [{"i":0,"en":[24,26]},{"i":1,"en":[66,26]},{"i":2,"en":[45,26]}],
+      "s": [[126,26]]
+    }, {
+      "tam": [160,68],
+      "piezas": [
+        {"t":"envirocore:textures/gui/themes/default/assembler.png","u":0,"v":0,"w":160,"h":68,"x":0,"y":0},
+        {"t":"envirocore:textures/gui/themes/default/machines.png","u":88,"v":0,"w":8,"h":48,"x":4,"y":4},
+        {"t":"envirocore:textures/gui/themes/default/assembler.png","u":168,"v":0,"w":36,"h":6,"x":87,"y":31}
+      ],
+      "e": [[45,5],[45,47],[24,26],[66,26],[45,26]],
+      "s": [[126,26]]
+    }],
+  "envirocore:lens_grinder": {
+    "tam": [40,68],
+    "piezas": [
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":0,"v":84,"w":4,"h":4,"x":0,"y":0,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":4,"v":84,"w":32,"h":4,"x":4,"y":0,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":8,"v":84,"w":4,"h":4,"x":36,"y":0,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":0,"v":88,"w":4,"h":60,"x":0,"y":4,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":4,"v":88,"w":32,"h":60,"x":4,"y":4,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":8,"v":88,"w":4,"h":60,"x":36,"y":4,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":0,"v":92,"w":4,"h":4,"x":0,"y":64,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":4,"v":92,"w":32,"h":4,"x":4,"y":64,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":8,"v":92,"w":4,"h":4,"x":36,"y":64,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":84,"w":4,"h":4,"x":3,"y":15,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":84,"w":2,"h":4,"x":7,"y":15,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":84,"w":4,"h":4,"x":9,"y":15,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":88,"w":4,"h":30,"x":3,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":88,"w":2,"h":30,"x":7,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":88,"w":4,"h":30,"x":9,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":92,"w":4,"h":4,"x":3,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":92,"w":2,"h":4,"x":7,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":92,"w":4,"h":4,"x":9,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":160,"v":0,"w":8,"h":36,"x":4,"y":16},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":84,"w":4,"h":4,"x":16,"y":3,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":84,"w":12,"h":4,"x":20,"y":3,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":84,"w":4,"h":4,"x":32,"y":3,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":88,"w":4,"h":12,"x":16,"y":7,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":88,"w":12,"h":12,"x":20,"y":7,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":88,"w":4,"h":12,"x":32,"y":7,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":92,"w":4,"h":4,"x":16,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":92,"w":12,"h":4,"x":20,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":92,"w":4,"h":4,"x":32,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":84,"w":4,"h":4,"x":16,"y":45,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":84,"w":12,"h":4,"x":20,"y":45,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":84,"w":4,"h":4,"x":32,"y":45,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":88,"w":4,"h":12,"x":16,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":88,"w":12,"h":12,"x":20,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":88,"w":4,"h":12,"x":32,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":92,"w":4,"h":4,"x":16,"y":61,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":92,"w":12,"h":4,"x":20,"y":61,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":92,"w":4,"h":4,"x":32,"y":61,"sw":4,"sh":4},
+      {"ranura":[[18,5],[18,47]]},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":0,"v":104,"w":16,"h":16,"x":18,"y":26},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":104,"w":16,"h":16,"x":18,"y":26}
+    ],
+    "e": [[18,5]],
+    "s": [[18,47]]
+  },
+  "envirocore:memory_programmer": {
+    "tam": [40,68],
+    "piezas": [
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":0,"v":84,"w":4,"h":4,"x":0,"y":0,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":4,"v":84,"w":32,"h":4,"x":4,"y":0,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":8,"v":84,"w":4,"h":4,"x":36,"y":0,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":0,"v":88,"w":4,"h":60,"x":0,"y":4,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":4,"v":88,"w":32,"h":60,"x":4,"y":4,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":8,"v":88,"w":4,"h":60,"x":36,"y":4,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":0,"v":92,"w":4,"h":4,"x":0,"y":64,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":4,"v":92,"w":32,"h":4,"x":4,"y":64,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":8,"v":92,"w":4,"h":4,"x":36,"y":64,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":84,"w":4,"h":4,"x":3,"y":15,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":84,"w":2,"h":4,"x":7,"y":15,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":84,"w":4,"h":4,"x":9,"y":15,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":88,"w":4,"h":30,"x":3,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":88,"w":2,"h":30,"x":7,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":88,"w":4,"h":30,"x":9,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":92,"w":4,"h":4,"x":3,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":92,"w":2,"h":4,"x":7,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":92,"w":4,"h":4,"x":9,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":160,"v":0,"w":8,"h":36,"x":4,"y":16},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":84,"w":4,"h":4,"x":16,"y":3,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":84,"w":12,"h":4,"x":20,"y":3,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":84,"w":4,"h":4,"x":32,"y":3,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":88,"w":4,"h":12,"x":16,"y":7,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":88,"w":12,"h":12,"x":20,"y":7,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":88,"w":4,"h":12,"x":32,"y":7,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":92,"w":4,"h":4,"x":16,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":92,"w":12,"h":4,"x":20,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":92,"w":4,"h":4,"x":32,"y":19,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":84,"w":4,"h":4,"x":16,"y":45,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":84,"w":12,"h":4,"x":20,"y":45,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":84,"w":4,"h":4,"x":32,"y":45,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":88,"w":4,"h":12,"x":16,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":88,"w":12,"h":12,"x":20,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":88,"w":4,"h":12,"x":32,"y":49,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":12,"v":92,"w":4,"h":4,"x":16,"y":61,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":16,"v":92,"w":12,"h":4,"x":20,"y":61,"sw":4,"sh":4},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":20,"v":92,"w":4,"h":4,"x":32,"y":61,"sw":4,"sh":4},
+      {"ranura":[[18,5],[18,47]]},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":32,"v":104,"w":16,"h":16,"x":18,"y":26},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":48,"v":104,"w":16,"h":16,"x":18,"y":26}
+    ],
+    "e": [[18,5]],
+    "s": [[18,47]]
+  },
+  "envirocore:crusher": {
+    "tam": [124,62],
+    "piezas": [
+      {"t":"envirocore:textures/gui/themes/default/crusher.png","u":3,"v":7,"w":124,"h":62,"x":0,"y":0},
+      {"t":"envirocore:textures/gui/themes/default/machines.png","u":64,"v":0,"w":8,"h":52,"x":5,"y":5},
+      {"t":"envirocore:textures/gui/themes/default/crusher.png","u":168,"v":0,"w":32,"h":4,"x":65,"y":30},
+      {"ranura":[[44,24],[102,24]]}
+    ],
+    "e": [[44,24]],
+    "s": [[102,24]]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "mob_grinding_utils:beheading": {
+    "tam": [120, 28],
+    "piezas": [
+      { "ranura": [2, 6] },
+      { "flecha": [22, 6] },
+      { "icono": "i/mob_grinding_utils:saw", "x": 48, "y": 0, "tam": 20 },
+      { "icono": "i/mob_grinding_utils:saw_upgrade_beheading", "x": 52, "y": 16, "tam": 12 },
+      { "flecha": [70, 6] },
+      { "ranura_salida": [99, 6] }
+    ],
+    "e": [[2, 6]],
+    "s": [[99, 6]]
+  },
+  "mob_grinding_utils:solidify": {
+    "tam": [91, 26],
+    "piezas": [
+      { "t": "mob_grinding_utils:textures/gui/solidifier_jei.png", "u": 0, "v": 0, "w": 91, "h": 26, "x": 0, "y": 0 },
+      { "t": "mob_grinding_utils:textures/block/fluid_xp.png", "u": 0, "v": 0, "w": 16, "h": 16, "x": 37, "y": 5 }
+    ],
+    "e": [[5, 5]],
+    "fe": [[37, 5, 16, 16]],
+    "s": [[70, 5]]
+  },
+  "mob_grinding_utils:chicken_feed": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,12 @@
+{
+  "bibliocraft:printing_table_merging": {
+    "tam": [147, 54],
+    "piezas": [
+      { "t": "bibliocraft:textures/gui/printing_table.png", "u": 16, "v": 16, "w": 147, "h": 54, "x": 0, "y": 0 },
+      { "t": "bibliocraft:textures/gui/sprites/printing_table_progress.png", "w": 24, "h": 16, "x": 94, "y": 19 }
+    ],
+    "e": [{ "i": 0, "en": [1, 1] }, { "i": 0, "en": [19, 1] }, { "i": 0, "en": [74, 19] }],
+    "s": [[126, 19]]
+  },
+  "bibliocraft:printing_table_binding_typewriter_pages": {"tam":[147,54],"piezas":[{"t":"bibliocraft:textures/gui/printing_table.png","u":16,"v":16,"w":147,"h":54,"x":0,"y":0},{"t":"bibliocraft:textures/gui/sprites/printing_table_progress.png","w":24,"h":16,"x":94,"y":19}],"e":[[1,1],[74,19]],"s":[[126,19]]}
+}

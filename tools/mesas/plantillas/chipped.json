@@ -1,0 +1,18 @@
+{
+  "chipped:workbench_block": {
+    "tam": [256,184],
+    "piezas": [
+      {"t":"chipped:textures/gui/container/workbench.png","u":0,"v":0,"w":256,"h":184,"x":0,"y":0},
+      {"t":"chipped:textures/gui/container/workbench.png","u":85,"v":166,"w":162,"h":54,"x":85,"y":41},
+      {"t":"chipped:textures/gui/container/workbench.png","u":85,"v":166,"w":162,"h":54,"x":85,"y":95},
+      {"t":"chipped:textures/gui/sprites/button.png","w":72,"h":18,"x":9,"y":101},
+      {"t":"chipped:textures/gui/sprites/single_block_button_highlighted.png","w":18,"h":18,"x":9,"y":121},
+      {"t":"chipped:textures/gui/sprites/horizontal_blocks_button.png","w":18,"h":18,"x":27,"y":121},
+      {"t":"chipped:textures/gui/sprites/vertical_blocks_button.png","w":18,"h":18,"x":45,"y":121},
+      {"t":"chipped:textures/gui/sprites/two_by_two_button.png","w":18,"h":18,"x":63,"y":121},
+      {"color":"#ffff0070","x":85,"y":166,"w":18,"h":18}
+    ],
+    "e": [[86,167]],
+    "s": [{"i":0,"en":[86,42]},{"i":0,"en":[21,38,48,48]}]
+  }
+}

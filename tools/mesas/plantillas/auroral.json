@@ -1,0 +1,13 @@
+{
+  "auroral:basin_infusion": {
+    "tam": [120, 40],
+    "piezas": [
+      { "flecha": [27, 11] },
+      { "icono": "i/auroral:glacial_basin", "x": 52, "y": 12, "tam": 16 },
+      { "flecha": [69, 11] }
+    ],
+    "e": [[10, 12]],
+    "s": [[94, 12]],
+    "marco": true
+  }
+}

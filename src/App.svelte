@@ -9,6 +9,8 @@
   import Globo from './componentes/Globo.svelte';
   import Avisos from './componentes/Avisos.svelte';
   import Buscador from './componentes/Buscador.svelte';
+  import Crafteo from './componentes/Crafteo.svelte';
+  import Guardados from './componentes/Guardados.svelte';
   import Inicio from './paginas/Inicio.svelte';
   import Mods from './paginas/Mods.svelte';
   import Tutorial from './paginas/Tutorial.svelte';
@@ -78,10 +80,13 @@
   function tecla(e: KeyboardEvent) {
     if (!preparacion || preparando) return;
     const k = e.key.toLowerCase();
-    if (e.ctrlKey && (k === 'k' || k === 'f')) { e.preventDefault(); semilla = ''; nav.buscador = true; return; }
+    if (e.ctrlKey && (k === 'k' || k === 'f')) { e.preventDefault(); semilla = ''; nav.guardados = false; nav.buscador = true; return; }
     if (e.key === 'Escape' && nav.buscador) { nav.buscador = false; return; }
+    if (e.key === 'Escape' && nav.guardados) { nav.guardados = false; return; }
     if ((e.target as HTMLElement).matches?.('input, textarea, select') || nav.buscador || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.key === '0') { e.preventDefault(); suena('cofre'); nav.guardados = !nav.guardados; return; }
     if (/^[1-9]$/.test(e.key)) { barra?.tecla(+e.key); return; }
+    if (nav.guardados) return;
     if (e.key === 'Backspace') { volver(); return; }
     if (/^[\p{L}/]$/u.test(e.key)) { e.preventDefault(); semilla = e.key === '/' ? '' : e.key; nav.buscador = true; }
   }
@@ -109,9 +114,10 @@
     {:else if nav.ruta.p === 'jugador'}<Jugador />
     {:else}<Ajustes />{/if}
   </main>
-  {#if preparacion && !preparando}<Barra bind:this={barra} />{/if}
+  {#if preparacion && !preparando}<Guardados /><Barra bind:this={barra} />{/if}
   {#if nav.buscador}<Buscador {semilla} />{/if}
   <Avisos />
+  {#if preparacion && !preparando}<Crafteo />{/if}
   <Globo />
 </div>
 

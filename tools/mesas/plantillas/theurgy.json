@@ -1,0 +1,68 @@
+{
+  "theurgy:reformation": {"tam":[181,90],"piezas":[{"icono":"i/theurgy:sulfuric_flux_emitter","x":1,"y":15,"tam":16},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":0,"v":26,"w":22,"h":16,"x":19,"y":19},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":0,"v":0,"w":18,"h":18,"x":44,"y":18},{"icono":"i/theurgy:reformation_target_pedestal","x":45,"y":35,"tam":16},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":0,"v":26,"w":22,"h":16,"x":65,"y":19},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":0,"v":0,"w":18,"h":18,"x":89,"y":54},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":0,"v":0,"w":18,"h":18,"x":89,"y":36},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":0,"v":0,"w":18,"h":18,"x":89,"y":18},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":0,"v":0,"w":18,"h":18,"x":89,"y":0},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":0,"v":0,"w":18,"h":18,"x":107,"y":54},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":0,"v":0,"w":18,"h":18,"x":107,"y":36},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":0,"v":0,"w":18,"h":18,"x":107,"y":18},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":0,"v":0,"w":18,"h":18,"x":107,"y":0},{"icono":"i/theurgy:reformation_source_pedestal","x":99,"y":73,"tam":16},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":22,"v":26,"w":22,"h":16,"x":130,"y":19},{"t":"theurgy:textures/gui/jei/recipe_gui.png","u":18,"v":0,"w":26,"h":26,"x":155,"y":14},{"icono":"i/theurgy:reformation_result_pedestal","x":160,"y":42,"tam":16}],"e":[{"i":-1,"en":[45,19]},[90,55],[90,37],[90,19],[90,1],[108,55],[108,37],[108,19],[108,1]],"s":[[160,19]]},
+  "theurgy:liquefaction": {
+    "tam": [102, 35],
+    "piezas": [
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 0, "y": 0 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 18, "y": 0 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 14, "v": 42, "w": 14, "h": 14, "x": 12, "y": 20 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 22, "v": 26, "w": 22, "h": 16, "x": 45, "y": 8 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 18, "v": 0, "w": 26, "h": 26, "x": 76, "y": 4 }
+    ],
+    "e": [[19, 1]],
+    "fe": [[1, 1, 16, 16]],
+    "s": [[81, 9]]
+  },
+  "theurgy:fermentation": {
+    "tam": [102, 37],
+    "piezas": [
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 0, "y": 0 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 18, "y": 0 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 0, "y": 18 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 18, "y": 18 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 22, "v": 26, "w": 22, "h": 16, "x": 45, "y": 8 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 18, "v": 0, "w": 26, "h": 26, "x": 76, "y": 4 }
+    ],
+    "e": [[1, 1], [19, 1], [1, 19]],
+    "fe": [[19, 19, 16, 16]],
+    "s": [[81, 9]]
+  },
+  "theurgy:digestion": "theurgy:fermentation",
+  "theurgy:incubation": {
+    "tam": [82, 60],
+    "piezas": [
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 0, "y": 0 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 0, "y": 20 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 0, "y": 41 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 14, "v": 42, "w": 14, "h": 14, "x": 28, "y": 44 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 22, "v": 26, "w": 22, "h": 16, "x": 24, "y": 22 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 18, "v": 0, "w": 26, "h": 26, "x": 56, "y": 17 }
+    ],
+    "e": [{ "i": 0, "en": [1, 1] }, { "i": 1, "en": [1, 42] }, { "i": 2, "en": [1, 21] }],
+    "s": [[61, 22]]
+  },
+  "theurgy:calcination": {
+    "tam": [82, 35],
+    "piezas": [
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 0, "y": 0 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 14, "v": 42, "w": 14, "h": 14, "x": 1, "y": 20 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 22, "v": 26, "w": 22, "h": 16, "x": 24, "y": 8 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 18, "v": 0, "w": 26, "h": 26, "x": 56, "y": 4 }
+    ],
+    "e": [[1, 1]],
+    "s": [[61, 9]]
+  },
+  "theurgy:distillation": "theurgy:calcination",
+  "theurgy:accumulation": {
+    "tam": [74, 38],
+    "piezas": [
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 0, "y": 0 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 0, "y": 20 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 22, "v": 26, "w": 22, "h": 16, "x": 24, "y": 2 },
+      { "t": "theurgy:textures/gui/jei/recipe_gui.png", "u": 0, "v": 0, "w": 18, "h": 18, "x": 55, "y": 0 }
+    ],
+    "e": [[1, 21]],
+    "fe": [[1, 1, 16, 16]],
+    "fs": [[56, 1, 16, 16]]
+  }
+}

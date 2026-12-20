@@ -1,0 +1,8 @@
+{
+  "undergarden:infuser_conversion": {
+    "tam": [126, 57],
+    "piezas": [{ "t": "undergarden:textures/gui/container/infuser/infuser.png", "u": 25, "v": 16, "w": 126, "h": 57, "x": 0, "y": 0 }],
+    "e": [[55, 1]],
+    "s": [[55, 36]]
+  }
+}

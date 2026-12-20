@@ -1,0 +1,59 @@
+{
+  "productivemetalworks:item_melting": [
+    {"tam":[165,68],"piezas":[{"t":"productivemetalworks:textures/gui/jei/item_melting.png","u":0,"v":0,"w":165,"h":68,"x":0,"y":0},{"ranura":[38,26]}],"e":[[38,26]],"fe":[[11,8,16,52]],"s":[],"fs":[[112,8,42,52]]},
+    {"tam":[165,68],"piezas":[{"t":"productivemetalworks:textures/gui/jei/item_melting.png","u":0,"v":0,"w":165,"h":68,"x":0,"y":0},{"ranura":[38,26]}],"e":[[38,26]],"fe":[[11,8,16,52]],"s":[],"fs":[[112,8,21,52],[133,8,21,52]]},
+    {"tam":[165,68],"piezas":[{"t":"productivemetalworks:textures/gui/jei/item_melting.png","u":0,"v":0,"w":165,"h":68,"x":0,"y":0},{"ranura":[38,26]}],"e":[[38,26]],"fe":[[11,8,16,52]],"s":[],"fs":[[112,8,14,52],[126,8,14,52],[140,8,14,52]]}
+  ],
+  "productivemetalworks:item_casting": {
+    "tam": [165, 68],
+    "piezas": [
+      { "t": "productivemetalworks:textures/gui/jei/item_casting.png", "u": 0, "v": 0, "w": 165, "h": 68, "x": 0, "y": 0 },
+      { "ranura": [120, 26] }
+    ],
+    "e": [[63, 26]],
+    "fe": [[26, 26, 16, 16]],
+    "s": [[120, 26]]
+  },
+  "productivemetalworks:block_casting": {
+    "tam": [165, 68],
+    "piezas": [
+      { "t": "productivemetalworks:textures/gui/jei/block_casting.png", "u": 0, "v": 0, "w": 165, "h": 68, "x": 0, "y": 0 },
+      { "ranura": [120, 26] }
+    ],
+    "e": [[63, 26]],
+    "fe": [[26, 26, 16, 16]],
+    "s": [[120, 26]]
+  },
+  "productivemetalworks:fluid_alloying": [
+    {
+      "tam": [165, 68],
+      "piezas": [{ "t": "productivemetalworks:textures/gui/jei/fluid_alloying.png", "u": 0, "v": 0, "w": 165, "h": 68, "x": 0, "y": 0 }],
+      "fe": [[12, 8, 21, 52], [33, 8, 21, 52]],
+      "fs": [[112, 8, 42, 52]]
+    },
+    {
+      "tam": [165, 68],
+      "piezas": [{ "t": "productivemetalworks:textures/gui/jei/fluid_alloying.png", "u": 0, "v": 0, "w": 165, "h": 68, "x": 0, "y": 0 }],
+      "fe": [[12, 8, 14, 52], [26, 8, 14, 52], [40, 8, 14, 52]],
+      "fs": [[112, 8, 42, 52]]
+    },
+    {
+      "tam": [165, 68],
+      "piezas": [{ "t": "productivemetalworks:textures/gui/jei/fluid_alloying.png", "u": 0, "v": 0, "w": 165, "h": 68, "x": 0, "y": 0 }],
+      "fe": [[12, 8, 11, 52], [23, 8, 11, 52], [34, 8, 10, 52], [44, 8, 10, 52]],
+      "fs": [[112, 8, 42, 52]]
+    },
+    {
+      "tam": [165, 68],
+      "piezas": [{ "t": "productivemetalworks:textures/gui/jei/fluid_alloying.png", "u": 0, "v": 0, "w": 165, "h": 68, "x": 0, "y": 0 }],
+      "fe": [[12, 8, 9, 52], [21, 8, 9, 52], [30, 8, 8, 52], [38, 8, 8, 52], [46, 8, 8, 52]],
+      "fs": [[112, 8, 42, 52]]
+    },
+    {
+      "tam": [165, 68],
+      "piezas": [{ "t": "productivemetalworks:textures/gui/jei/fluid_alloying.png", "u": 0, "v": 0, "w": 165, "h": 68, "x": 0, "y": 0 }],
+      "fe": [[12, 8, 7, 52], [19, 8, 7, 52], [26, 8, 7, 52], [33, 8, 7, 52], [40, 8, 7, 52], [47, 8, 7, 52]],
+      "fs": [[112, 8, 42, 52]]
+    }
+  ]
+}

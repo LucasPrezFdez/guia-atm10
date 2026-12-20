@@ -1,0 +1,9 @@
+{
+  "reliquary:infernal_tear_value": {
+    "tam": [110, 26],
+    "piezas": [{ "t": "reliquary:textures/gui/jei/backgrounds.png", "u": 0, "v": 76, "w": 110, "h": 25, "x": 0, "y": 1 }],
+    "e": [[16, 1]],
+    "marco": true
+  },
+  "reliquary:fragment_to_spawn_egg": "minecraft:crafting_shaped"
+}

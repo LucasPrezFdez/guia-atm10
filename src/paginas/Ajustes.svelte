@@ -4,6 +4,7 @@
   import { ajustes, avisar, datos, guardarAjustes, juego } from '../lib/estado.svelte';
   import { fondo } from '../lib/fondos';
   import { suena } from '../lib/sonido';
+  import { codigoDe, nombreDe, RESERVADAS } from '../lib/teclas';
 
   let ocupado = $state(false);
   let error = $state('');
@@ -11,6 +12,8 @@
   let atajo = $state('');
   let versionInstalada = $state<string | null>(null);
   let escuchando = $state(false);
+  let eligiendo = $state(false);
+  let noVale = $state('');
   onMount(() => { api.preparacion().then((x) => (versionInstalada = x.version)).catch(() => {}); api.autoarranque().then((x) => (inicia = x)).catch(() => {}); api.atajo().then((x) => (atajo = x)).catch(() => {}); });
   const c = $derived(juego.conexion);
 
@@ -26,7 +29,16 @@
   async function preparar() { suena('clic'); error = ''; try { await api.preparar(); } catch (e) { error = String(e); } }
   async function cambiaEncima() { suena('clic'); try { juego.encima = await api.siempreEncima(!juego.encima); } catch (e) { error = String(e); } }
   async function cambiaInicio() { suena('clic'); try { inicia = await api.autoarranque(!inicia); } catch (e) { error = String(e); } }
+  function eligeTecla(e: KeyboardEvent) {
+    e.preventDefault(); e.stopPropagation();
+    if (e.key === 'Escape') { eligiendo = false; noVale = ''; return; }
+    if (e.repeat || !e.code) return;
+    if (RESERVADAS.has(codigoDe(e)) || RESERVADAS.has(e.key)) { noVale = 'Esa tecla ya se usa para moverse por la app. Prueba con otra.'; return; }
+    ajustes.tecla = codigoDe(e); ajustes.teclaNombre = nombreDe(e); guardarAjustes();
+    eligiendo = false; noVale = ''; suena('orbe');
+  }
   async function capta(e: KeyboardEvent) {
+    if (eligiendo) { eligeTecla(e); return; }
     if (!escuchando) return;
     e.preventDefault(); e.stopPropagation();
     if (e.key === 'Escape') { escuchando = false; return; }
@@ -85,6 +97,15 @@
           <p>Sacados de tu ATM10{datos.resumen ? ` ${datos.resumen.version}` : ''}. Cuando actualices el modpack, prepárala otra vez.</p>
         {/if}
         <div class="fila"><button class="boton" disabled={ocupado || !c?.instancia} onclick={preparar}>Preparar otra vez</button></div>
+      </section>
+
+      <section class="panel">
+        <h2>Ver el crafteo</h2>
+        <div class="op fija">
+          <span><b>Tecla para ver cómo se hace un objeto</b><i>Con el ratón encima de él. Mantenla para echar un vistazo o dale un toque para dejarlo abierto</i></span>
+          <button class="boton" class:activo={eligiendo} onclick={() => { suena('clic'); eligiendo = !eligiendo; noVale = ''; }} onblur={() => { eligiendo = false; noVale = ''; }}>{eligiendo ? 'Pulsa la tecla…' : ajustes.teclaNombre}</button>
+        </div>
+        {#if noVale}<p class="error" role="alert">{noVale}</p>{/if}
       </section>
 
       <section class="panel">

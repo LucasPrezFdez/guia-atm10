@@ -1,0 +1,8 @@
+{
+  "farmingforblockheads:market": {
+    "tam": [86, 48],
+    "piezas": [{ "t": "farmingforblockheads:textures/gui/jei_market.png", "u": 0, "v": 0, "w": 86, "h": 48, "x": 0, "y": 0 }],
+    "e": [[16, 13]],
+    "s": [[54, 13]]
+  }
+}

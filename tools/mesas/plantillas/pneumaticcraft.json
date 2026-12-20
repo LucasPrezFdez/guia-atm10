@@ -1,0 +1,103 @@
+{
+  "pneumaticcraft:thermo_plant": {
+    "tam": [98,70],
+    "piezas": [
+      { "t": "pneumaticcraft:textures/gui/jei/gui_jei_thermopneumatic_processing_plant.png", "u": 0, "v": 0, "w": 98, "h": 70, "x": 0, "y": 0 },
+      { "t": "pneumaticcraft:textures/gui/gui_thermopneumatic_processing_plant.png", "u": 176, "v": 0, "w": 48, "h": 30, "x": 25, "y": 20 },
+      { "t": "pneumaticcraft:textures/gui/widget/widget_tank.png", "u": 0, "v": 0, "w": 16, "h": 64, "x": 8, "y": 3 },
+      { "t": "pneumaticcraft:textures/gui/widget/widget_tank.png", "u": 0, "v": 0, "w": 16, "h": 64, "x": 74, "y": 3 }
+    ],
+    "e": [[33,3]],
+    "fe": [[8,3,16,64]],
+    "s": [[48,51]],
+    "fs": [[74,3,16,64]]
+  },
+  "pneumaticcraft:pressure_chamber": {
+    "tam": [160,88],
+    "piezas": [
+      { "t": "pneumaticcraft:textures/gui/jei/gui_jei_pressure_chamber.png", "u": 5, "v": 38, "w": 160, "h": 88, "x": 0, "y": 0 }
+    ],
+    "e": [[19,52], [36,52], [53,52], [19,35], [36,35], [53,35], [19,18], [36,18], [53,18]],
+    "s": [{"rejilla":[101,32,3,18,9]}]
+  },
+  "pneumaticcraft:amadron": {
+    "tam": [73,35],
+    "piezas": [
+      { "t": "pneumaticcraft:textures/gui/widget/widget_amadron_offer.png", "u": 0, "v": 0, "w": 73, "h": 35, "x": 0, "y": 0 }
+    ],
+    "e": [[6,15]],
+    "s": [[51,15]]
+  },
+  "pneumaticcraft:assembly_laser": {
+    "tam": [158,98],
+    "piezas": [
+      { "t": "pneumaticcraft:textures/gui/jei/gui_jei_assembly_controller.png", "u": 5, "v": 11, "w": 158, "h": 98, "x": 0, "y": 0 },
+      { "t": "pneumaticcraft:textures/gui/jei/gui_jei_assembly_controller.png", "u": 173, "v": 0, "w": 24, "h": 17, "x": 68, "y": 65 },
+      { "icono": "i/pneumaticcraft:assembly_platform", "x": 5, "y": 25 },
+      { "icono": "i/pneumaticcraft:assembly_io_unit_export", "x": 23, "y": 25 },
+      { "icono": "i/pneumaticcraft:assembly_io_unit_import", "x": 41, "y": 25 },
+      { "icono": "i/pneumaticcraft:assembly_laser", "x": 59, "y": 25 },
+      { "icono": "i/pneumaticcraft:assembly_program_laser", "x": 133, "y": 22 }
+    ],
+    "e": [[29,56]],
+    "s": [[96,56]]
+  },
+  "pneumaticcraft:assembly_drill": {
+    "tam": [158,98],
+    "piezas": [
+      { "t": "pneumaticcraft:textures/gui/jei/gui_jei_assembly_controller.png", "u": 5, "v": 11, "w": 158, "h": 98, "x": 0, "y": 0 },
+      { "t": "pneumaticcraft:textures/gui/jei/gui_jei_assembly_controller.png", "u": 173, "v": 0, "w": 24, "h": 17, "x": 68, "y": 65 },
+      { "icono": "i/pneumaticcraft:assembly_platform", "x": 5, "y": 25 },
+      { "icono": "i/pneumaticcraft:assembly_io_unit_export", "x": 23, "y": 25 },
+      { "icono": "i/pneumaticcraft:assembly_io_unit_import", "x": 41, "y": 25 },
+      { "icono": "i/pneumaticcraft:assembly_drill", "x": 59, "y": 25 },
+      { "icono": "i/pneumaticcraft:assembly_program_drill", "x": 133, "y": 22 }
+    ],
+    "e": [[29,56]],
+    "s": [[96,56]]
+  },
+  "pneumaticcraft:refinery": {
+    "tam": [168,82],
+    "piezas": [
+      { "t": "pneumaticcraft:textures/gui/gui_refinery.png", "u": 6, "v": 15, "w": 166, "h": 79, "x": 0, "y": 0 },
+      { "t": "pneumaticcraft:textures/gui/widget/widget_tank.png", "u": 0, "v": 0, "w": 16, "h": 64, "x": 89, "y": 14 },
+      { "t": "pneumaticcraft:textures/gui/widget/widget_tank.png", "u": 0, "v": 0, "w": 16, "h": 64, "x": 109, "y": 10 },
+      { "t": "pneumaticcraft:textures/gui/widget/widget_tank.png", "u": 0, "v": 0, "w": 16, "h": 64, "x": 129, "y": 6 },
+      { "t": "pneumaticcraft:textures/gui/widget/widget_tank.png", "u": 0, "v": 0, "w": 16, "h": 64, "x": 149, "y": 2 },
+      { "t": "pneumaticcraft:textures/gui/widget/widget_tank.png", "u": 0, "v": 0, "w": 16, "h": 64, "x": 2, "y": 10 }
+    ],
+    "fe": [[2,10,16,64]],
+    "fs": [[89,14,16,64], [109,10,16,64], [129,6,16,64], [149,2,16,64]]
+  },
+  "pneumaticcraft:fluid_mixer": {
+    "tam": [114,70],
+    "piezas": [
+      { "t": "pneumaticcraft:textures/gui/jei/gui_jei_fluid_mixer.png", "u": 0, "v": 0, "w": 114, "h": 70, "x": 0, "y": 0 },
+      { "t": "pneumaticcraft:textures/gui/gui_fluid_mixer.png", "u": 180, "v": 0, "w": 44, "h": 30, "x": 45, "y": 20 },
+      { "t": "pneumaticcraft:textures/gui/widget/widget_tank.png", "u": 0, "v": 0, "w": 16, "h": 64, "x": 5, "y": 3 },
+      { "t": "pneumaticcraft:textures/gui/widget/widget_tank.png", "u": 0, "v": 0, "w": 16, "h": 64, "x": 28, "y": 3 },
+      { "t": "pneumaticcraft:textures/gui/widget/widget_tank.png", "u": 0, "v": 0, "w": 16, "h": 64, "x": 90, "y": 3 }
+    ],
+    "fe": [[5,3,16,64], [28,3,16,64]],
+    "s": [[64,51]],
+    "fs": [[90,3,16,64]]
+  },
+  "pneumaticcraft:heat_frame_cooling": {
+    "tam": [82,18],
+    "piezas": [
+      { "t": "pneumaticcraft:textures/gui/jei/gui_jei_misc_recipes.png", "u": 0, "v": 0, "w": 82, "h": 18, "x": 0, "y": 0 },
+      { "t": "pneumaticcraft:textures/gui/jei/gui_jei_misc_recipes.png", "u": 82, "v": 0, "w": 38, "h": 17, "x": 22, "y": 0 }
+    ],
+    "e": [[1,1]],
+    "s": [[65,1]]
+  },
+  "pneumaticcraft:explosion_crafting": {
+    "tam": [82,18],
+    "piezas": [
+      { "t": "pneumaticcraft:textures/gui/jei/gui_jei_misc_recipes.png", "u": 0, "v": 0, "w": 82, "h": 18, "x": 0, "y": 0 },
+      { "t": "pneumaticcraft:textures/gui/jei/explosion.png", "u": 0, "v": 0, "w": 16, "h": 16, "x": 30, "y": 0 }
+    ],
+    "e": [[1,1]],
+    "s": [[65,1]]
+  }
+}

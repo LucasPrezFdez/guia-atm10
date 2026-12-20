@@ -1,0 +1,16 @@
+{
+  "create_enchantment_industry:grinding": {
+    "tam": [177,70],
+    "piezas": [
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":21,"w":18,"h":14,"x":115,"y":5},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":56,"w":52,"h":11,"x":61,"y":52},
+      {"icono":"i/create_enchantment_industry:mechanical_grindstone","x":60.3,"y":-6.3,"tam":52},
+      {"icono":"i/create_enchantment_industry:grindstone_drain","x":69.8,"y":27.3,"tam":33},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":26,"y":31},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":129,"y":31}
+    ],
+    "e": [[27,32]],
+    "s": [[130,32]]
+  },
+  "create_enchantment_industry:infusing": {"tam":[177,66],"piezas":[{"t":"create:textures/gui/jei/widgets.png","u":0,"v":21,"w":18,"h":14,"x":136,"y":18},{"t":"create:textures/gui/jei/widgets.png","u":0,"v":56,"w":52,"h":11,"x":79,"y":54},{"icono":"i/create:basin","x":91.1,"y":37.4,"tam":26},{"icono":"i/create_enchantment_industry:infuser","x":87,"y":0,"tam":34},{"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":35,"y":36},{"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":119,"y":6},{"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":141,"y":36}],"e":[[36,37],[120,7]],"s":[[142,37]]}
+}

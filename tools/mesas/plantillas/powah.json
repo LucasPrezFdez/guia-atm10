@@ -1,0 +1,8 @@
+{
+  "powah:energizing": {
+    "tam": [160, 39],
+    "piezas": [{ "t": "powah:textures/gui/jei/energizing.png", "u": 0, "v": 0, "w": 160, "h": 38, "x": 0, "y": 1 }],
+    "e": [[4, 5], [24, 5], [44, 5], [64, 5], [84, 5], [104, 5]],
+    "s": [[137, 5]]
+  }
+}

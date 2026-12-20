@@ -1,0 +1,6 @@
+{
+  "treetap:tap_extract": [
+    {"tam":[126,70],"piezas":[{"t":"treetap:textures/gui/jei/tap_extract.png","u":0,"v":0,"w":126,"h":70,"x":0,"y":0},{"ranura":[[18,27],[90,27]]}],"e":[[18,27]],"s":[[90,27]]},
+    {"tam":[126,70],"piezas":[{"t":"treetap:textures/gui/jei/tap_extract.png","u":0,"v":0,"w":126,"h":70,"x":0,"y":0},{"ranura":[[18,27],[18,47],[90,27]]}],"e":[[18,27],[18,47]],"s":[[90,27]]}
+  ]
+}

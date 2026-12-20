@@ -12,7 +12,7 @@
 <article class="receta panel">
   <header>
     {#if r.maquina}
-      <button class="maquina" onclick={() => ir({ p: 'recetas', id: r.maquina!, rol: 0 })} use:ayuda={() => ({ titulo: nombre(r.maquina!) || '…', lineas: ['Se hace aquí'] })}><Icono clave={'i/' + r.maquina} tam={32} /></button>
+      <button class="maquina" data-obj={r.maquina} onclick={() => ir({ p: 'recetas', id: r.maquina!, rol: 0 })} use:ayuda={() => ({ titulo: nombre(r.maquina!) || '…', lineas: ['Se hace aquí'] })}><Icono clave={'i/' + r.maquina} tam={32} /></button>
     {/if}
     <span class="nombre">{r.titulo}</span>
     {#if r.estado}<span class="sello" use:ayuda={() => ({ titulo: r.estado === 'cambiada' ? 'Receta cambiada por ATM10' : 'Receta añadida por ATM10', lineas: ['No vale la de la wiki del mod'] })}>ATM10</span>{/if}

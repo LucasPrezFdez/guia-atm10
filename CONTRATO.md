@@ -8,6 +8,7 @@ App de escritorio para consultar ATM10. Tauri 2 + Svelte 5 + SQLite. Todo en esp
 | `tools/interfaz/` → `datos/mc/` | Letra, marcos, sonidos y fondos del juego |
 | `tools/iconos/` → `datos/iconos.db` | Imágenes de objetos y de mods |
 | `tools/datos/` → `datos/atm10.db` | Tutoriales, objetos, recetas y misiones |
+| `tools/mesas/` → `datos/mc/mesas/` | Pantallas de las máquinas, para ver las recetas |
 | `src-tauri/` | Programa (Rust) |
 | `puente/` | Script de KubeJS que pasa los datos de la partida |
 
@@ -52,7 +53,7 @@ receta(id TEXT PRIMARY KEY, tipo TEXT, titulo TEXT, maquina TEXT, mod TEXT, anch
   -- titulo: nombre legible del tipo («Crafting», «Energizing Orb»). maquina: id del objeto donde se hace
   -- ancho/alto: tamaño de la rejilla si tiene forma; 0 si no
   -- entradas: JSON de huecos (null = vacío). salidas: JSON de huecos. notas: JSON de textos («10.000 FE»)
-  -- hueco = {o:[ids, máx. 12], n:cantidad, t?:"c:ingots/iron" si es etiqueta, f?:id de fluido o químico, u?:"mB", p?:probabilidad 0-1, c?:1 si no se gasta}
+  -- hueco = {o:[ids, máx. 12], n:cantidad, t?:"c:ingots/iron" si es etiqueta, f?:id de fluido o químico, u?:"mB", p?:probabilidad 0-1, c?:1 si no se gasta, v?:[[sitio, cantidad]…] si junta varios iguales o si hay casillas vacías antes}
   -- estado: '' | 'cambiada' | 'anadida' (por ATM10)
 receta_objeto(objeto TEXT, receta TEXT, rol INT)   -- rol 0 = sale de la receta, 1 = se gasta en ella. Índice (objeto, rol)
 capitulo(id TEXT PRIMARY KEY, grupo TEXT, orden INT, titulo TEXT, icono TEXT, total INT, imagenes TEXT)  -- imagenes = JSON [{i,x,y,w,h,r}]
@@ -65,6 +66,21 @@ En el `html` de los tutoriales:
 - Objeto citado: `<a class="obj" data-obj="powah:crystal_nitro">Nitro Crystal</a>`
 - Enlace a otro tutorial: `<a class="tut" data-tut="slug">…</a>`
 - Aviso ⚠️: `<span class="duda">…</span>`. Tecla: `<kbd>G</kbd>`
+
+## Pantallas de las máquinas
+
+`tools/mesas/plantillas/<mod>.json` dice, para cada tipo de receta, qué trozos de qué texturas forman el fondo y dónde va cada hueco, en píxeles del juego. Solo lleva coordenadas, sacadas de lo que cada mod le cuenta a JEI. `generar.mjs` dibuja los fondos al doble de tamaño con las texturas del ATM10 instalado; las posiciones van dentro de la app (`src/lib/mesas.ts`) y las reparte `src/lib/colocar.ts`, donde está explicado el formato.
+
+```
+"powah:energizing": { "tam": [160, 39], "piezas": [{ "t": "powah:textures/gui/jei/energizing.png", "u": 0, "v": 0, "w": 160, "h": 38, "x": 0, "y": 1 }],
+                      "e": [[4, 5], [24, 5]], "s": [[137, 5]] }
+```
+
+- `e` y `s`: objetos que entran y salen, en el orden de la base. `fe` y `fs`: tanques. Un texto en vez de un objeto es «igual que este otro tipo»; una lista, variantes: se usa la primera en la que cabe todo.
+- Sin plantilla, o si algo no cabe, se usa la mesa de crafteo o una pantalla genérica.
+- `node tools/mesas/ver.mjs <mod> --foto a.png` comprueba todas sus recetas y hace una foto. Al cambiar una plantilla hay que subir `tools/formato.txt`.
+
+En la interfaz, cualquier elemento con `data-obj="mod:objeto"` responde a la tecla de ver el crafteo (`Crafteo.svelte`).
 
 ## Órdenes de Tauri (`invoke`)
 

@@ -1,0 +1,106 @@
+{
+  "forbidden_arcanus:hephaestus_forge_ritual": [
+    {
+      "tam": [148, 108],
+      "si": "Forja de nivel 1",
+      "piezas": [
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/smithing.png", "u": 0, "v": 0, "w": 148, "h": 108, "x": 0, "y": 0 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 0, "v": 0, "w": 12, "h": 12, "x": 41, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 13, "v": 0, "w": 12, "h": 12, "x": 57, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 26, "v": 0, "w": 12, "h": 12, "x": 73, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 39, "v": 0, "w": 12, "h": 12, "x": 89, "y": 83 },
+        { "icono": "i/forbidden_arcanus:hephaestus_forge_tier_1", "x": 122, "y": 85, "tam": 16 }
+      ],
+      "e": [[63, 35], [63, 13], [82, 16], [85, 35], [82, 54], [63, 57], [44, 54], [41, 35], [44, 16]],
+      "s": [[122, 35]]
+    },
+    {
+      "tam": [148, 108],
+      "si": "Forja de nivel 2",
+      "piezas": [
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/smithing.png", "u": 0, "v": 0, "w": 148, "h": 108, "x": 0, "y": 0 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 0, "v": 0, "w": 12, "h": 12, "x": 41, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 13, "v": 0, "w": 12, "h": 12, "x": 57, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 26, "v": 0, "w": 12, "h": 12, "x": 73, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 39, "v": 0, "w": 12, "h": 12, "x": 89, "y": 83 },
+        { "icono": "i/forbidden_arcanus:hephaestus_forge_tier_2", "x": 122, "y": 85, "tam": 16 }
+      ],
+      "e": [[63, 35], [63, 13], [82, 16], [85, 35], [82, 54], [63, 57], [44, 54], [41, 35], [44, 16]],
+      "s": [[122, 35]]
+    },
+    {
+      "tam": [148, 108],
+      "si": "Forja de nivel 3",
+      "piezas": [
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/smithing.png", "u": 0, "v": 0, "w": 148, "h": 108, "x": 0, "y": 0 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 0, "v": 0, "w": 12, "h": 12, "x": 41, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 13, "v": 0, "w": 12, "h": 12, "x": 57, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 26, "v": 0, "w": 12, "h": 12, "x": 73, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 39, "v": 0, "w": 12, "h": 12, "x": 89, "y": 83 },
+        { "icono": "i/forbidden_arcanus:hephaestus_forge_tier_3", "x": 122, "y": 85, "tam": 16 }
+      ],
+      "e": [[63, 35], [63, 13], [82, 16], [85, 35], [82, 54], [63, 57], [44, 54], [41, 35], [44, 16]],
+      "s": [[122, 35]]
+    },
+    {
+      "tam": [148, 108],
+      "si": "Forja de nivel 4",
+      "piezas": [
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/smithing.png", "u": 0, "v": 0, "w": 148, "h": 108, "x": 0, "y": 0 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 0, "v": 0, "w": 12, "h": 12, "x": 41, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 13, "v": 0, "w": 12, "h": 12, "x": 57, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 26, "v": 0, "w": 12, "h": 12, "x": 73, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 39, "v": 0, "w": 12, "h": 12, "x": 89, "y": 83 },
+        { "icono": "i/forbidden_arcanus:hephaestus_forge_tier_4", "x": 122, "y": 85, "tam": 16 }
+      ],
+      "e": [[63, 35], [63, 13], [82, 16], [85, 35], [82, 54], [63, 57], [44, 54], [41, 35], [44, 16]],
+      "s": [[122, 35]]
+    },
+    {
+      "tam": [148, 108],
+      "si": "Forja de nivel 5",
+      "piezas": [
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/smithing.png", "u": 0, "v": 0, "w": 148, "h": 108, "x": 0, "y": 0 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 0, "v": 0, "w": 12, "h": 12, "x": 41, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 13, "v": 0, "w": 12, "h": 12, "x": 57, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 26, "v": 0, "w": 12, "h": 12, "x": 73, "y": 83 },
+        { "t": "forbidden_arcanus:textures/gui/jei/hephaestus_forge/essences.png", "u": 39, "v": 0, "w": 12, "h": 12, "x": 89, "y": 83 },
+        { "icono": "i/forbidden_arcanus:hephaestus_forge_tier_5", "x": 122, "y": 85, "tam": 16 }
+      ],
+      "e": [[63, 35], [63, 13], [82, 16], [85, 35], [82, 54], [63, 57], [44, 54], [41, 35], [44, 16]],
+      "s": [[122, 35]]
+    }
+  ],
+  "forbidden_arcanus:clibano_combustion": [
+    {
+      "tam": [147, 97],
+      "si": "Fuego: Soul Fire",
+      "piezas": [
+        { "t": "forbidden_arcanus:textures/gui/jei/clibano_combustion.png", "u": 0, "v": 0, "w": 147, "h": 97, "x": 0, "y": 0 },
+        { "t": "forbidden_arcanus:textures/gui/jei/clibano_combustion.png", "u": 170, "v": 1, "w": 12, "h": 15, "x": 48, "y": 43 },
+        { "t": "forbidden_arcanus:textures/gui/jei/clibano_combustion.png", "u": 224, "v": 0, "w": 18, "h": 18, "x": 54, "y": 23 }
+      ],
+      "e": [[37, 24]],
+      "s": [[97, 35]]
+    },
+    {
+      "tam": [147, 97],
+      "piezas": [
+        { "t": "forbidden_arcanus:textures/gui/jei/clibano_combustion.png", "u": 0, "v": 0, "w": 147, "h": 97, "x": 0, "y": 0 },
+        { "t": "forbidden_arcanus:textures/gui/jei/clibano_combustion.png", "u": 151, "v": 1, "w": 12, "h": 15, "x": 48, "y": 43 },
+        { "t": "forbidden_arcanus:textures/gui/jei/clibano_combustion.png", "u": 224, "v": 0, "w": 18, "h": 18, "x": 54, "y": 23 }
+      ],
+      "e": [[37, 24]],
+      "s": [[97, 35]]
+    },
+    {
+      "tam": [147, 97],
+      "piezas": [
+        { "t": "forbidden_arcanus:textures/gui/jei/clibano_combustion.png", "u": 0, "v": 0, "w": 147, "h": 97, "x": 0, "y": 0 },
+        { "t": "forbidden_arcanus:textures/gui/jei/clibano_combustion.png", "u": 151, "v": 1, "w": 12, "h": 15, "x": 48, "y": 43 }
+      ],
+      "e": [[37, 24], [55, 24]],
+      "s": [[97, 35]]
+    }
+  ]
+}

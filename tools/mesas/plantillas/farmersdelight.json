@@ -1,0 +1,39 @@
+{
+  "farmersdelight:cooking": [
+    {"si":"Se sirve en","tam":[116,56],"piezas":[{"t":"farmersdelight:textures/gui/jei/cooking_pot.png","u":0,"v":0,"w":116,"h":56,"x":0,"y":0},{"t":"farmersdelight:textures/gui/cooking_pot.png","u":176,"v":15,"w":24,"h":17,"x":60,"y":9},{"t":"farmersdelight:textures/gui/cooking_pot.png","u":176,"v":0,"w":17,"h":15,"x":18,"y":39},{"t":"farmersdelight:textures/gui/cooking_pot.png","u":176,"v":32,"w":8,"h":11,"x":64,"y":2},{"t":"farmersdelight:textures/gui/cooking_pot.png","u":176,"v":43,"w":9,"h":9,"x":63,"y":21}],"s":[[95,10]],"e":[{"i":-1,"en":[63,39]},[1,1],[19,1],[37,1],[1,19],[19,19],[37,19]]},
+    {"tam":[116,56],"piezas":[{"t":"farmersdelight:textures/gui/jei/cooking_pot.png","u":0,"v":0,"w":116,"h":56,"x":0,"y":0},{"t":"farmersdelight:textures/gui/cooking_pot.png","u":176,"v":15,"w":24,"h":17,"x":60,"y":9},{"t":"farmersdelight:textures/gui/cooking_pot.png","u":176,"v":0,"w":17,"h":15,"x":18,"y":39},{"t":"farmersdelight:textures/gui/cooking_pot.png","u":176,"v":32,"w":8,"h":11,"x":64,"y":2},{"t":"farmersdelight:textures/gui/cooking_pot.png","u":176,"v":43,"w":9,"h":9,"x":63,"y":21}],"s":[[95,10]],"e":[[1,1],[19,1],[37,1],[1,19],[19,19],[37,19]]}
+  ],
+  "farmersdelight:cutting": [
+    {
+      "tam": [117, 57],
+      "piezas": [
+        { "t": "farmersdelight:textures/gui/jei/cutting_board.png", "u": 0, "v": 0, "w": 117, "h": 57, "x": 0, "y": 0 },
+        { "t": "farmersdelight:textures/gui/jei/cutting_board.png", "u": 0, "v": 58, "w": 18, "h": 18, "x": 85, "y": 19 }
+      ],
+      "e": [[16, 27], [16, 8]],
+      "s": [[86, 20]]
+    },
+    {
+      "tam": [117, 57],
+      "piezas": [
+        { "t": "farmersdelight:textures/gui/jei/cutting_board.png", "u": 0, "v": 0, "w": 117, "h": 57, "x": 0, "y": 0 },
+        { "t": "farmersdelight:textures/gui/jei/cutting_board.png", "u": 0, "v": 58, "w": 18, "h": 18, "x": 76, "y": 19 },
+        { "t": "farmersdelight:textures/gui/jei/cutting_board.png", "u": 0, "v": 58, "w": 18, "h": 18, "x": 95, "y": 19 }
+      ],
+      "e": [[16, 27], [16, 8]],
+      "s": [[77, 20], [96, 20]]
+    },
+    {
+      "tam": [117, 57],
+      "piezas": [
+        { "t": "farmersdelight:textures/gui/jei/cutting_board.png", "u": 0, "v": 0, "w": 117, "h": 57, "x": 0, "y": 0 },
+        { "t": "farmersdelight:textures/gui/jei/cutting_board.png", "u": 0, "v": 58, "w": 18, "h": 18, "x": 76, "y": 10 },
+        { "t": "farmersdelight:textures/gui/jei/cutting_board.png", "u": 0, "v": 58, "w": 18, "h": 18, "x": 95, "y": 10 },
+        { "t": "farmersdelight:textures/gui/jei/cutting_board.png", "u": 0, "v": 58, "w": 18, "h": 18, "x": 76, "y": 29 },
+        { "t": "farmersdelight:textures/gui/jei/cutting_board.png", "u": 0, "v": 58, "w": 18, "h": 18, "x": 95, "y": 29 }
+      ],
+      "e": [[16, 27], [16, 8]],
+      "s": [[77, 11], [96, 11], [77, 30], [96, 30]]
+    }
+  ]
+}

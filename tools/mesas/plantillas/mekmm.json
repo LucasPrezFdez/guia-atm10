@@ -1,0 +1,72 @@
+{
+  "mekmm:lathe": "mekanism:crushing",
+  "mekmm:stamper": {
+    "tam": [148,58],
+    "piezas": [
+      {"t":"mekanism:gui/down_arrow.png","u":0,"v":0,"w":8,"h":9,"x":42,"y":24},
+      {"t":"mekanism:gui/slot/input.png","u":0,"v":0,"w":18,"h":18,"x":37,"y":2},
+      {"t":"mekanism:gui/slot/extra.png","u":0,"v":0,"w":18,"h":18,"x":37,"y":38},
+      {"t":"mekanism:gui/slot/output.png","u":0,"v":0,"w":18,"h":18,"x":89,"y":20},
+      {"t":"mekanism:gui/slot/power.png","u":0,"v":0,"w":18,"h":18,"x":12,"y":20},
+      {"t":"mekanism:gui/slot/overlay_power.png","u":0,"v":0,"w":18,"h":18,"x":12,"y":20},
+      {"color":"#373737","x":138,"y":1,"w":6,"h":54},
+      {"color":"#ffffff","x":139,"y":2,"w":5,"h":53},
+      {"color":"#8b8b8b","x":143,"y":1,"w":1,"h":1},
+      {"color":"#8b8b8b","x":138,"y":54,"w":1,"h":1},
+      {"color":"#404040","x":139,"y":2,"w":4,"h":52},
+      {"t":"mekanism:gui/bar/vertical_power.png","u":0,"v":0,"w":4,"h":52,"x":139,"y":2},
+      {"t":"mekanism:gui/progress/bar.png","u":0,"v":0,"w":25,"h":9,"x":60,"y":24},
+      {"t":"mekanism:gui/progress/bar.png","u":0,"v":9,"w":25,"h":9,"x":60,"y":24}
+    ],
+    "e": [[38,3],[38,39]],
+    "s": [[90,21]]
+  },
+  "mekmm:planting": {
+    "tam": [148,58],
+    "piezas": [
+      {"t":"mekanism:gui/slot/input.png","u":0,"v":0,"w":18,"h":18,"x":29,"y":2},
+      {"t":"mekanism:gui/slot/extra.png","u":0,"v":0,"w":18,"h":18,"x":29,"y":38},
+      {"t":"mekanism:gui/slot/power.png","u":0,"v":0,"w":18,"h":18,"x":4,"y":20},
+      {"t":"mekanism:gui/slot/overlay_power.png","u":0,"v":0,"w":18,"h":18,"x":4,"y":20},
+      {"t":"mekanism:gui/slot/output_wide.png","u":0,"v":0,"w":42,"h":26,"x":85,"y":16},
+      {"color":"#373737","x":138,"y":1,"w":6,"h":54},
+      {"color":"#ffffff","x":139,"y":2,"w":5,"h":53},
+      {"color":"#8b8b8b","x":143,"y":1,"w":1,"h":1},
+      {"color":"#8b8b8b","x":138,"y":54,"w":1,"h":1},
+      {"color":"#404040","x":139,"y":2,"w":4,"h":52},
+      {"t":"mekanism:gui/bar/vertical_power.png","u":0,"v":0,"w":4,"h":52,"x":139,"y":2},
+      {"color":"#373737","x":34,"y":22,"w":8,"h":14},
+      {"color":"#ffffff","x":35,"y":23,"w":7,"h":13},
+      {"color":"#8b8b8b","x":41,"y":22,"w":1,"h":1},
+      {"color":"#8b8b8b","x":34,"y":35,"w":1,"h":1},
+      {"color":"#404040","x":35,"y":23,"w":6,"h":12},
+      {"t":"mekanism:gui/progress/bar.png","u":0,"v":0,"w":25,"h":9,"x":52,"y":24},
+      {"t":"mekanism:gui/progress/bar.png","u":0,"v":9,"w":25,"h":9,"x":52,"y":24}
+    ],
+    "e": [[30,3]],
+    "fe": [[35,23,6,12]],
+    "s": [[90,21],[106,21]]
+  },
+  "mekmm:pressing": {
+    "tam": [148,58],
+    "piezas": [
+      {"t":"mekanism:gui/up_arrow.png","u":0,"v":0,"w":8,"h":10,"x":42,"y":24},
+      {"t":"mekanism:gui/slot/input.png","u":0,"v":0,"w":18,"h":18,"x":37,"y":1},
+      {"t":"mekanism:gui/slot/input_2.png","u":0,"v":0,"w":18,"h":18,"x":37,"y":20},
+      {"t":"mekanism:gui/slot/extra.png","u":0,"v":0,"w":18,"h":18,"x":37,"y":39},
+      {"t":"mekanism:gui/slot/output.png","u":0,"v":0,"w":18,"h":18,"x":89,"y":20},
+      {"t":"mekanism:gui/slot/power.png","u":0,"v":0,"w":18,"h":18,"x":14,"y":20},
+      {"t":"mekanism:gui/slot/overlay_power.png","u":0,"v":0,"w":18,"h":18,"x":14,"y":20},
+      {"color":"#373737","x":138,"y":1,"w":6,"h":54},
+      {"color":"#ffffff","x":139,"y":2,"w":5,"h":53},
+      {"color":"#8b8b8b","x":143,"y":1,"w":1,"h":1},
+      {"color":"#8b8b8b","x":138,"y":54,"w":1,"h":1},
+      {"color":"#404040","x":139,"y":2,"w":4,"h":52},
+      {"t":"mekanism:gui/bar/vertical_power.png","u":0,"v":0,"w":4,"h":52,"x":139,"y":2},
+      {"t":"mekanism:gui/progress/bar.png","u":0,"v":0,"w":25,"h":9,"x":60,"y":24},
+      {"t":"mekanism:gui/progress/bar.png","u":0,"v":9,"w":25,"h":9,"x":60,"y":24}
+    ],
+    "e": [[38,2],[38,21],[38,40]],
+    "s": [[90,21]]
+  }
+}

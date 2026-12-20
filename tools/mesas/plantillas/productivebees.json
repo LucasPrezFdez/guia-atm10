@@ -1,0 +1,71 @@
+{
+  "productivebees:advanced_beehive": [
+    {
+      "tam": [126, 70],
+      "piezas": [{ "t": "productivebees:textures/gui/jei/bee_produce_recipe.png", "u": 0, "v": 0, "w": 126, "h": 70, "x": 0, "y": 0 }],
+      "e": [[6, 27]],
+      "s": [[69, 27], [87, 27], [105, 27]]
+    },
+    {
+      "tam": [126, 70],
+      "piezas": [
+        { "t": "productivebees:textures/gui/jei/bee_produce_recipe.png", "u": 0, "v": 0, "w": 126, "h": 70, "x": 0, "y": 0 },
+        { "ranura": [[69, 45], [87, 45], [105, 45]] }
+      ],
+      "e": [[6, 27]],
+      "s": [[69, 27], [87, 27], [105, 27], [69, 45], [87, 45], [105, 45]]
+    }
+  ],
+  "productivebees:centrifuge": [
+    {"tam":[126,70],"piezas":[{"t":"productivebees:textures/gui/jei/centrifuge_recipe.png","u":0,"v":0,"w":126,"h":70,"x":0,"y":0}],"e":[[5,27]],"s":[],"fs":[[69,27,16,16]]},
+    {"tam":[126,70],"piezas":[{"t":"productivebees:textures/gui/jei/centrifuge_recipe.png","u":0,"v":0,"w":126,"h":70,"x":0,"y":0}],"e":[[5,27]],"s":[[69,27]],"fs":[[87,27,16,16]]},
+    {"tam":[126,70],"piezas":[{"t":"productivebees:textures/gui/jei/centrifuge_recipe.png","u":0,"v":0,"w":126,"h":70,"x":0,"y":0}],"e":[[5,27]],"s":[[69,27],[87,27]],"fs":[[105,27,16,16]]},
+    {"tam":[126,70],"piezas":[{"t":"productivebees:textures/gui/jei/centrifuge_recipe.png","u":0,"v":0,"w":126,"h":70,"x":0,"y":0}],"e":[[5,27]],"s":[[69,27],[87,27],[105,27]]},
+    {"tam":[126,70],"piezas":[{"t":"productivebees:textures/gui/jei/centrifuge_recipe.png","u":0,"v":0,"w":126,"h":70,"x":0,"y":0},{"ranura":[[69,45]]}],"e":[[5,27]],"s":[[69,27],[87,27],[105,27]],"fs":[[69,45,16,16]]},
+    {"tam":[126,70],"piezas":[{"t":"productivebees:textures/gui/jei/centrifuge_recipe.png","u":0,"v":0,"w":126,"h":70,"x":0,"y":0},{"ranura":[[69,45],[87,45]]}],"e":[[5,27]],"s":[[69,27],[87,27],[105,27],[69,45]],"fs":[[87,45,16,16]]}
+  ],
+  "productivebees:bee_conversion": {
+    "tam": [126, 70],
+    "piezas": [{ "t": "productivebees:textures/gui/jei/bee_conversion_recipe.png", "u": 0, "v": 0, "w": 126, "h": 70, "x": 0, "y": 0 }],
+    "e": [[41, 27], [10, 26]],
+    "s": [[99, 27]]
+  },
+  "productivebees:bee_breeding": {
+    "tam": [126, 70],
+    "piezas": [{ "t": "productivebees:textures/gui/jei/bee_breeding_recipe.png", "u": 0, "v": 0, "w": 126, "h": 70, "x": 0, "y": 0 }],
+    "e": [[11, 17], [45, 17], [10, 38], [44, 38]],
+    "s": [[103, 17]]
+  },
+  "productivebees:bee_spawning": {
+    "tam": [126, 70],
+    "piezas": [{ "t": "productivebees:textures/gui/jei/bee_spawning_recipe.png", "u": 0, "v": 0, "w": 126, "h": 70, "x": 0, "y": 0 }],
+    "e": [[36, 27], [11, 27]],
+    "s": [[94, 27], [94, 48]]
+  },
+  "productivebees:block_conversion": {
+    "tam": [90, 52],
+    "piezas": [{ "t": "productivebees:textures/gui/jei/block_conversion.png", "u": 0, "v": 0, "w": 90, "h": 52, "x": 0, "y": 0 }],
+    "e": [[38, 5], [5, 25]],
+    "fe": [[5, 26, 16, 16]],
+    "s": [[65, 25]],
+    "fs": [[65, 26, 16, 16]]
+  },
+  "productivebees:item_conversion": {
+    "tam": [90, 52],
+    "piezas": [{ "t": "productivebees:textures/gui/jei/block_conversion.png", "u": 0, "v": 0, "w": 90, "h": 52, "x": 0, "y": 0 }],
+    "e": [[38, 5], [5, 25]],
+    "s": [[65, 25]]
+  },
+  "productivebees:bottler": {
+    "tam": [126, 70],
+    "piezas": [{ "t": "productivebees:textures/gui/jei/bottler_recipe.png", "u": 0, "v": 0, "w": 126, "h": 70, "x": 0, "y": 0 }],
+    "e": [[43, 27]],
+    "fe": [[9, 27, 16, 16]],
+    "s": [[99, 27]]
+  },
+  "productivebees:bee_fishing": {
+    "tam": [126, 50],
+    "piezas": [{ "t": "productivebees:textures/gui/jei/bee_fishing_recipe.png", "u": 0, "v": 0, "w": 126, "h": 50, "x": 0, "y": 0 }],
+    "s": [[93, 17]]
+  }
+}

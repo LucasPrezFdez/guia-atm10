@@ -1,0 +1,27 @@
+{
+  "sushigocrafting:cutting_board": {
+    "tam": [80, 80],
+    "piezas": [
+      { "t": "sushigocrafting:textures/gui/jei.png", "u": 0, "v": 0, "w": 15, "h": 22, "x": 31, "y": 22 },
+      { "icono": "i/sushigocrafting:cutting_board", "x": 8, "y": 16, "tam": 64 }
+    ],
+    "e": [[30, 52]],
+    "s": [[30, 0]]
+  },
+  "sushigocrafting:fermenting_barrel": {
+    "tam": [101, 47],
+    "piezas": [
+      { "color": "#25319240", "x": 2, "y": 14, "w": 20, "h": 20 },
+      { "t": "titanium:textures/gui/background.png", "u": 1, "v": 185, "w": 18, "h": 18, "x": 3, "y": 15 },
+      { "color": "#25319280", "x": 4, "y": 16, "w": 16, "h": 16 },
+      { "t": "titanium:textures/gui/background.png", "u": 235, "v": 1, "w": 18, "h": 19, "x": 26, "y": 15 },
+      { "t": "titanium:textures/gui/background.png", "u": 177, "v": 61, "w": 22, "h": 15, "x": 51, "y": 16 },
+      { "color": "#eb884440", "x": 79, "y": 14, "w": 20, "h": 20 },
+      { "t": "titanium:textures/gui/background.png", "u": 1, "v": 185, "w": 18, "h": 18, "x": 80, "y": 15 },
+      { "color": "#eb884480", "x": 81, "y": 16, "w": 16, "h": 16 }
+    ],
+    "e": [[4, 16]],
+    "fe": [[29, 18, 12, 13]],
+    "s": [[81, 16]]
+  }
+}

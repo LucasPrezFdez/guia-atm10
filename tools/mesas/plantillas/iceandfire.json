@@ -1,0 +1,36 @@
+{
+  "iceandfire:dragonforge": [
+    {
+      "tam": [170, 79],
+      "si": "Dragón: hielo",
+      "piezas": [
+        { "t": "iceandfire:textures/gui/dragonforge_ice.png", "u": 3, "v": 4, "w": 170, "h": 79, "x": 0, "y": 0 },
+        { "t": "iceandfire:textures/gui/dragonforge_ice.png", "u": 0, "v": 166, "w": 126, "h": 38, "x": 9, "y": 19 },
+        { "ranura": [[65, 30], [83, 30]] }
+      ],
+      "e": [[65, 30], [83, 30]],
+      "s": [[145, 31]]
+    },
+    {
+      "tam": [170, 79],
+      "si": "Dragón: rayo",
+      "piezas": [
+        { "t": "iceandfire:textures/gui/dragonforge_lightning.png", "u": 3, "v": 4, "w": 170, "h": 79, "x": 0, "y": 0 },
+        { "t": "iceandfire:textures/gui/dragonforge_lightning.png", "u": 0, "v": 166, "w": 126, "h": 38, "x": 9, "y": 19 },
+        { "ranura": [[65, 30], [83, 30]] }
+      ],
+      "e": [[65, 30], [83, 30]],
+      "s": [[145, 31]]
+    },
+    {
+      "tam": [170, 79],
+      "piezas": [
+        { "t": "iceandfire:textures/gui/dragonforge_fire.png", "u": 3, "v": 4, "w": 170, "h": 79, "x": 0, "y": 0 },
+        { "t": "iceandfire:textures/gui/dragonforge_fire.png", "u": 0, "v": 166, "w": 126, "h": 38, "x": 9, "y": 19 },
+        { "ranura": [[65, 30], [83, 30]] }
+      ],
+      "e": [[65, 30], [83, 30]],
+      "s": [[145, 31]]
+    }
+  ]
+}

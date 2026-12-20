@@ -1,0 +1,13 @@
+{
+  "cookingforblockheads:toaster": {
+    "tam": [124, 36],
+    "piezas": [
+      { "ranura": [6, 10] },
+      { "icono": "i/cookingforblockheads:toaster", "x": 27, "y": 2, "tam": 32 },
+      { "flecha": [64, 10] },
+      { "ranura_salida": [98, 10] }
+    ],
+    "e": [[6, 10]],
+    "s": [[98, 10]]
+  }
+}

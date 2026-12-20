@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { api } from '../lib/api';
-  import { alternarObtenido, avisar, enPartida, ir, marcas, nombre, tengo } from '../lib/estado.svelte';
+  import { ajustes, alternarObtenido, avisar, enPartida, ir, marcas, nombre, tengo } from '../lib/estado.svelte';
   import { fondo } from '../lib/fondos';
   import { ayuda, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
@@ -110,7 +110,7 @@
           </svg>
           {#each lista as n (n.ruta)}
             {@const p = sitio.m.get(n.ruta)!}
-            <button class="nodo" class:sel={sel === n.ruta} class:listo={listo(n)} style:translate="{p.x}px {p.y}px" aria-expanded={n.abierto} onclick={() => pulsa(n)} use:ayuda={() => ({ titulo: nombre(n.id) || '…', color: listo(n) ? 'var(--verde)' : undefined, lineas: [`Necesitas ${num(n.pide)}`, ...(tengo(n.id) ? [`Llevas ${num(tengo(n.id))}`] : [])], mod: n.id.split(':')[0], pista: n.abierto ? 'Clic: plegar' : 'Clic: ver de qué se hace' })}>
+            <button class="nodo" class:sel={sel === n.ruta} class:listo={listo(n)} style:translate="{p.x}px {p.y}px" aria-expanded={n.abierto} data-obj={n.id} onclick={() => pulsa(n)} use:ayuda={() => ({ titulo: nombre(n.id) || '…', color: listo(n) ? 'var(--verde)' : undefined, lineas: [`Necesitas ${num(n.pide)}`, ...(tengo(n.id) ? [`Llevas ${num(tengo(n.id))}`] : [])], mod: n.id.split(':')[0], pista: `${n.abierto ? 'Clic: plegar' : 'Clic: ver de qué se hace'} · ${ajustes.teclaNombre}: ver el crafteo` })}>
               <span class="marco" class:raiz={n === raiz}><Icono clave={'i/' + n.id} tam={32} /></span>
               <span class="tx"><b>{nombre(n.id)}</b><i>{num(n.pide)}{enPartida() && tengo(n.id) ? `, llevas ${num(tengo(n.id))}` : ''}</i></span>
             </button>
@@ -122,7 +122,7 @@
     {#if nodo}
       <aside>
         <div class="panel">
-          <div class="ficha"><div class="hundido"><Icono clave={'i/' + nodo.id} tam={48} /></div><div><h2>{nombre(nodo.id)}</h2><p>Necesitas {num(nodo.pide)}{enPartida() ? `, llevas ${num(tengo(nodo.id))}` : ''}</p></div></div>
+          <div class="ficha"><div class="hundido" data-obj={nodo.id}><Icono clave={'i/' + nodo.id} tam={48} /></div><div><h2>{nombre(nodo.id)}</h2><p>Necesitas {num(nodo.pide)}{enPartida() ? `, llevas ${num(tengo(nodo.id))}` : ''}</p></div></div>
           <div class="acc">
             <button class="boton" class:activo={marcas.obtenidos.includes(nodo.id)} onclick={() => marca(nodo)}>{marcas.obtenidos.includes(nodo.id) ? 'Conseguido' : 'Ya lo tengo'}</button>
             <button class="boton" onclick={() => { suena('clic'); ir({ p: 'recetas', id: nodo.id, rol: 0 }); }}>Ver recetas</button>

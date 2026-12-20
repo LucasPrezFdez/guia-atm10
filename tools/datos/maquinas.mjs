@@ -21,7 +21,7 @@ const TABLA = {
   'mekanism:compressing': ['*', 'mekanism:osmium_compressor'], 'mekanism:chemical_infusing': ['*', 'mekanism:chemical_infuser'], 'mekanism:separating': ['*', 'mekanism:electrolytic_separator'],
   'mekanism:evaporating': ['Thermal Evaporation', 'mekanism:thermal_evaporation_controller'], 'mekanism:centrifuging': ['*', 'mekanism:isotopic_centrifuge'], 'mekanism:activating': ['*', 'mekanism:solar_neutron_activator'],
   'mekanism:energy_conversion': ['Energy Conversion', 'mekanism:basic_energy_cube'], 'mekanism:mek_data': ['Crafting', MESA], 'mekanismtools:paxel': ['Crafting', MESA],
-  'mekmm:planting': ['*', 'mekmm:planting_station'], 'mekmm:stamper': ['*', 'mekmm:cnc_stamper'], 'mekmm:lathe': ['*', 'mekmm:cnc_lathe'], 'mekmm:pressing': ['*', 'mekmm:cnc_stamper'],
+  'mekmm:planting': ['*', 'mekmm:planting_station'], 'mekmm:stamper': ['*', 'mekmm:cnc_stamper'], 'mekmm:lathe': ['*', 'mekmm:cnc_lathe'], 'mekmm:pressing': ['*', 'mekmm:presser'],
 
   // ── Create y añadidos ──
   'create:crushing': ['Crushing Wheels', 'create:crushing_wheel'], 'create:milling': ['Millstone', 'create:millstone'], 'create:deploying': ['Deployer', 'create:deployer'],
@@ -74,6 +74,7 @@ const TABLA = {
   'neovitae:alchemytable': ['*', 'neovitae:tabula_vitae'], 'neovitae:hellfire_forge': ['*', 'neovitae:hellfire_forge'], 'neovitae:hellfire_forge_transform': ['*', 'neovitae:hellfire_forge'], 'neovitae:hellfire_forge_upgrade': ['*', 'neovitae:hellfire_forge'],
   'neovitae:athanor': ['*', 'neovitae:athanor'], 'neovitae:athanor_potion': ['*', 'neovitae:athanor'], 'neovitae:array': ['Alchemy Array', 'neovitae:arcane_scribe_tool'], 'neovitae:ara_vitae_recipe': ['*', 'neovitae:ara_vitae'],
   'neovitae:flask_length': ['*', 'neovitae:tabula_vitae'], 'neovitae:flask_potency': ['*', 'neovitae:tabula_vitae'], 'neovitae:flask_effect': ['*', 'neovitae:tabula_vitae'], 'neovitae:flask_effect_transform': ['*', 'neovitae:tabula_vitae'],
+  'neovitae:flask_cycle': ['*', 'neovitae:tabula_vitae'], 'neovitae:flask_fill': ['*', 'neovitae:tabula_vitae'], 'neovitae:flask_item_transform': ['*', 'neovitae:tabula_vitae'],
   'neovitae:meteor': ['Ritual of the Falling Tower', 'neovitae:master_ritual_stone'],
   'naturesaura:animal_spawner': ['*', 'naturesaura:animal_spawner'], 'naturesaura:altar': ['*', 'naturesaura:nature_altar'], 'naturesaura:tree_ritual': ['Ritual of the Forest', 'naturesaura:wood_stand'], 'naturesaura:offering': ['*', 'naturesaura:offering_table'],
   'astralsorcery:altar_crafting': ['Luminous Crafting', 'astralsorcery:altar_luminance'], 'astralsorcery:infusion': ['*', 'astralsorcery:infuser'], 'astralsorcery:lumen_crystallization': ['*', 'astralsorcery:lumen_crystallizer'],

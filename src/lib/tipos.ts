@@ -1,4 +1,4 @@
-export type Hueco = { o?: string[]; n?: number; t?: string; f?: string; u?: string; p?: number; c?: number } | null;
+export type Hueco = { o?: string[]; n?: number; t?: string; f?: string; u?: string; p?: number; c?: number; v?: [number, number][] } | null;
 export type Receta = {
   id: string; tipo: string; titulo: string; maquina: string | null; mod: string;
   ancho: number; alto: number; entradas: Hueco[]; salidas: Hueco[]; notas: string[]; estado: '' | 'cambiada' | 'anadida';

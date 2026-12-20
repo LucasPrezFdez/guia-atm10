@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { ir, nav, marcas, tutorialDe, juego, enPartida, hechas, datos, type Ruta } from '../lib/estado.svelte';
+  import { fichaDe, ir, nav, marcas, juego, enPartida, hechas, datos, type Ruta } from '../lib/estado.svelte';
   import { ayuda, dimension, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
   import { fly } from 'svelte/transition';
   import Icono from './Icono.svelte';
 
   type Boton = { nombre: string; icono: string; ruta: Ruta; texto?: string } | null;
-  const fijado = (i: number): Boton => { const t = tutorialDe(marcas.fijados[i]); return t ? { nombre: t.nombre, icono: 't/' + t.id, ruta: { p: 'tutorial', id: t.id }, texto: 'Tutorial fijado' } : null; };
+  const guardado = (i: number): Boton => { const f = marcas.barra[i] ? fichaDe(marcas.barra[i]) : null; return f?.ruta ? { nombre: f.nombre, icono: f.clave, ruta: f.ruta, texto: 'Se cambia en Guardados' } : null; };
   const huecos: Boton[] = $derived([
     { nombre: 'Inicio', icono: 'i/minecraft:grass_block', ruta: { p: 'inicio' } },
     { nombre: 'Mods', icono: 'i/minecraft:bookshelf', ruta: { p: 'mods' }, texto: 'Un tutorial de cada mod' },
@@ -14,15 +14,15 @@
     { nombre: 'Misiones', icono: 'i/ftbquests:book', ruta: { p: 'misiones' }, texto: 'El mapa completo' },
     { nombre: 'ATM Star', icono: 'i/allthetweaks:atm_star', ruta: { p: 'estrella' }, texto: 'Todo lo que necesita, pieza a pieza' },
     { nombre: 'Jugador', icono: 'i/minecraft:chest', ruta: { p: 'jugador' }, texto: 'Tu inventario en directo' },
-    fijado(0), fijado(1),
+    guardado(0), guardado(1),
     { nombre: 'Ajustes', icono: 'i/minecraft:comparator', ruta: { p: 'ajustes' } },
   ]);
   const activo = $derived.by(() => {
     const r = nav.ruta;
-    if (r.p === 'tutorial') { const i = marcas.fijados.indexOf(r.id); return i >= 0 ? 6 + i : 1; }
+    if (r.p === 'tutorial') { const i = [6, 7].find((h) => { const x = huecos[h]?.ruta; return x?.p === 'tutorial' && x.id === r.id; }); return i ?? 1; }
     return huecos.findIndex((h) => h?.ruta.p === r.p);
   });
-  function pulsa(i: number) { const h = huecos[i]; if (!h) { suena('clic'); ir({ p: 'mods' }); return; } suena('clic'); ir(h.ruta); }
+  function pulsa(i: number) { const h = huecos[i]; if (!h) { suena('cofre'); nav.guardados = true; return; } suena('clic'); ir(h.ruta); }
   export function tecla(n: number) { pulsa(n - 1); }
 
   const p = $derived(juego.partida);
@@ -56,7 +56,7 @@
     <div class="barra">
       {#each huecos as h, i}
         <button class="hueco" class:activo={activo === i} aria-label={h?.nombre ?? 'Hueco libre'} aria-current={activo === i ? 'page' : undefined} onclick={() => pulsa(i)}
-          use:ayuda={() => h ? { titulo: h.nombre, lineas: h.texto ? [h.texto] : [], pista: `Tecla ${i + 1}` } : { titulo: 'Hueco libre', lineas: ['Fija aquí un tutorial con el botón «Fijar»'] }}>
+          use:ayuda={() => h ? { titulo: h.nombre, lineas: h.texto ? [h.texto] : [], pista: `Tecla ${i + 1}` } : { titulo: 'Hueco libre', lineas: ['Elige en Guardados qué mod va aquí'] }}>
           {#if h}<Icono clave={h.icono} tam={48} />{/if}
         </button>
       {/each}

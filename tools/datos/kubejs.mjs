@@ -166,7 +166,8 @@ export function crearSimulador({ recetas, etiquetas, mods, versiones, objetos, n
     return new Pila(j.id || j.item || '', j.count || 1, j.components);
   }
   function aFluido(v) {
-    const p = typeof v === 'string' ? partirPila(v) : desenvolver(v) || {};
+    const enCubos = typeof v === 'string' && v.match(/^\s*([\d.]+)\s*(m?B)\s*x\s*(\S+)\s*$/);  // «1B x agua», «250mB x agua»
+    const p = enCubos ? { id: enCubos[3], amount: enCubos[1] * (enCubos[2] === 'B' ? 1000 : 1) } : typeof v === 'string' ? partirPila(v) : desenvolver(v) || {};
     if (p.tag) return { tag: p.tag, amount: p.amount ?? 1000 };
     const id = p.fluid || p.id || '', amount = p.amount ?? p.count ?? 1000;
     return id[0] === '#' ? { tag: id.slice(1), amount } : { fluid: id, amount };
@@ -476,7 +477,7 @@ export function crearSimulador({ recetas, etiquetas, mods, versiones, objetos, n
     global: {},
     Platform: { isLoaded: (m) => mods.has(String(m)), isClientEnvironment: () => false, getInfo: (m) => ({ version: versiones.get(String(m)) || '' }), mods: {} },
     Ingredient, Item, SizedIngredient: Ingredient, RecipeResult: Item,
-    Fluid: { of: (x, n) => ({ ...aFluido(x), ...(n ? { amount: n } : {}), isEmpty: () => false }), ingredientOf: (x, n) => ({ ...aFluido(x), ...(n ? { amount: n } : {}) }) },
+    Fluid: { of: (x, n) => { const q = aFluido(x); return { ...q, ...(n ? { amount: n } : {}), get id() { return q.fluid; }, isEmpty: () => false }; }, ingredientOf: (x, n) => ({ ...aFluido(x), ...(n ? { amount: n } : {}) }) },
     Utils: conComodin({ newList: () => new Flujo([]), newMap: () => new Mapa() }),
     JsonIO: { toObject: (x) => x, write() {}, read: (r) => { const ruta = INSTANCIA + '/' + r; return existsSync(ruta) ? leerJson(readFileSync(ruta)) : null; } },
     AlmostUnified: { getTagTargetItem: (t) => new Pila(preferido(String(t)) || '') },

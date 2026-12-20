@@ -1,0 +1,5 @@
+{
+  "apotheosis:salvaging": {"tam":[98,74],"piezas":[{"t":"apotheosis:textures/gui/salvage_jei.png","u":0,"v":0,"w":98,"h":74,"x":0,"y":0}],"e":[[5,29]],"s":[[59,11],[77,11],[59,29],[77,29],[59,47],[77,47]]},
+  "apotheosis:sized_upgrade_recipe": {"tam":[108,28],"piezas":[{"ranura":[[1,6],[19,6],[37,6],[91,6]]},{"flecha":[61,6]}],"e":[[1,6],[19,6],[37,6]],"s":[[91,6]]},
+  "apotheosis:purity_upgrade": {"tam":[148,78],"piezas":[{"t":"apotheosis:textures/gui/gem_cutting_jei.png","u":0,"v":0,"w":148,"h":78,"x":0,"y":0}],"e":[[48,37],[48,4],[19,56],[76,56]],"s":[[117,35]]}
+}

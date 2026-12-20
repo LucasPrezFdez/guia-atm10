@@ -19,10 +19,16 @@ Está probado con ATM10 8.7 instalado desde CurseForge. Con otro lanzador, elige
 | F6 | Minecraft | Abre en la guía el objeto que tienes bajo el ratón o en la mano (se cambia en Opciones > Controles) |
 | Ctrl+Alt+G | En cualquier sitio | Abre o esconde la guía (se cambia en Ajustes) |
 | 1-9 | Guía | Cambia de sección, como la barra rápida |
+| 0 | Guía | Abre Guardados |
+| Shift | Guía, con el ratón sobre un objeto | Enseña cómo se hace (se cambia en Ajustes) |
 | Escribir o Ctrl+K | Guía | Buscar |
 | Retroceso | Guía | Volver |
 
 Cerrar la ventana no cierra el programa: se queda en la bandeja esperando. Para cerrarlo del todo, «Salir» en la bandeja.
+
+**Guardados:** pulsa la estrella de los mods que te interesen. No hay límite. El cofre de abajo a la izquierda los enseña todos, y ahí eliges cuáles van en las teclas 7 y 8 de la barra.
+
+**Ver el crafteo:** pon el ratón sobre cualquier objeto y pulsa Shift. Sale la mesa de crafteo, o la pantalla de la máquina del mod, con cada cosa en su casilla. Mantén la tecla para echar un vistazo, o dale un toque para dejarlo abierto y seguir con los ingredientes. La rueda del ratón pasa de una receta a otra.
 
 **Cuando actualices ATM10**, entra en Ajustes y pulsa «Preparar otra vez».
 

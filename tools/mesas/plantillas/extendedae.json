@@ -1,0 +1,30 @@
+{
+  "extendedae:crystal_assembler": {
+    "tam": [135,58],
+    "piezas": [
+      {"t":"ae2:textures/guis/crystal_assembler.png","u":23,"v":19,"w":135,"h":58,"x":0,"y":0},
+      {"t":"ae2:textures/guis/crystal_assembler.png","u":176,"v":0,"w":6,"h":18,"x":129,"y":20}
+    ],
+    "e": [[3,3],[21,3],[39,3],[3,21],[21,21],[39,21],[3,39],[21,39],[39,39]],
+    "s": [[107,21]],
+    "fe": [[58,39,16,16]]
+  },
+  "extendedae:circuit_cutter": {
+    "tam": [94,26],
+    "piezas": [
+      {"t":"ae2:textures/guis/circuit_cutter.png","u":43,"v":32,"w":94,"h":26,"x":0,"y":0},
+      {"t":"ae2:textures/guis/circuit_cutter.png","u":176,"v":0,"w":6,"h":18,"x":88,"y":4}
+    ],
+    "e": [[3,5]],
+    "s": [[66,5]]
+  },
+  "extendedae:crystal_fixer": {
+    "tam": [114,63],
+    "piezas": [
+      {"t":"ae2:textures/xei/crystal_fixer.png","u":0,"v":0,"w":114,"h":63,"x":0,"y":0},
+      {"icono":"i/extendedae:crystal_fixer","x":42,"y":29,"tam":30}
+    ],
+    "e": [[1,19],[49,12]],
+    "s": [[97,19]]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "integrateddynamics:drying_basin": {
+    "tam": [93,53],
+    "piezas": [
+      {"t":"integrateddynamicscompat:textures/gui/drying_basin_gui_jei.png","u":0,"v":0,"w":93,"h":53,"x":0,"y":0},
+      {"t":"integrateddynamicscompat:textures/gui/drying_basin_gui_jei.png","u":94,"v":0,"w":11,"h":28,"x":43,"y":11}
+    ],
+    "e": [[2,8]],
+    "fe": [[6,28,8,9]],
+    "s": [[76,8]],
+    "fs": [[80,28,8,9]]
+  },
+  "integrateddynamics:mechanical_drying_basin": "integrateddynamics:drying_basin",
+  "integrateddynamics:squeezer": {
+    "tam": [116,53],
+    "piezas": [
+      {"t":"integrateddynamicscompat:textures/gui/squeezer_gui_jei.png","u":0,"v":0,"w":116,"h":53,"x":0,"y":0},
+      {"t":"integrateddynamicscompat:textures/gui/squeezer_gui_jei.png","u":41,"v":32,"w":12,"h":2,"x":41,"y":24}
+    ],
+    "e": [[2,18]],
+    "s": [[76,8],[98,8],[76,30]],
+    "fs": [[98,30,16,16]]
+  },
+  "integrateddynamics:mechanical_squeezer": {
+    "tam": [116,53],
+    "piezas": [
+      {"t":"integrateddynamicscompat:textures/gui/mechanical_squeezer_gui_jei.png","u":0,"v":0,"w":116,"h":53,"x":0,"y":0},
+      {"t":"integrateddynamicscompat:textures/gui/mechanical_squeezer_gui_jei.png","u":116,"v":0,"w":4,"h":11,"x":45,"y":21}
+    ],
+    "e": [[2,18]],
+    "s": [[76,8],[98,8],[76,30]],
+    "fs": [[98,30,16,16]]
+  }
+}

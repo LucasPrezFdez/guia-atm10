@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Hueco } from '../lib/tipos';
-  import { ir, nombre, tengo } from '../lib/estado.svelte';
+  import { ir, nombre, pistaObjeto, tengo } from '../lib/estado.svelte';
   import { ayuda, corto, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
   import { giro } from '../lib/giro.svelte';
@@ -24,7 +24,7 @@
     if (hueco?.t) lineas.push(`Vale cualquiera de #${hueco.t}`);
     const n = id ? tengo(id) : 0;
     if (n) lineas.push(`Llevas ${num(n)} encima`);
-    return { titulo: nombre(x) || '…', lineas, mod: x.split(':')[0], pista: id ? 'Clic: cómo se hace · Clic derecho: para qué sirve' : undefined };
+    return { titulo: nombre(x) || '…', lineas, mod: x.split(':')[0], pista: id ? pistaObjeto() : undefined };
   };
   function pulsa(rol: 0 | 1) {
     if (!id) return;
@@ -37,7 +37,7 @@
 <button
   class="ranura" class:marco class:vacia={!id && !fluido} class:seleccionado
   style:--t="{tam}px" tabindex={id ? 0 : -1}
-  aria-label={id ? nombre(id) : undefined}
+  aria-label={id ? nombre(id) : undefined} data-obj={id}
   onclick={() => pulsa(0)}
   oncontextmenu={(e) => { e.preventDefault(); pulsa(1); }}
   use:ayuda={datosGlobo}

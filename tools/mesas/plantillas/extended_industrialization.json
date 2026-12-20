@@ -1,0 +1,54 @@
+{
+  "extended_industrialization:bending_machine": {
+    "tam": [112, 33],
+    "piezas": [
+      { "t": "modern_industrialization:textures/gui/container/slot_atlas.png", "u": 243, "v": 0, "w": 6.5, "h": 9, "x": 1, "y": 1, "sw": 13, "sh": 18 },
+      { "ranura": [[25, 13], [71, 13]] },
+      { "t": "modern_industrialization:textures/gui/progress_bar/compress.png", "u": 0, "v": 0, "w": 20, "h": 20, "x": 46, "y": 12 },
+      { "t": "modern_industrialization:textures/gui/progress_bar/compress.png", "u": 0, "v": 20, "w": 20, "h": 20, "x": 46, "y": 12 }
+    ],
+    "e": [[25, 13]],
+    "s": [[71, 13]]
+  },
+  "extended_industrialization:alloy_smelter": {
+    "tam": [112, 33],
+    "piezas": [
+      { "t": "modern_industrialization:textures/gui/container/slot_atlas.png", "u": 243, "v": 0, "w": 6.5, "h": 9, "x": 1, "y": 1, "sw": 13, "sh": 18 },
+      { "ranura": [[8, 13], [26, 13], [88, 13]] },
+      { "t": "modern_industrialization:textures/gui/progress_bar/arrow.png", "u": 0, "v": 0, "w": 20, "h": 20, "x": 56, "y": 11 },
+      { "t": "modern_industrialization:textures/gui/progress_bar/arrow.png", "u": 0, "v": 20, "w": 20, "h": 20, "x": 56, "y": 11 }
+    ],
+    "e": [[8, 13], [26, 13]],
+    "s": [[88, 13]]
+  },
+  "extended_industrialization:canning_machine": {
+    "tam": [112, 51],
+    "piezas": [
+      { "t": "modern_industrialization:textures/gui/container/slot_atlas.png", "u": 243, "v": 0, "w": 6.5, "h": 9, "x": 1, "y": 1, "sw": 13, "sh": 18 },
+      { "ranura": [[26, 13], [26, 31], [70, 13], [70, 31]] },
+      { "t": "modern_industrialization:textures/gui/container/slot_atlas.png", "u": 18, "v": 0, "w": 18, "h": 18, "x": 5, "y": 12 },
+      { "t": "modern_industrialization:textures/gui/container/slot_atlas.png", "u": 18, "v": 0, "w": 18, "h": 18, "x": 89, "y": 12 },
+      { "t": "modern_industrialization:textures/gui/progress_bar/canning.png", "u": 0, "v": 0, "w": 20, "h": 20, "x": 47, "y": 20, "sw": 21 },
+      { "t": "modern_industrialization:textures/gui/progress_bar/canning.png", "u": 0, "v": 20, "w": 20, "h": 20, "x": 47, "y": 20, "sw": 21 }
+    ],
+    "e": [[26, 13], [26, 31]],
+    "fe": [[6, 13, 16, 16]],
+    "s": [[70, 13], [70, 31]],
+    "fs": [[90, 13, 16, 16]]
+  },
+  "extended_industrialization:composter": {
+    "tam": [112, 51],
+    "piezas": [
+      { "t": "modern_industrialization:textures/gui/container/slot_atlas.png", "u": 243, "v": 0, "w": 6.5, "h": 9, "x": 1, "y": 1, "sw": 13, "sh": 18 },
+      { "ranura": [[26, 13], [26, 31], [70, 13], [70, 31]] },
+      { "t": "modern_industrialization:textures/gui/container/slot_atlas.png", "u": 18, "v": 0, "w": 18, "h": 18, "x": 5, "y": 12 },
+      { "t": "modern_industrialization:textures/gui/container/slot_atlas.png", "u": 18, "v": 0, "w": 18, "h": 18, "x": 89, "y": 12 },
+      { "t": "modern_industrialization:textures/gui/progress_bar/centrifuge.png", "u": 0, "v": 0, "w": 20, "h": 20, "x": 46, "y": 20 },
+      { "t": "modern_industrialization:textures/gui/progress_bar/centrifuge.png", "u": 0, "v": 20, "w": 20, "h": 20, "x": 46, "y": 20 }
+    ],
+    "e": [[26, 13], [26, 31]],
+    "fe": [[6, 13, 16, 16]],
+    "s": [[70, 13], [70, 31]],
+    "fs": [[90, 13, 16, 16]]
+  }
+}

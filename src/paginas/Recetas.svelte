@@ -1,6 +1,6 @@
 <script lang="ts">
   import { api } from '../lib/api';
-  import { ajustarRuta, datos, enPartida, ir, juego, tengo, tutorialDe } from '../lib/estado.svelte';
+  import { ajustarRuta, datos, enPartida, ir, juego, pistaObjeto, tengo, tutorialDe } from '../lib/estado.svelte';
   import { fondo } from '../lib/fondos';
   import { alVer, ayuda, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
@@ -72,7 +72,7 @@
     <section class="visor" bind:this={panel}>
       {#if id && obj}
         <header class="panel">
-          <div class="hundido"><Icono clave={'i/' + id} tam={64} /></div>
+          <div class="hundido" data-obj={id}><Icono clave={'i/' + id} tam={64} /></div>
           <div class="nom">
             <h1>{obj.nombre}</h1>
             <p>{obj.modNombre}{#if tengo(id)} · <span class="tengo">llevas {num(tengo(id))}</span>{/if}</p>
@@ -107,7 +107,7 @@
           <h2 class="sombra">Lo que llevas encima</h2>
           <div class="panel bolsa">
             {#each encima as o (o.id)}
-              <button class="obj" onclick={() => abre(o.id, 0)} oncontextmenu={(e) => { e.preventDefault(); abre(o.id, 1); }} use:ayuda={() => ({ titulo: o.nombre, mod: o.id.split(':')[0] })}><Icono clave={'i/' + o.id} tam={48} /></button>
+              <button class="obj" data-obj={o.id} onclick={() => abre(o.id, 0)} oncontextmenu={(e) => { e.preventDefault(); abre(o.id, 1); }} use:ayuda={() => ({ titulo: o.nombre, mod: o.id.split(':')[0], pista: pistaObjeto() })}><Icono clave={'i/' + o.id} tam={48} /></button>
             {/each}
           </div>
         {/if}
@@ -117,7 +117,7 @@
     <aside>
       <div class="rej" role="list">
         {#each objetos as o (o.id)}
-          <button class="obj" class:sel={o.id === id} aria-label={o.nombre} onclick={() => abre(o.id, 0)} oncontextmenu={(e) => { e.preventDefault(); abre(o.id, 1); }} use:ayuda={() => ({ titulo: o.nombre, mod: o.mod, pista: 'Clic: cómo se hace · Clic derecho: para qué sirve' })}>
+          <button class="obj" class:sel={o.id === id} data-obj={o.id} aria-label={o.nombre} onclick={() => abre(o.id, 0)} oncontextmenu={(e) => { e.preventDefault(); abre(o.id, 1); }} use:ayuda={() => ({ titulo: o.nombre, mod: o.mod, pista: pistaObjeto() })}>
             <Icono clave={'i/' + o.id} tam={32} />
           </button>
         {/each}

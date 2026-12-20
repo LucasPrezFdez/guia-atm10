@@ -1,0 +1,177 @@
+{
+  "rootsclassic:ritual": [
+    {
+      "tam": [94, 100],
+      "si": "Ritual: Cause Rain",
+      "piezas": [
+        { "t": "rootsclassic:textures/gui/jei/compat.png", "u": 0, "v": 0, "w": 94, "h": 100, "x": 0, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 70, "h": 22, "x": 12, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 49, "v": 85, "w": 94, "h": 22, "x": 0, "y": 24 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 22, "h": 22, "x": 64, "y": 64 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 50, "v": 118, "w": 46.5, "h": 46.5, "x": 10, "y": 50, "sw": 93, "sh": 93 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 32, "w": 8, "h": 8, "x": 31.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 55.5, "sw": 16, "sh": 16 }
+      ],
+      "e": [[15, 3], [28, 27], [44, 27], [60, 27], [76, 27]],
+      "s": [[67, 67]]
+    },
+    {
+      "tam": [94, 100],
+      "si": "Ritual: Banish Rain",
+      "piezas": [
+        { "t": "rootsclassic:textures/gui/jei/compat.png", "u": 0, "v": 0, "w": 94, "h": 100, "x": 0, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 70, "h": 22, "x": 12, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 49, "v": 85, "w": 94, "h": 22, "x": 0, "y": 24 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 22, "h": 22, "x": 64, "y": 64 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 50, "v": 118, "w": 46.5, "h": 46.5, "x": 10, "y": 50, "sw": 93, "sh": 93 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 32, "w": 8, "h": 8, "x": 31.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 55.5, "sw": 16, "sh": 16 }
+      ],
+      "e": [[15, 3], [28, 27], [44, 27], [60, 27], [76, 27]],
+      "s": [[67, 67]]
+    },
+    {
+      "tam": [94, 100],
+      "si": "Ritual: Time Shift",
+      "piezas": [
+        { "t": "rootsclassic:textures/gui/jei/compat.png", "u": 0, "v": 0, "w": 94, "h": 100, "x": 0, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 70, "h": 22, "x": 12, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 49, "v": 85, "w": 94, "h": 22, "x": 0, "y": 24 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 22, "h": 22, "x": 64, "y": 64 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 50, "v": 118, "w": 46.5, "h": 46.5, "x": 10, "y": 50, "sw": 93, "sh": 93 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 32, "w": 8, "h": 8, "x": 31.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 55.5, "sw": 16, "sh": 16 }
+      ],
+      "e": [[15, 3], [39, 3], [28, 27], [44, 27], [60, 27], [76, 27]],
+      "s": [[67, 67]]
+    },
+    {
+      "tam": [94, 100],
+      "si": "Ritual: Life Drain",
+      "piezas": [
+        { "t": "rootsclassic:textures/gui/jei/compat.png", "u": 0, "v": 0, "w": 94, "h": 100, "x": 0, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 70, "h": 22, "x": 12, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 49, "v": 85, "w": 94, "h": 22, "x": 0, "y": 24 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 22, "h": 22, "x": 64, "y": 64 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 50, "v": 118, "w": 46.5, "h": 46.5, "x": 10, "y": 50, "sw": 93, "sh": 93 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 32, "w": 8, "h": 8, "x": 31.5, "y": 67.5, "sw": 16, "sh": 16 }
+      ],
+      "e": [[15, 3], [39, 3], [28, 27], [44, 27], [60, 27], [76, 27]],
+      "s": [[67, 67]]
+    },
+    {
+      "tam": [94, 100],
+      "si": "Ritual: Mass Breeding",
+      "piezas": [
+        { "t": "rootsclassic:textures/gui/jei/compat.png", "u": 0, "v": 0, "w": 94, "h": 100, "x": 0, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 70, "h": 22, "x": 12, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 49, "v": 85, "w": 94, "h": 22, "x": 0, "y": 24 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 22, "h": 22, "x": 64, "y": 64 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 50, "v": 118, "w": 46.5, "h": 46.5, "x": 10, "y": 50, "sw": 93, "sh": 93 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 32, "w": 8, "h": 8, "x": 31.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 64, "w": 8, "h": 8, "x": 51.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 64, "w": 8, "h": 8, "x": 11.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 64, "w": 8, "h": 8, "x": 31.5, "y": 87.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 64, "w": 8, "h": 8, "x": 31.5, "y": 47.5, "sw": 16, "sh": 16 }
+      ],
+      "e": [[15, 3], [39, 3], [28, 27], [44, 27], [60, 27], [76, 27]],
+      "s": [[67, 67]]
+    },
+    {
+      "tam": [94, 100],
+      "si": "Altar de nivel 2",
+      "piezas": [
+        { "t": "rootsclassic:textures/gui/jei/compat.png", "u": 0, "v": 0, "w": 94, "h": 100, "x": 0, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 70, "h": 22, "x": 12, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 49, "v": 85, "w": 94, "h": 22, "x": 0, "y": 24 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 22, "h": 22, "x": 64, "y": 64 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 50, "v": 118, "w": 46.5, "h": 46.5, "x": 10, "y": 50, "sw": 93, "sh": 93 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 32, "w": 8, "h": 8, "x": 31.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 64, "w": 8, "h": 8, "x": 51.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 64, "w": 8, "h": 8, "x": 11.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 64, "w": 8, "h": 8, "x": 31.5, "y": 87.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 64, "w": 8, "h": 8, "x": 31.5, "y": 47.5, "sw": 16, "sh": 16 }
+      ],
+      "e": [[15, 3], [39, 3], [63, 3], [28, 27], [44, 27], [60, 27], [76, 27]],
+      "s": [[67, 67]]
+    },
+    {
+      "tam": [94, 100],
+      "si": "Altar de nivel 1",
+      "piezas": [
+        { "t": "rootsclassic:textures/gui/jei/compat.png", "u": 0, "v": 0, "w": 94, "h": 100, "x": 0, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 70, "h": 22, "x": 12, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 49, "v": 85, "w": 94, "h": 22, "x": 0, "y": 24 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 22, "h": 22, "x": 64, "y": 64 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 50, "v": 118, "w": 46.5, "h": 46.5, "x": 10, "y": 50, "sw": 93, "sh": 93 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 32, "w": 8, "h": 8, "x": 31.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 55.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 43.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 19.5, "y": 67.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 79.5, "sw": 16, "sh": 16 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 48, "w": 8, "h": 8, "x": 31.5, "y": 55.5, "sw": 16, "sh": 16 }
+      ],
+      "e": [[15, 3], [39, 3], [63, 3], [28, 27], [44, 27], [60, 27], [76, 27]],
+      "s": [[67, 67]]
+    },
+    {
+      "tam": [94, 100],
+      "piezas": [
+        { "t": "rootsclassic:textures/gui/jei/compat.png", "u": 0, "v": 0, "w": 94, "h": 100, "x": 0, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 70, "h": 22, "x": 12, "y": 0 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 49, "v": 85, "w": 94, "h": 22, "x": 0, "y": 24 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 61, "v": 53, "w": 22, "h": 22, "x": 64, "y": 64 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 50, "v": 118, "w": 46.5, "h": 46.5, "x": 10, "y": 50, "sw": 93, "sh": 93 },
+        { "t": "rootsclassic:textures/gui/tabletaltar.png", "u": 192, "v": 32, "w": 8, "h": 8, "x": 31.5, "y": 67.5, "sw": 16, "sh": 16 }
+      ],
+      "e": [[15, 3], [39, 3], [63, 3], [28, 27], [44, 27], [60, 27], [76, 27]],
+      "s": [[67, 67]]
+    }
+  ],
+  "rootsclassic:component": {
+    "tam": [142, 45],
+    "piezas": [{ "t": "rootsclassic:textures/gui/tabletmortar.png", "u": 21, "v": 30, "w": 142, "h": 45, "x": 0, "y": 0 }],
+    "e": [[3, 26], [19, 26], [35, 26], [51, 26]],
+    "s": [[123, 26]]
+  }
+}

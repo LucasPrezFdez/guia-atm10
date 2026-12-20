@@ -1,0 +1,35 @@
+{
+  "eternal_starlight:alloy": {
+    "tam": [141, 59],
+    "piezas": [
+      { "t": "eternal_starlight:textures/gui/jei/alloy_furnace/background.png", "u": 0, "v": 0, "w": 141, "h": 57, "x": 0, "y": 1 },
+      { "t": "eternal_starlight:textures/gui/sprites/screen/alloy_furnace/burn_progress.png", "u": 0, "v": 0, "w": 24, "h": 16, "x": 80, "y": 5 },
+      { "t": "eternal_starlight:textures/gui/sprites/screen/alloy_furnace/lit_progress.png", "u": 0, "v": 0, "w": 14, "h": 14, "x": 1, "y": 24 },
+      { "t": "eternal_starlight:textures/gui/sprites/screen/alloy_furnace/cooling_progress.png", "u": 0, "v": 0, "w": 16, "h": 16, "x": 76, "y": 22 }
+    ],
+    "e": [[21, 5], [39, 5], [57, 5], [21, 23], [39, 23], [57, 23], [21, 41], [39, 41], [57, 41]],
+    "s": [[115, 6], [106, 41], [124, 41]]
+  },
+  "eternal_starlight:drying": {
+    "tam": [82, 34],
+    "piezas": [
+      { "ranura": [1, 9] },
+      { "flecha": [26, 9] },
+      { "ranura_salida": [61, 9] }
+    ],
+    "e": [[1, 9]],
+    "s": [[61, 9]]
+  },
+  "eternal_starlight:geyser_smoking": "eternal_starlight:drying",
+  "eternal_starlight:ether_conversion": {
+    "tam": [130, 44],
+    "piezas": [
+      { "ranura": [1, 14] },
+      { "flecha": [26, 14] },
+      { "ranura": [[58, 6], [76, 6], [94, 6], [112, 6], [58, 24], [76, 24], [94, 24], [112, 24]] }
+    ],
+    "e": [[1, 14]],
+    "s": [[58, 6], [76, 6], [94, 6], [112, 6], [58, 24], [76, 24], [94, 24], [112, 24]]
+  },
+  "eternal_starlight:tool_modification": "minecraft:crafting_shaped"
+}

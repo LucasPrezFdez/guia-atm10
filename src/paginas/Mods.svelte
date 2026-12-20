@@ -1,9 +1,10 @@
 <script lang="ts">
   import { api } from '../lib/api';
-  import { ajustarRuta, datos, ir, tutorialDe } from '../lib/estado.svelte';
+  import { ajustarRuta, claveDeMod, datos, ir, tutorialDe } from '../lib/estado.svelte';
   import { fondo, fondoDe } from '../lib/fondos';
   import { ayuda, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
+  import BotonGuardar from '../componentes/BotonGuardar.svelte';
   import Icono from '../componentes/Icono.svelte';
 
   let { categoria, vista }: { categoria?: string; vista: 'tutoriales' | 'todos' } = $props();
@@ -47,21 +48,27 @@
         </div>
         <div class="cartas">
           {#each lista as x (x.id)}
-            <button class="carta" onclick={() => abre(x.id)}>
-              <span class="hundido"><Icono clave={'t/' + x.id} tam={64} /></span>
-              <span class="tx"><b>{x.nombre}</b><i>{x.frase}</i></span>
-              <span class="gema g-{x.dificultad}" use:ayuda={() => ({ titulo: `Dificultad: ${x.dificultad.toLowerCase()}` })}></span>
-            </button>
+            <div class="carta">
+              <button class="abre" onclick={() => abre(x.id)}>
+                <span class="hundido"><Icono clave={'t/' + x.id} tam={64} /></span>
+                <span class="tx"><b>{x.nombre}</b><i>{x.frase}</i></span>
+                <span class="gema g-{x.dificultad}" use:ayuda={() => ({ titulo: `Dificultad: ${x.dificultad.toLowerCase()}` })}></span>
+              </button>
+              <BotonGuardar clave={'t/' + x.id} />
+            </div>
           {/each}
         </div>
       {:else}
         <div class="difs"><span class="cuenta">{num(listaMods.length)}</span></div>
         <div class="mini">
           {#each listaMods as m (m.id)}
-            <button class="carta" disabled={!m.tutorial} onclick={() => m.tutorial && abre(m.tutorial)} use:ayuda={() => ({ titulo: m.nombre, lineas: [m.version, m.objetos ? `${num(m.objetos)} objetos` : 'Sin objetos propios'], mod: m.id })}>
-              <span class="hundido"><Icono clave={'m/' + m.id} tam={48} /></span>
-              <span class="tx"><b>{m.nombre}</b><i>{tutorialDe(m.tutorial ?? '')?.nombre ?? ''}</i></span>
-            </button>
+            <div class="carta">
+              <button class="abre" disabled={!m.tutorial} onclick={() => m.tutorial && abre(m.tutorial)} use:ayuda={() => ({ titulo: m.nombre, lineas: [m.version, m.objetos ? `${num(m.objetos)} objetos` : 'Sin objetos propios'], mod: m.id })}>
+                <span class="hundido"><Icono clave={'m/' + m.id} tam={48} /></span>
+                <span class="tx"><b>{m.nombre}</b><i>{tutorialDe(m.tutorial ?? '')?.nombre ?? ''}</i></span>
+              </button>
+              {#if m.tutorial}<BotonGuardar clave={claveDeMod(m)} />{/if}
+            </div>
           {/each}
         </div>
       {/if}
@@ -91,8 +98,10 @@
   .g-Difícil { --c: #d8372c; }
   .cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 4px; }
   .mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px; }
-  .carta { display: flex; align-items: center; gap: 12px; padding: 6px; min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 80px; }
-  .carta:hover:not(:disabled), .carta:focus-visible { background: #fff; outline: 2px solid #3f3f3f; outline-offset: -2px; }
+  .carta { display: flex; align-items: center; min-width: 0; padding-right: 4px; content-visibility: auto; contain-intrinsic-size: auto 80px; }
+  .abre { flex: 1; display: flex; align-items: center; gap: 12px; padding: 6px; min-width: 0; }
+  .carta:has(.abre:enabled):hover, .carta:has(.abre:focus-visible) { background: #fff; outline: 2px solid #3f3f3f; outline-offset: -2px; }
+  .abre:focus-visible { outline: 0; }
   .carta .hundido { flex: none; }
   .tx { flex: 1; min-width: 0; display: grid; }
   .tx b { font-weight: 400; color: #202020; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

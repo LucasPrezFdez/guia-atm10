@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { datos, enPartida, hechas, ir, juego } from '../lib/estado.svelte';
+  import { datos, enPartida, hechas, ir, juego, pistaObjeto } from '../lib/estado.svelte';
   import { fondo } from '../lib/fondos';
   import { ayuda, dimension, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
@@ -43,8 +43,8 @@
           {#each HUECOS as s (s.h)}
             {@const o = porHueco.get(s.h)}
             {#if o}
-              <button class="h" class:mano={p!.ranura === s.h} style:left="{s.x * 3}px" style:top="{s.y * 3}px" aria-label={o.nombre} onclick={() => abre(o, 0)} oncontextmenu={(e) => { e.preventDefault(); abre(o, 1); }}
-                use:ayuda={() => ({ titulo: o.nombre, mod: o.id.split(':')[0], pista: 'Clic: cómo se hace · Clic derecho: para qué sirve' })}>
+              <button class="h" class:mano={p!.ranura === s.h} style:left="{s.x * 3}px" style:top="{s.y * 3}px" aria-label={o.nombre} data-obj={o.id} onclick={() => abre(o, 0)} oncontextmenu={(e) => { e.preventDefault(); abre(o, 1); }}
+                use:ayuda={() => ({ titulo: o.nombre, mod: o.id.split(':')[0], pista: pistaObjeto() })}>
                 <Icono clave={'i/' + o.id} tam={48} />{#if o.n > 1}<span class="n">{o.n}</span>{/if}
               </button>
             {/if}

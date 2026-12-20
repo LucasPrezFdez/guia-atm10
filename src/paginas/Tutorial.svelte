@@ -1,10 +1,11 @@
 <script lang="ts">
   import { api, icono } from '../lib/api';
-  import { ajustes, datos, fijar, globo, ir, marcarVisto, marcas, nombre, tutorialDe } from '../lib/estado.svelte';
+  import { ajustes, datos, globo, ir, marcarVisto, nombre, pistaObjeto, tutorialDe } from '../lib/estado.svelte';
   import { fondoDe } from '../lib/fondos';
   import { ayuda } from '../lib/acciones';
   import { suena } from '../lib/sonido';
   import type { TutorialCompleto } from '../lib/tipos';
+  import BotonGuardar from '../componentes/BotonGuardar.svelte';
   import Icono from '../componentes/Icono.svelte';
   import Ranura from '../componentes/Ranura.svelte';
 
@@ -21,7 +22,6 @@
 
   const hermanos = $derived(datos.tutoriales.filter((x) => x.categoria === t?.categoria));
   const i = $derived(hermanos.findIndex((x) => x.id === id));
-  const fijado = $derived(marcas.fijados.includes(id));
 
   // Cada objeto citado lleva su dibujo delante
   $effect(() => {
@@ -60,7 +60,7 @@
   function encima(e: MouseEvent) {
     const a = enlace(e);
     globo.x = e.clientX; globo.y = e.clientY;
-    if (a?.dataset.obj) globo.dato = { titulo: nombre(a.dataset.obj) || a.textContent || '', mod: a.dataset.obj.split(':')[0], pista: 'Clic: cómo se hace · Clic derecho: para qué sirve' };
+    if (a?.dataset.obj) globo.dato = { titulo: nombre(a.dataset.obj) || a.textContent || '', mod: a.dataset.obj.split(':')[0], pista: pistaObjeto() };
     else if (a?.dataset.tut) globo.dato = { titulo: tutorialDe(a.dataset.tut)?.nombre ?? '', lineas: ['Abrir tutorial'] };
     else if ((e.target as HTMLElement).closest('.duda')) globo.dato = { titulo: 'Sin confirmar', color: 'var(--oro)', lineas: ['No aparecía en los archivos del pack'] };
     else if (globo.dato) globo.dato = null;
@@ -77,7 +77,7 @@
           <div class="hundido cuadro"><Icono clave={'t/' + t.id} tam={128} /></div>
           <p class="dif"><span class="gema g-{t.dificultad}"></span>Dificultad {t.dificultad.toLowerCase()}</p>
           {#if t.version}<p class="ver">Versión {t.version.split(' (')[0]}</p>{/if}
-          <button class="boton" onclick={() => { suena('clic'); fijar(id); }}>{fijado ? 'Quitar de la barra' : 'Fijar en la barra'}</button>
+          <BotonGuardar clave={'t/' + t.id} texto />
         </div>
         {#if t.mods.length > 1}
           <div class="panel">
@@ -118,7 +118,7 @@
   aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; position: sticky; top: 24px; max-height: calc(100vh - 220px); overflow: auto; scrollbar-width: none; }
   .ficha { display: grid; justify-items: center; gap: 4px; }
   .cuadro { padding: 8px; }
-  .ficha .boton { width: 100%; padding-inline: 4px; }
+  .ficha :global(.boton) { width: 100%; padding-inline: 4px; }
   .dif { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
   .ver { color: var(--panel-suave); text-align: center; overflow-wrap: anywhere; }
   .gema { width: 12px; height: 12px; background: var(--c); box-shadow: inset 2px 2px 0 #ffffff90, inset -2px -2px 0 #00000050, 0 0 0 2px #2b2b2b; }

@@ -1,0 +1,63 @@
+{
+  "justdirethings:ability": {
+    "tam": [112,28],
+    "piezas": [
+      {"ranura":[[3,6],[21,6],[39,6],[93,6]]},
+      {"flecha":[63,6]}
+    ],
+    "e": [{"i":0,"en":[21,6]},{"i":1,"en":[39,6]}],
+    "s": [[93,6]]
+  },
+  "justdirethings:paxel": {
+    "tam": [112,28],
+    "piezas": [
+      {"ranura":[[3,6],[21,6],[39,6],[93,6]]},
+      {"flecha":[63,6]}
+    ],
+    "e": [{"i":0,"en":[39,6]},{"i":1,"en":[21,6]},{"i":2,"en":[3,6]}],
+    "s": [[93,6]]
+  },
+  "justdirethings:goospread": [{
+      "tam": [114,40],
+      "si": "Goo de nivel 1",
+      "piezas": [
+        {"ranura":[[9,12],[29,12],[88,12]]},
+        {"icono":"i/justdirethings:gooblock_tier1","x":29,"y":12},
+        {"flecha":[54,12]}
+      ],
+      "e": [[9,12]],
+      "s": [[88,12]]
+    }, {
+      "tam": [114,40],
+      "si": "Goo de nivel 2",
+      "piezas": [
+        {"ranura":[[9,12],[29,12],[88,12]]},
+        {"icono":"i/justdirethings:gooblock_tier2","x":29,"y":12},
+        {"flecha":[54,12]}
+      ],
+      "e": [[9,12]],
+      "s": [[88,12]]
+    }, {
+      "tam": [114,40],
+      "si": "Goo de nivel 3",
+      "piezas": [
+        {"ranura":[[9,12],[29,12],[88,12]]},
+        {"icono":"i/justdirethings:gooblock_tier3","x":29,"y":12},
+        {"flecha":[54,12]}
+      ],
+      "e": [[9,12]],
+      "s": [[88,12]]
+    }, {
+      "tam": [114,40],
+      "si": "Goo de nivel 4",
+      "piezas": [
+        {"ranura":[[9,12],[29,12],[88,12]]},
+        {"icono":"i/justdirethings:gooblock_tier4","x":29,"y":12},
+        {"flecha":[54,12]}
+      ],
+      "e": [[9,12]],
+      "s": [[88,12]]
+    }],
+  "justdirethings:goospread_tag": "justdirethings:goospread",
+  "justdirethings:fluiddrop": {"tam":[94,40],"piezas":[{"ranura":[[9,2],[9,22],[68,22]]},{"flecha":[34,22]}],"e":[{"i":0,"en":[9,22]},{"i":1,"en":[9,2]}],"s":[[68,22]]}
+}

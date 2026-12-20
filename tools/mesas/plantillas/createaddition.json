@@ -1,0 +1,44 @@
+{
+  "createaddition:charging": {
+    "tam": [177,53],
+    "piezas": [
+      {"t":"create:textures/gui/jei/widgets.png","u":19,"v":10,"w":42,"h":10,"x":85,"y":32},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":21,"w":18,"h":14,"x":43,"y":4},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":56,"w":52,"h":11,"x":32,"y":40},
+      {"icono":"i/createaddition:tesla_coil","x":40,"y":16,"tam":34},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":14,"y":8},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":139,"y":27}
+    ],
+    "e": [[15,9]],
+    "s": [[140,28]]
+  },
+  "createaddition:rolling": {
+    "tam": [177,53],
+    "piezas": [
+      {"t":"create:textures/gui/jei/widgets.png","u":19,"v":10,"w":42,"h":10,"x":85,"y":32},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":21,"w":18,"h":14,"x":43,"y":4},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":56,"w":52,"h":11,"x":32,"y":40},
+      {"icono":"i/createaddition:rolling_mill","x":44.5,"y":21.5,"tam":29},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":14,"y":8},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":139,"y":27}
+    ],
+    "e": [[15,9]],
+    "s": [[140,28]]
+  },
+  "createaddition:liquid_burning": {
+    "tam": [177,53],
+    "piezas": [
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":42,"w":52,"h":11,"x":81,"y":38},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":201,"w":169,"h":19,"x":4,"y":30},
+      {"icono":"i/create:blaze_burner","x":92,"y":18.2,"tam":28},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":21,"w":18,"h":14,"x":91,"y":8},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":31,"y":2},
+      {"icono":"i/createaddition:straw","x":32,"y":3,"tam":16},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":51,"y":2},
+      {"icono":"i/minecraft:bucket","x":52,"y":3,"tam":16},
+      {"t":"create:textures/gui/jei/widgets.png","u":0,"v":0,"w":18,"h":18,"x":71,"y":2}
+    ],
+    "e": [[72,3]],
+    "s": []
+  }
+}

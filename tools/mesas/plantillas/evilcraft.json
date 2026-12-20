@@ -1,0 +1,60 @@
+{
+  "evilcraft:blood_infuser": {
+    "tam": [130, 70],
+    "piezas": [
+      { "t": "evilcraftcompat:textures/gui/blood_infuser_gui_jei.png", "u": 0, "v": 0, "w": 130, "h": 70, "x": 0, "y": 0 },
+      { "t": "evilcraftcompat:textures/gui/blood_infuser_gui_jei.png", "u": 146, "v": 0, "w": 24, "h": 16, "x": 65, "y": 28 }
+    ],
+    "e": [[42, 28]],
+    "fe": [[6, 6, 16, 58]],
+    "s": [[96, 28]]
+  },
+  "evilcraft:environmental_accumulator": [
+    {
+      "tam": [94, 54],
+      "si": "Tiempo: Lightning → Rain",
+      "piezas": [
+        { "t": "evilcraftcompat:textures/gui/environmental_accumulator_gui_jei.png", "u": 0, "v": 0, "w": 94, "h": 54, "x": 0, "y": 0 },
+        { "t": "evilcraftcompat:textures/gui/environmental_accumulator_gui_jei.png", "u": 94, "v": 0, "w": 5, "h": 34, "x": 44, "y": 0 },
+        { "t": "evilcraft:textures/gui/weathers.png", "u": 32, "v": 0, "w": 16, "h": 16, "x": 2, "y": 8 },
+        { "t": "evilcraft:textures/gui/weathers.png", "u": 16, "v": 0, "w": 16, "h": 16, "x": 76, "y": 8 }
+      ],
+      "e": [[2, 28]],
+      "s": [[76, 28]]
+    },
+    {
+      "tam": [94, 54],
+      "si": "Tiempo: Rain → Clear",
+      "piezas": [
+        { "t": "evilcraftcompat:textures/gui/environmental_accumulator_gui_jei.png", "u": 0, "v": 0, "w": 94, "h": 54, "x": 0, "y": 0 },
+        { "t": "evilcraftcompat:textures/gui/environmental_accumulator_gui_jei.png", "u": 94, "v": 0, "w": 5, "h": 34, "x": 44, "y": 0 },
+        { "t": "evilcraft:textures/gui/weathers.png", "u": 16, "v": 0, "w": 16, "h": 16, "x": 2, "y": 8 },
+        { "t": "evilcraft:textures/gui/weathers.png", "u": 0, "v": 0, "w": 16, "h": 16, "x": 76, "y": 8 }
+      ],
+      "e": [[2, 28]],
+      "s": [[76, 28]]
+    },
+    {
+      "tam": [94, 54],
+      "si": "Tiempo: Clear → Rain",
+      "piezas": [
+        { "t": "evilcraftcompat:textures/gui/environmental_accumulator_gui_jei.png", "u": 0, "v": 0, "w": 94, "h": 54, "x": 0, "y": 0 },
+        { "t": "evilcraftcompat:textures/gui/environmental_accumulator_gui_jei.png", "u": 94, "v": 0, "w": 5, "h": 34, "x": 44, "y": 0 },
+        { "t": "evilcraft:textures/gui/weathers.png", "u": 0, "v": 0, "w": 16, "h": 16, "x": 2, "y": 8 },
+        { "t": "evilcraft:textures/gui/weathers.png", "u": 16, "v": 0, "w": 16, "h": 16, "x": 76, "y": 8 }
+      ],
+      "e": [[2, 28]],
+      "s": [[76, 28]]
+    },
+    {
+      "tam": [94, 54],
+      "piezas": [
+        { "t": "evilcraftcompat:textures/gui/environmental_accumulator_gui_jei.png", "u": 0, "v": 0, "w": 94, "h": 54, "x": 0, "y": 0 },
+        { "t": "evilcraftcompat:textures/gui/environmental_accumulator_gui_jei.png", "u": 94, "v": 0, "w": 5, "h": 34, "x": 44, "y": 0 }
+      ],
+      "e": [[2, 28]],
+      "s": [[76, 28]]
+    }
+  ],
+  "evilcraft:environmental_accumulator_biome_extract": "evilcraft:environmental_accumulator"
+}
