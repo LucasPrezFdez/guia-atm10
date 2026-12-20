@@ -1,0 +1,114 @@
+// Junta las fuentes, decide qué recetas carga el juego y les aplica los scripts del pack.
+import { readFileSync } from 'node:fs';
+import { INSTANCIA, leerJson, humanizar } from './comun.mjs';
+import { reunir } from './fuentes.mjs';
+import { crearEvaluador } from './condiciones.mjs';
+import { crearSimulador } from './kubejs.mjs';
+import { nombresDirectos, crearNombrador } from './objetos.mjs';
+import { leerCultivos } from './cultivos.mjs';
+import { idsDeSalida } from './ingredientes.mjs';
+
+const conf = (n) => leerJson(readFileSync(INSTANCIA + '/config/almostunified/' + n + '.json')) || {};
+
+export async function prepararModelo({ sinSawmill = false } = {}) {
+  const f = await reunir();
+  const avisos = [...f.errores];
+
+  // ── Mods ──
+  const mods = new Set(['minecraft', 'neoforge', 'kubejs', 'java']), versiones = new Map(), modDe = new Map();
+  for (const m of f.mods) for (const x of m.mods) {
+    mods.add(x.id);
+    versiones.set(x.id, x.version.includes('${') ? m.version : x.version);
+  }
+
+  // ── Recetas en JSON ──
+  const recetas = new Map();
+  for (const [id, texto] of f.recetas) {
+    if (sinSawmill && id.startsWith('sawmill:') && !/sawmill:sawmill/.test(id)) continue;
+    const j = leerJson(texto);
+    if (!j?.type) continue;
+    if (!j.type.includes(':')) j.type = 'minecraft:' + j.type;
+    recetas.set(id, j);
+  }
+
+  // ── Objetos que existen ──
+  const { nombres, deBloque } = nombresDirectos(f.lang);
+  const objetos = new Set(), citados = new Set();
+  for (const l of f.etiquetas.item.values()) for (const v of l) if (v[0] !== '#') citados.add(v);
+  for (const j of recetas.values()) for (const s of idsDeSalida(j)) citados.add(s);
+  const deModCargado = (id) => mods.has(id.split(':')[0]);
+  for (const id of f.modelos) if (nombres.has(id) || (citados.has(id) && deModCargado(id))) objetos.add(id);
+  for (const id of nombres.keys()) if (citados.has(id) && deModCargado(id) && !id.includes('.')) objetos.add(id);
+
+  // ── Unificación: qué objeto queda de cada material ──
+  const materiales = conf('unification/materials'), etiquetasExtra = conf('tags').tag_substitutions || {};
+  const prioridad = materiales.mod_priorities || [];
+  const ignorados = new Set(materiales.ignored_items || []);
+  const unificadas = [];
+  for (const t of materiales.tags || []) if (t.includes('{material}')) for (const m of conf('placeholders').material || []) unificadas.push(t.replace('{material}', m)); else unificadas.push(t);
+
+  const abejas = new Map();
+  const cultivos = leerCultivos(f.clases, mods);
+  // Los cultivos del pack registran su esencia y sus semillas al arrancar
+  for (const [id, c] of cultivos) {
+    if (c.apagado) continue;
+    const ns = id.startsWith('mysticalagradditions') ? 'mysticalagradditions' : 'mysticalagriculture', corto = id.split(':')[1], nombre = c.nombre || f.lang['crop.mysticalagriculture.' + corto] || humanizar(corto);
+    for (const [q, n] of [['essence', 'Essence'], ['seeds', 'Seeds']]) {
+      const x = `${ns}:${corto}_${q}`;
+      objetos.add(x);
+      if (!nombres.has(x)) nombres.set(x, `${nombre} ${n}`);
+    }
+  }
+  let miembros = null;
+  const etiquetaVacia = (tipo, id) => {
+    const l = miembros(tipo, id);
+    return !(tipo === 'item' ? l.some((x) => objetos.has(x)) : l.some(deModCargado));
+  };
+  const cumple = crearEvaluador({
+    mods, etiquetaVacia,
+    existeObjeto: (id) => objetos.has(id),
+    existeBloque: (id) => objetos.has(id) || deBloque.has(id) || f.estados.has(id),
+    existeAbeja: (id) => abejas.has(id),
+    cultivo: (id) => (cultivos.has(id) ? !cultivos.get(id).apagado : undefined),
+  });
+  const preferido = (etiqueta) => {
+    const l = miembros('item', etiqueta).filter((x) => objetos.has(x) && !ignorados.has(x));
+    for (const m of prioridad) { const x = l.find((i) => i.startsWith(m + ':')); if (x) return x; }
+    return l[0] || null;
+  };
+
+  const sim = crearSimulador({ recetas, etiquetas: f.etiquetas, mods, versiones, objetos, nombres, preferido, cumple, avisos });
+  miembros = sim.miembros;
+  sim.iniciar();
+  for (const de in etiquetasExtra) for (const a of etiquetasExtra[de]) { if (!f.etiquetas.item.has(a)) f.etiquetas.item.set(a, []); f.etiquetas.item.get(a).push('#' + de); }
+  sim.prepararDatos();
+
+  // Abejas de Productive Bees: cada una lleva sus propias condiciones
+  for (const [clave, texto] of f.extras) {
+    if (!clave.startsWith('productivebees|')) continue;
+    const j = leerJson(texto), id = 'productivebees:' + clave.split('/').pop().replace(/^.*[|:]/, '');
+    if (j && cumple(j)) abejas.set(id, j);
+  }
+
+  const antes = recetas.size;
+  for (const [id, j] of recetas) if (!cumple(j) || !deModCargado(j.type)) recetas.delete(id);
+  const omitidas = antes - recetas.size;
+  sim.aplicarRecetas();
+
+  // ── Objeto preferido de cada material y etiqueta que lo agrupa ──
+  const unificar = new Map(), etiquetaDe = new Map();
+  for (const t of unificadas) {
+    if (/^c:ores\//.test(t)) continue;
+    const p = preferido(t);
+    if (!p) continue;
+    const l = miembros('item', t);
+    if (l.length < 2) continue;
+    for (const x of l) if (!ignorados.has(x)) { unificar.set(x, p); etiquetaDe.set(x, t); }
+  }
+
+  // Fuera lo que no es un objeto: ids rotos y fluidos sin modelo (el agua, la lava, los metales fundidos…)
+  const fluidos = new Set([...f.etiquetas.fluid.values()].flat());
+  for (const id of objetos) if (!/^[a-z0-9_.-]+:[a-z0-9_./-]*[a-z0-9]/.test(id) || (fluidos.has(id) && !f.modelos.has(id))) objetos.delete(id);
+  const { nombrar, nombrarFluido } = crearNombrador(f.lang, nombres);
+  return { f, mods, versiones, modDe, recetas, objetos, nombres, deBloque, miembros, sim, cumple, abejas, cultivos, unificar, etiquetaDe, preferido, prioridad, nombrar, nombrarFluido, avisos, omitidas, deModCargado };
+}

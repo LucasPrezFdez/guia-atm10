@@ -1,0 +1,2124 @@
+{
+ "a_mano": {
+  "nota": "Colores puestos a mano: id o principio del id (acabado en *) → color de cada capa",
+  "objetos": {
+   "minecraft:potion": [
+    "#385dc6"
+   ],
+   "minecraft:splash_potion": [
+    "#385dc6"
+   ],
+   "minecraft:lingering_potion": [
+    "#385dc6"
+   ],
+   "minecraft:tipped_arrow": [
+    "#385dc6"
+   ],
+   "minecraft:leather_*": [
+    "#a06540"
+   ],
+   "minecraft:firework_star": [
+    "",
+    "#8a8a8a"
+   ],
+   "minecraft:filled_map": [
+    "",
+    "#46402e"
+   ],
+   "minecraft:birch_leaves": [
+    "#80a755"
+   ],
+   "minecraft:spruce_leaves": [
+    "#619961"
+   ],
+   "minecraft:lily_pad": [
+    "#208030"
+   ],
+   "minecraft:mangrove_leaves": [
+    "#92c648"
+   ],
+   "mysticalagriculture:absorption_*": [
+    "#7e95a5",
+    "#3aaac4"
+   ],
+   "mysticalagriculture:attack_aoe_*": [
+    "#ff0000",
+    "#700000"
+   ],
+   "mysticalagriculture:blindness_resistance_*": [
+    "#500080",
+    "#270040"
+   ],
+   "mysticalagriculture:fire_resistance_*": [
+    "#ffaa3f",
+    "#623e4e"
+   ],
+   "mysticalagriculture:flight_*": [
+    "#cbd6d6",
+    "#556b6b"
+   ],
+   "mysticalagriculture:haste_*": [
+    "#baaf00",
+    "#807500"
+   ],
+   "mysticalagriculture:health_boost_*": [
+    "#c6223b",
+    "#3b0402"
+   ],
+   "mysticalagriculture:hunger_resistance_*": [
+    "#6c8000",
+    "#364000"
+   ],
+   "mysticalagriculture:jump_boost_*": [
+    "#fafafa",
+    "#458fab"
+   ],
+   "mysticalagriculture:luck_*": [
+    "#3fdc00",
+    "#339900"
+   ],
+   "mysticalagriculture:mining_aoe_*": [
+    "#d5fff6",
+    "#0ebabd"
+   ],
+   "mysticalagriculture:mining_fatigue_resistance_*": [
+    "#adb4e4",
+    "#101534"
+   ],
+   "mysticalagriculture:nausea_resistance_*": [
+    "#66bf00",
+    "#1f8057"
+   ],
+   "mysticalagriculture:night_vision_*": [
+    "#eee050",
+    "#2b1e74"
+   ],
+   "mysticalagriculture:pathing_aoe_*": [
+    "#aa8d4a",
+    "#856b3a"
+   ],
+   "mysticalagriculture:poison_resistance_*": [
+    "#76db4c",
+    "#364b15"
+   ],
+   "mysticalagriculture:slow_falling_*": [
+    "#ffefd1",
+    "#a5957a"
+   ],
+   "mysticalagriculture:slowness_resistance_*": [
+    "#333333",
+    "#111111"
+   ],
+   "mysticalagriculture:speed_*": [
+    "#ad524d",
+    "#240805"
+   ],
+   "mysticalagriculture:step_assist_*": [
+    "#fc4f00",
+    "#602600"
+   ],
+   "mysticalagriculture:strength_*": [
+    "#fffd90",
+    "#cc8e27"
+   ],
+   "mysticalagriculture:tilling_aoe_*": [
+    "#b9855c",
+    "#593d29"
+   ],
+   "mysticalagriculture:water_breathing_*": [
+    "#f2ffff",
+    "#5aafcf"
+   ],
+   "mysticalagriculture:weakness_resistance_*": [
+    "#bf007c",
+    "#800053"
+   ],
+   "mysticalagriculture:wither_resistance_*": [
+    "#764857",
+    "#1a1616"
+   ]
+  },
+  "fluidos": {
+   "mekanism:hydrogen": "#ffffff",
+   "mekanism:water_vapor": "mekanism:liquid/steam",
+   "mekanism:aqua": "mekanism:pigment/base#38e8d4",
+   "mekanism:dark_red": "mekanism:pigment/base#a01818",
+   "mekanism:heavy_water": "#3b6fb0",
+   "mekanism:black": "mekanism:pigment/base#2a2a30",
+   "kubejs:liquid_souls": "#c9eaff",
+   "starbunclemania:source_fluid": "ars_nouveau:block/source_still#b855ef",
+   "sauce:source_fluid": "ars_nouveau:block/source_still#b855ef",
+   "immersiveengineering:phenolic_resin": "immersiveengineering:block/fluid/resin_still",
+   "immersiveengineering:high_power_biodiesel": "immersiveengineering:block/fluid/biodiesel_still",
+   "bigreactors:steam": "mekanism:liquid/steam",
+   "bigreactors:verderium": "#2fb35a",
+   "pneumaticcraft:lubricant": "#e8c92e",
+   "pneumaticcraft:vegetable_oil": "#e0d060",
+   "pneumaticcraft:yeast_culture": "#d8c9a0",
+   "pneumaticcraft:etching_acid": "#2f9e3a",
+   "irons_spellbooks:ice_venom": "#8fd8f0",
+   "irons_spellbooks:greater_evasion_elixir": "#a58ed8",
+   "irons_spellbooks:greater_oakskin_elixir": "#b09a72",
+   "irons_spellbooks:ice_spider_pheromone": "#9fd0e0",
+   "productivemetalworks:molten_wax": "#f0c95a",
+   "productivetrees:maple_sap": "#b5691e",
+   "justdirethings:xp_fluid_source": "justdirethings:block/fluid_source#32cd32",
+   "minecraft:potion": "#385dc6",
+   "kubejs:unrefined_liquid_souls": "#ccebff",
+   "kubejs:liquid_aureal": "#7abaff",
+   "kubejs:clean_crimson_iron": "mekanism:slurry/clean#fc9aad",
+   "kubejs:dirty_crimson_iron": "mekanism:slurry/dirty#fc9aad",
+   "kubejs:clean_azure_silver": "mekanism:slurry/clean#e89ffc",
+   "kubejs:dirty_azure_silver": "mekanism:slurry/dirty#e89ffc",
+   "oritech:oil": "oritech:block/fluid/fluid_gas_dark#7a7a7a",
+   "oritech:still_oil": "oritech:block/fluid/fluid_gas_dark#7a7a7a",
+   "oritech:fuel": "oritech:block/fluid/fluid_strange_pale_2#2d3d48",
+   "oritech:still_fuel": "oritech:block/fluid/fluid_strange_pale_2#2d3d48",
+   "oritech:biofuel": "oritech:block/fluid/fluid_strange_pale_2#405116",
+   "oritech:still_biofuel": "oritech:block/fluid/fluid_strange_pale_2#405116",
+   "oritech:steam": "oritech:block/fluid/fluid_steam",
+   "oritech:still_steam": "oritech:block/fluid/fluid_steam",
+   "oritech:heavy_oil": "oritech:block/fluid/fluid_molten#222222",
+   "oritech:still_heavy_oil": "oritech:block/fluid/fluid_molten#222222",
+   "oritech:diesel": "oritech:block/fluid/fluid_steam#bbbb3c",
+   "oritech:still_diesel": "oritech:block/fluid/fluid_steam#bbbb3c",
+   "oritech:naphtha": "oritech:block/fluid/fluid_molten#f2edbe",
+   "oritech:still_naphtha": "oritech:block/fluid/fluid_molten#f2edbe",
+   "oritech:sulfuric_acid": "oritech:block/fluid/fluid_steam#65ff4d",
+   "oritech:still_sulfuric_acid": "oritech:block/fluid/fluid_steam#65ff4d",
+   "oritech:silicon_wash": "oritech:block/fluid/fluid_steam#b3ffb3",
+   "oritech:still_silicon_wash": "oritech:block/fluid/fluid_steam#b3ffb3",
+   "oritech:mineral_slurry": "oritech:block/fluid/molten_metal#a0d8ff",
+   "oritech:still_mineral_slurry": "oritech:block/fluid/molten_metal#a0d8ff",
+   "oritech:sheol_fire": "oritech:block/fluid/fluid_roiling_plasma#ffb3b3",
+   "oritech:still_sheol_fire": "oritech:block/fluid/fluid_roiling_plasma#ffb3b3",
+   "oritech:strange_matter": "oritech:block/fluid/fluid_strange_mixture",
+   "oritech:still_strange_matter": "oritech:block/fluid/fluid_strange_mixture",
+   "justdirethings:polymorphic_fluid_source": "justdirethings:block/fluid_source#00dd00",
+   "justdirethings:polymorphic_fluid_type": "justdirethings:block/fluid_source#00dd00",
+   "justdirethings:polymorphic_fluid": "justdirethings:block/fluid_source#00dd00",
+   "justdirethings:polymorphic": "justdirethings:block/fluid_source#00dd00",
+   "justdirethings:portal_fluid_source": "justdirethings:block/fluid_source#9400d3",
+   "justdirethings:portal_fluid_type": "justdirethings:block/fluid_source#9400d3",
+   "justdirethings:portal_fluid": "justdirethings:block/fluid_source#9400d3",
+   "justdirethings:portal": "justdirethings:block/fluid_source#9400d3",
+   "justdirethings:unstable_portal_fluid_source": "justdirethings:block/fluid_source#b03be0",
+   "justdirethings:unstable_portal_fluid_type": "justdirethings:block/fluid_source#b03be0",
+   "justdirethings:unstable_portal_fluid": "justdirethings:block/fluid_source#b03be0",
+   "justdirethings:unstable_portal": "justdirethings:block/fluid_source#b03be0",
+   "justdirethings:refined_t2_fluid_source": "justdirethings:block/fluid_source#8b0000",
+   "justdirethings:refined_t2_fluid_type": "justdirethings:block/fluid_source#8b0000",
+   "justdirethings:refined_t2_fluid": "justdirethings:block/fluid_source#8b0000",
+   "justdirethings:refined_t2": "justdirethings:block/fluid_source#8b0000",
+   "justdirethings:refined_t3_fluid_source": "justdirethings:block/fluid_source#40c7c7",
+   "justdirethings:refined_t3_fluid_type": "justdirethings:block/fluid_source#40c7c7",
+   "justdirethings:refined_t3_fluid": "justdirethings:block/fluid_source#40c7c7",
+   "justdirethings:refined_t3": "justdirethings:block/fluid_source#40c7c7",
+   "justdirethings:refined_t4_fluid_source": "justdirethings:block/fluid_source#1b2027",
+   "justdirethings:refined_t4_fluid_type": "justdirethings:block/fluid_source#1b2027",
+   "justdirethings:refined_t4_fluid": "justdirethings:block/fluid_source#1b2027",
+   "justdirethings:refined_t4": "justdirethings:block/fluid_source#1b2027",
+   "justdirethings:unrefined_t2_fluid_source": "justdirethings:block/fluid_source#8b4500",
+   "justdirethings:unrefined_t2_fluid_type": "justdirethings:block/fluid_source#8b4500",
+   "justdirethings:unrefined_t2_fluid": "justdirethings:block/fluid_source#8b4500",
+   "justdirethings:unrefined_t2": "justdirethings:block/fluid_source#8b4500",
+   "justdirethings:unrefined_t3_fluid_source": "justdirethings:block/fluid_source#64d5ad",
+   "justdirethings:unrefined_t3_fluid_type": "justdirethings:block/fluid_source#64d5ad",
+   "justdirethings:unrefined_t3_fluid": "justdirethings:block/fluid_source#64d5ad",
+   "justdirethings:unrefined_t3": "justdirethings:block/fluid_source#64d5ad",
+   "justdirethings:unrefined_t4_fluid_source": "justdirethings:block/fluid_source#36484a",
+   "justdirethings:unrefined_t4_fluid_type": "justdirethings:block/fluid_source#36484a",
+   "justdirethings:unrefined_t4_fluid": "justdirethings:block/fluid_source#36484a",
+   "justdirethings:unrefined_t4": "justdirethings:block/fluid_source#36484a",
+   "justdirethings:time_fluid_source": "justdirethings:block/fluid_source#22e022",
+   "justdirethings:time_fluid_type": "justdirethings:block/fluid_source#22e022",
+   "justdirethings:time_fluid": "justdirethings:block/fluid_source#22e022",
+   "justdirethings:time": "justdirethings:block/fluid_source#22e022",
+   "justdirethings:xp_fluid_type": "justdirethings:block/fluid_source#32cd32",
+   "justdirethings:xp_fluid": "justdirethings:block/fluid_source#32cd32",
+   "justdirethings:xp": "justdirethings:block/fluid_source#32cd32"
+  }
+ },
+ "huevos": {
+  "ad_astra:corrupted_lunarian_spawn_egg": [
+   "#1e1b19",
+   "#0090c1"
+  ],
+  "ad_astra:glacian_ram_spawn_egg": [
+   "#ffe6ff",
+   "#433d3d"
+  ],
+  "ad_astra:lunarian_spawn_egg": [
+   "#33ccff",
+   "#4e3923"
+  ],
+  "ad_astra:lunarian_wandering_trader_spawn_egg": [
+   "#5b73c7",
+   "#8244d5"
+  ],
+  "ad_astra:martian_raptor_spawn_egg": [
+   "#51a03e",
+   "#ffcc00"
+  ],
+  "ad_astra:mogler_spawn_egg": [
+   "#ffcc00",
+   "#cc0000"
+  ],
+  "ad_astra:pygro_brute_spawn_egg": [
+   "#cc6600",
+   "#fef978"
+  ],
+  "ad_astra:pygro_spawn_egg": [
+   "#cc6600",
+   "#990000"
+  ],
+  "ad_astra:star_crawler_spawn_egg": [
+   "#333333",
+   "#00cccc"
+  ],
+  "ad_astra:sulfur_creeper_spawn_egg": [
+   "#d48f30",
+   "#ac791c"
+  ],
+  "ad_astra:zombified_mogler_spawn_egg": [
+   "#bf4e41",
+   "#79e655"
+  ],
+  "ad_astra:zombified_pygro_spawn_egg": [
+   "#814a25",
+   "#5d8e47"
+  ],
+  "aether:aechor_plant_spawn_egg": [
+   "#076178",
+   "#4bc69e"
+  ],
+  "aether:aerbunny_spawn_egg": [
+   "#e2fcff",
+   "#ffdff9"
+  ],
+  "aether:aerwhale_spawn_egg": [
+   "#c0e7fd",
+   "#879eaa"
+  ],
+  "aether:blue_swet_spawn_egg": [
+   "#4fb1da",
+   "#cdda4f"
+  ],
+  "aether:cockatrice_spawn_egg": [
+   "#6cb15c",
+   "#6c579d"
+  ],
+  "aether:evil_whirlwind_spawn_egg": [
+   "#9fc3f7",
+   "#111111"
+  ],
+  "aether:fire_minion_spawn_egg": [
+   "#ff6d01",
+   "#fef500"
+  ],
+  "aether:flying_cow_spawn_egg": [
+   "#d8d8d8",
+   "#ffd939"
+  ],
+  "aether:golden_swet_spawn_egg": [
+   "#cdda4f",
+   "#4fb1da"
+  ],
+  "aether:mimic_spawn_egg": [
+   "#b18132",
+   "#605a4e"
+  ],
+  "aether:moa_spawn_egg": [
+   "#87bfef",
+   "#7a7a7a"
+  ],
+  "aether:phyg_spawn_egg": [
+   "#ffc1d0",
+   "#ffd939"
+  ],
+  "aether:sentry_spawn_egg": [
+   "#808080",
+   "#3a8aec"
+  ],
+  "aether:sheepuff_spawn_egg": [
+   "#e2fcff",
+   "#cb9090"
+  ],
+  "aether:slider_spawn_egg": [
+   "#a7a7a7",
+   "#5c9ff2"
+  ],
+  "aether:sun_spirit_spawn_egg": [
+   "#fef500",
+   "#ff6d01"
+  ],
+  "aether:valkyrie_queen_spawn_egg": [
+   "#f2d200",
+   "#f9f5e3"
+  ],
+  "aether:valkyrie_spawn_egg": [
+   "#f9f5e3",
+   "#f2d200"
+  ],
+  "aether:whirlwind_spawn_egg": [
+   "#9fc3f7",
+   "#ffffff"
+  ],
+  "aether:zephyr_spawn_egg": [
+   "#dfdfdf",
+   "#99cfe8"
+  ],
+  "aquaculture:arrau_turtle_spawn_egg": [
+   "#71857a",
+   "#4f6258"
+  ],
+  "aquaculture:box_turtle_spawn_egg": [
+   "#7f8439",
+   "#5d612a"
+  ],
+  "aquaculture:starshell_turtle_spawn_egg": [
+   "#dce2e5",
+   "#464645"
+  ],
+  "ars_elemental:spawn_egg_flashjack": [
+   "#ffb233",
+   "#43518a"
+  ],
+  "ars_elemental:spawn_egg_siren": [
+   "#00daff",
+   "#3232ff"
+  ],
+  "ars_elemental:spawn_egg_wraith": [
+   "#ffffff",
+   "#000000"
+  ],
+  "artifacts:mimic_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "auroral:auroral_nautilus_spawn_egg": [
+   "#87ceeb",
+   "#40e0d0"
+  ],
+  "auroral:auroral_snowlette_spawn_egg": [
+   "#f0f8ff",
+   "#4169e1"
+  ],
+  "biomeswevegone:oddion_spawn_egg": [
+   "#000012",
+   "#000002"
+  ],
+  "cataclysm:amethyst_crab_spawn_egg": [
+   "#646464",
+   "#7a5bb5"
+  ],
+  "cataclysm:ancient_remnant_spawn_egg": [
+   "#b7b196",
+   "#682e22"
+  ],
+  "cataclysm:aptrgangr_spawn_egg": [
+   "#392116",
+   "#e8e7e4"
+  ],
+  "cataclysm:cindaria_spawn_egg": [
+   "#cf95ff",
+   "#62eaad"
+  ],
+  "cataclysm:clawdian_spawn_egg": [
+   "#8b261d",
+   "#c96546"
+  ],
+  "cataclysm:coral_golem_spawn_egg": [
+   "#2143a4",
+   "#a4222f"
+  ],
+  "cataclysm:coralssus_spawn_egg": [
+   "#3f6ce5",
+   "#edec4c"
+  ],
+  "cataclysm:deepling_angler_spawn_egg": [
+   "#182a3c",
+   "#98d8e2"
+  ],
+  "cataclysm:deepling_brute_spawn_egg": [
+   "#182a3c",
+   "#6500ff"
+  ],
+  "cataclysm:deepling_priest_spawn_egg": [
+   "#182a3c",
+   "#082054"
+  ],
+  "cataclysm:deepling_spawn_egg": [
+   "#182a3c",
+   "#baedf4"
+  ],
+  "cataclysm:deepling_warlock_spawn_egg": [
+   "#182a3c",
+   "#d66a98"
+  ],
+  "cataclysm:draugr_spawn_egg": [
+   "#392116",
+   "#2b2825"
+  ],
+  "cataclysm:elite_draugr_spawn_egg": [
+   "#392116",
+   "#442318"
+  ],
+  "cataclysm:ender_golem_spawn_egg": [
+   "#2a1a42",
+   "#a153fe"
+  ],
+  "cataclysm:ender_guardian_spawn_egg": [
+   "#2a1a42",
+   "#946794"
+  ],
+  "cataclysm:endermaptera_spawn_egg": [
+   "#2a1a42",
+   "#6e6e6e"
+  ],
+  "cataclysm:hippocamtus_spawn_egg": [
+   "#7e8fab",
+   "#ffe98e"
+  ],
+  "cataclysm:ignis_spawn_egg": [
+   "#f6b201",
+   "#fcfc00"
+  ],
+  "cataclysm:ignited_berserker_spawn_egg": [
+   "#474d4d",
+   "#fcfc00"
+  ],
+  "cataclysm:ignited_revenant_spawn_egg": [
+   "#474d4d",
+   "#fcfc00"
+  ],
+  "cataclysm:kobolediator_spawn_egg": [
+   "#b7b196",
+   "#945b31"
+  ],
+  "cataclysm:koboleton_spawn_egg": [
+   "#b7b196",
+   "#e18103"
+  ],
+  "cataclysm:lionfish_spawn_egg": [
+   "#98d8e2",
+   "#182a3c"
+  ],
+  "cataclysm:maledictus_spawn_egg": [
+   "#39d2b2",
+   "#945b31"
+  ],
+  "cataclysm:modern_remnant_spawn_egg": [
+   "#b7b196",
+   "#dbcca7"
+  ],
+  "cataclysm:netherite_ministrosity_spawn_egg": [
+   "#6b686b",
+   "#c25f01"
+  ],
+  "cataclysm:netherite_monstrosity_spawn_egg": [
+   "#4d494d",
+   "#f48522"
+  ],
+  "cataclysm:octohost_spawn_egg": [
+   "#8ff1d7",
+   "#733523"
+  ],
+  "cataclysm:royal_draugr_spawn_egg": [
+   "#392116",
+   "#945b31"
+  ],
+  "cataclysm:scylla_spawn_egg": [
+   "#80a1af",
+   "#3f569b"
+  ],
+  "cataclysm:symbiocto_spawn_egg": [
+   "#733523",
+   "#eaa961"
+  ],
+  "cataclysm:the_baby_leviathan_spawn_egg": [
+   "#322141",
+   "#8a3eff"
+  ],
+  "cataclysm:the_harbinger_spawn_egg": [
+   "#1e2021",
+   "#ae2334"
+  ],
+  "cataclysm:the_leviathan_spawn_egg": [
+   "#150e1b",
+   "#6500ff"
+  ],
+  "cataclysm:the_prowler_spawn_egg": [
+   "#1e2021",
+   "#682e22"
+  ],
+  "cataclysm:the_watcher_spawn_egg": [
+   "#737c8b",
+   "#e83b3b"
+  ],
+  "cataclysm:urchinkin_spawn_egg": [
+   "#000000",
+   "#2b1052"
+  ],
+  "cataclysm:wadjet_spawn_egg": [
+   "#b7b196",
+   "#dbb86a"
+  ],
+  "creeperoverhaul:badlands_creeper_spawn_egg": [
+   "#a36c4b",
+   "#e8c943"
+  ],
+  "creeperoverhaul:bamboo_creeper_spawn_egg": [
+   "#599003",
+   "#1f3322"
+  ],
+  "creeperoverhaul:beach_creeper_spawn_egg": [
+   "#dac896",
+   "#704e3a"
+  ],
+  "creeperoverhaul:birch_creeper_spawn_egg": [
+   "#e1d6c9",
+   "#36342a"
+  ],
+  "creeperoverhaul:cave_creeper_spawn_egg": [
+   "#7e847c",
+   "#3a3f3e"
+  ],
+  "creeperoverhaul:dark_oak_creeper_spawn_egg": [
+   "#3f311d",
+   "#1e1519"
+  ],
+  "creeperoverhaul:desert_creeper_spawn_egg": [
+   "#d1ba8a",
+   "#966e3d"
+  ],
+  "creeperoverhaul:dripstone_creeper_spawn_egg": [
+   "#836356",
+   "#a08d71"
+  ],
+  "creeperoverhaul:hills_creeper_spawn_egg": [
+   "#9a9b88",
+   "#4f5e53"
+  ],
+  "creeperoverhaul:jungle_creeper_spawn_egg": [
+   "#507541",
+   "#59461a"
+  ],
+  "creeperoverhaul:mushroom_creeper_spawn_egg": [
+   "#60526a",
+   "#d15a4b"
+  ],
+  "creeperoverhaul:ocean_creeper_spawn_egg": [
+   "#84d89e",
+   "#efa662"
+  ],
+  "creeperoverhaul:savannah_creeper_spawn_egg": [
+   "#ad5d32",
+   "#6e3a29"
+  ],
+  "creeperoverhaul:snowy_creeper_spawn_egg": [
+   "#becdd8",
+   "#e8f8f9"
+  ],
+  "creeperoverhaul:spruce_creeper_spawn_egg": [
+   "#888788",
+   "#738552"
+  ],
+  "creeperoverhaul:swamp_creeper_spawn_egg": [
+   "#4f5835",
+   "#1b2824"
+  ],
+  "deeperdarker:anger_pot_spawn_egg": [
+   "#211b1a",
+   "#8c3737"
+  ],
+  "deeperdarker:angler_fish_spawn_egg": [
+   "#074857",
+   "#74faf3"
+  ],
+  "deeperdarker:fear_pot_spawn_egg": [
+   "#211b1a",
+   "#783b68"
+  ],
+  "deeperdarker:sculk_centipede_spawn_egg": [
+   "#1a2340",
+   "#ded697"
+  ],
+  "deeperdarker:sculk_leech_spawn_egg": [
+   "#152b38",
+   "#47e5ed"
+  ],
+  "deeperdarker:sculk_snapper_spawn_egg": [
+   "#d1d6b6",
+   "#1d726f"
+  ],
+  "deeperdarker:shattered_spawn_egg": [
+   "#0e181d",
+   "#819699"
+  ],
+  "deeperdarker:shriek_worm_spawn_egg": [
+   "#d1d6b6",
+   "#009295"
+  ],
+  "deeperdarker:sludge_spawn_egg": [
+   "#0f2824",
+   "#3ca195"
+  ],
+  "deeperdarker:sorrow_pot_spawn_egg": [
+   "#211b1a",
+   "#6c5851"
+  ],
+  "deeperdarker:stalker_spawn_egg": [
+   "#172226",
+   "#6abdd9"
+  ],
+  "endermanoverhaul:badlands_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:cave_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:coral_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:crimson_forest_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:dark_oak_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:desert_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:end_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:end_islands_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:flower_fields_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:ice_spikes_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:mushroom_fields_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:nether_wastes_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:savanna_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:scarab_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:snowy_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:soulsand_valley_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:spirit_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:swamp_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:warped_forest_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "endermanoverhaul:windswept_hills_enderman_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "eternal_starlight:aethersent_golem_spawn_egg": [
+   "#53235b",
+   "#ffffff"
+  ],
+  "eternal_starlight:astral_golem_spawn_egg": [
+   "#8b93af",
+   "#ffffff"
+  ],
+  "eternal_starlight:aurora_deer_spawn_egg": [
+   "#3f4e6d",
+   "#276365"
+  ],
+  "eternal_starlight:boarwarf_spawn_egg": [
+   "#36425e",
+   "#b16d63"
+  ],
+  "eternal_starlight:coniceras_spawn_egg": [
+   "#3e3a46",
+   "#91807c"
+  ],
+  "eternal_starlight:creteor_spawn_egg": [
+   "#53235b",
+   "#e9aded"
+  ],
+  "eternal_starlight:crystallized_moth_spawn_egg": [
+   "#361d20",
+   "#ff5cbb"
+  ],
+  "eternal_starlight:ectostone_spawn_egg": [
+   "#262e39",
+   "#ff47b4"
+  ],
+  "eternal_starlight:ent_spawn_egg": [
+   "#633737",
+   "#86b8a9"
+  ],
+  "eternal_starlight:freeze_spawn_egg": [
+   "#525050",
+   "#68ccff"
+  ],
+  "eternal_starlight:gleech_spawn_egg": [
+   "#86a6bc",
+   "#aa6b9c"
+  ],
+  "eternal_starlight:grimstone_golem_spawn_egg": [
+   "#51525c",
+   "#f7a2ff"
+  ],
+  "eternal_starlight:lonestar_skeleton_spawn_egg": [
+   "#d9d9d9",
+   "#4f5158"
+  ],
+  "eternal_starlight:luminaris_spawn_egg": [
+   "#3e3a46",
+   "#91807c"
+  ],
+  "eternal_starlight:luminofish_spawn_egg": [
+   "#35293a",
+   "#f1ffc8"
+  ],
+  "eternal_starlight:lunar_monstrosity_spawn_egg": [
+   "#322579",
+   "#99bbe5"
+  ],
+  "eternal_starlight:nightfall_spider_spawn_egg": [
+   "#233e47",
+   "#879cca"
+  ],
+  "eternal_starlight:permafrost_spawn_egg": [
+   "#525050",
+   "#68ccff"
+  ],
+  "eternal_starlight:ratlin_spawn_egg": [
+   "#544e4e",
+   "#d7959a"
+  ],
+  "eternal_starlight:rookfish_spawn_egg": [
+   "#1d2223",
+   "#55605a"
+  ],
+  "eternal_starlight:seeker_spawn_egg": [
+   "#42447d",
+   "#e9a4c8"
+  ],
+  "eternal_starlight:shadow_snail_spawn_egg": [
+   "#5263a6",
+   "#2f2644"
+  ],
+  "eternal_starlight:shimmer_lacewing_spawn_egg": [
+   "#061d85",
+   "#15c3cd"
+  ],
+  "eternal_starlight:starfire_bird_spawn_egg": [
+   "#831a1a",
+   "#d29615"
+  ],
+  "eternal_starlight:starlight_golem_spawn_egg": [
+   "#525050",
+   "#00fff4"
+  ],
+  "eternal_starlight:stranghoul_spawn_egg": [
+   "#31383a",
+   "#849496"
+  ],
+  "eternal_starlight:tangled_skull_spawn_egg": [
+   "#838c8d",
+   "#445955"
+  ],
+  "eternal_starlight:tangled_spawn_egg": [
+   "#96b3bb",
+   "#6275c1"
+  ],
+  "eternal_starlight:the_gatekeeper_spawn_egg": [
+   "#1a1932",
+   "#ffffff"
+  ],
+  "eternal_starlight:thirst_walker_spawn_egg": [
+   "#352b2f",
+   "#a4e0f2"
+  ],
+  "eternal_starlight:tiny_creteor_spawn_egg": [
+   "#53235b",
+   "#e9aded"
+  ],
+  "eternal_starlight:twilight_gaze_spawn_egg": [
+   "#1e135a",
+   "#8f56ec"
+  ],
+  "eternal_starlight:yeti_spawn_egg": [
+   "#e8edff",
+   "#bda1bc"
+  ],
+  "eternal_starlight:zombified_ratlin_spawn_egg": [
+   "#565b4f",
+   "#d7959a"
+  ],
+  "iceandfire:spawn_egg_amphithere": [
+   "#597535",
+   "#00aa98"
+  ],
+  "iceandfire:spawn_egg_cockatrice": [
+   "#8f5005",
+   "#4f5a23"
+  ],
+  "iceandfire:spawn_egg_cyclops": [
+   "#b0826e",
+   "#3a1f0f"
+  ],
+  "iceandfire:spawn_egg_death_worm": [
+   "#d1cda3",
+   "#423a3a"
+  ],
+  "iceandfire:spawn_egg_dread_beast": [
+   "#e0e6e6",
+   "#38373c"
+  ],
+  "iceandfire:spawn_egg_dread_ghoul": [
+   "#e0e6e6",
+   "#7b838a"
+  ],
+  "iceandfire:spawn_egg_dread_horse": [
+   "#e0e6e6",
+   "#acacac"
+  ],
+  "iceandfire:spawn_egg_dread_knight": [
+   "#e0e6e6",
+   "#4a6c6e"
+  ],
+  "iceandfire:spawn_egg_dread_scuttler": [
+   "#e0e6e6",
+   "#4d5667"
+  ],
+  "iceandfire:spawn_egg_dread_thrall": [
+   "#e0e6e6",
+   "#00ffff"
+  ],
+  "iceandfire:spawn_egg_fire_dragon": [
+   "#340000",
+   "#a52929"
+  ],
+  "iceandfire:spawn_egg_ghost": [
+   "#b9edb8",
+   "#73b276"
+  ],
+  "iceandfire:spawn_egg_gorgon": [
+   "#d0d99f",
+   "#684530"
+  ],
+  "iceandfire:spawn_egg_hippocampus": [
+   "#4491c7",
+   "#4fc56b"
+  ],
+  "iceandfire:spawn_egg_hippogryph": [
+   "#d8d8d8",
+   "#d1b55d"
+  ],
+  "iceandfire:spawn_egg_hydra": [
+   "#8b8b78",
+   "#2e372b"
+  ],
+  "iceandfire:spawn_egg_ice_dragon": [
+   "#b5ddfb",
+   "#7ebaf0"
+  ],
+  "iceandfire:spawn_egg_lich": [
+   "#e0e6e6",
+   "#274860"
+  ],
+  "iceandfire:spawn_egg_lightning_dragon": [
+   "#422367",
+   "#725691"
+  ],
+  "iceandfire:spawn_egg_pixie": [
+   "#ff7f89",
+   "#e2cce2"
+  ],
+  "iceandfire:spawn_egg_sea_serpent": [
+   "#008299",
+   "#c5e6e7"
+  ],
+  "iceandfire:spawn_egg_siren": [
+   "#8ee6ca",
+   "#f2dfc8"
+  ],
+  "iceandfire:spawn_egg_stymphalian_bird": [
+   "#744f37",
+   "#9e6c4b"
+  ],
+  "iceandfire:spawn_egg_troll": [
+   "#3d413d",
+   "#58433a"
+  ],
+  "immersiveengineering:bulwark_spawn_egg": [
+   "#959b9b",
+   "#c75538"
+  ],
+  "immersiveengineering:commando_spawn_egg": [
+   "#293a1e",
+   "#959b9b"
+  ],
+  "immersiveengineering:fusilier_spawn_egg": [
+   "#959b9b",
+   "#af6766"
+  ],
+  "irons_spellbooks:apothecarist_spawn_egg": [
+   "#37542a",
+   "#d49277"
+  ],
+  "irons_spellbooks:archevoker_spawn_egg": [
+   "#0c0c0c",
+   "#cca858"
+  ],
+  "irons_spellbooks:cryomancer_spawn_egg": [
+   "#ffffff",
+   "#97ffed"
+  ],
+  "irons_spellbooks:dead_king_corpse_spawn_egg": [
+   "#68684f",
+   "#e5e5d8"
+  ],
+  "irons_spellbooks:ice_spider_spawn_egg": [
+   "#828192",
+   "#f5f5eb"
+  ],
+  "irons_spellbooks:keeper_spawn_egg": [
+   "#352d2d",
+   "#766a76"
+  ],
+  "irons_spellbooks:necromancer_spawn_egg": [
+   "#3e2b20",
+   "#515937"
+  ],
+  "irons_spellbooks:priest_spawn_egg": [
+   "#ffffff",
+   "#ffde58"
+  ],
+  "irons_spellbooks:pyromancer_spawn_egg": [
+   "#7a1010",
+   "#262525"
+  ],
+  "livingthings:ancient_blaze_spawn_egg": [
+   "#f6b200",
+   "#fff87d"
+  ],
+  "livingthings:baby_ender_dragon_spawn_egg": [
+   "#201e24",
+   "#ff59cd"
+  ],
+  "livingthings:crab_spawn_egg": [
+   "#eb4034",
+   "#73706f"
+  ],
+  "livingthings:elephant_spawn_egg": [
+   "#000000",
+   "#4e4e4e"
+  ],
+  "livingthings:flamingo_spawn_egg": [
+   "#f38989",
+   "#2d0404"
+  ],
+  "livingthings:giraffe_spawn_egg": [
+   "#ebb26c",
+   "#785f40"
+  ],
+  "livingthings:koala_spawn_egg": [
+   "#565050",
+   "#8f8686"
+  ],
+  "livingthings:lion_spawn_egg": [
+   "#ebb26c",
+   "#ffffff"
+  ],
+  "livingthings:mantaray_spawn_egg": [
+   "#000896",
+   "#595a6b"
+  ],
+  "livingthings:monkey_spawn_egg": [
+   "#995f40",
+   "#734831"
+  ],
+  "livingthings:nether_knight_spawn_egg": [
+   "#181a1c",
+   "#a32aa1"
+  ],
+  "livingthings:ostrich_spawn_egg": [
+   "#130d08",
+   "#a56f5b"
+  ],
+  "livingthings:owl_spawn_egg": [
+   "#edd7d5",
+   "#6e3834"
+  ],
+  "livingthings:peacock_spawn_egg": [
+   "#117fc7",
+   "#86d43b"
+  ],
+  "livingthings:penguin_spawn_egg": [
+   "#000000",
+   "#ffffff"
+  ],
+  "livingthings:raccoon_spawn_egg": [
+   "#6e6e6e",
+   "#000000"
+  ],
+  "livingthings:seahorse_spawn_egg": [
+   "#22ff22",
+   "#db380f"
+  ],
+  "livingthings:shark_spawn_egg": [
+   "#707187",
+   "#595a6b"
+  ],
+  "livingthings:shroomie_spawn_egg": [
+   "#b8968d",
+   "#db380f"
+  ],
+  "livingthings:snail_spawn_egg": [
+   "#206464",
+   "#053588"
+  ],
+  "merrymaking:christmas_creeper_spawn_egg": [
+   "#009700",
+   "#ff0011"
+  ],
+  "minecraft:allay_spawn_egg": [
+   "#00daff",
+   "#00adff"
+  ],
+  "minecraft:armadillo_spawn_egg": [
+   "#ad716d",
+   "#824848"
+  ],
+  "minecraft:axolotl_spawn_egg": [
+   "#fbc1e3",
+   "#a62d74"
+  ],
+  "minecraft:bat_spawn_egg": [
+   "#4c3e30",
+   "#0f0f0f"
+  ],
+  "minecraft:bee_spawn_egg": [
+   "#edc343",
+   "#43241b"
+  ],
+  "minecraft:blaze_spawn_egg": [
+   "#f6b201",
+   "#fff87e"
+  ],
+  "minecraft:bogged_spawn_egg": [
+   "#8a9c72",
+   "#314d1b"
+  ],
+  "minecraft:breeze_spawn_egg": [
+   "#af94df",
+   "#9166df"
+  ],
+  "minecraft:camel_spawn_egg": [
+   "#fcc369",
+   "#cb9337"
+  ],
+  "minecraft:cat_spawn_egg": [
+   "#efc88e",
+   "#957256"
+  ],
+  "minecraft:cave_spider_spawn_egg": [
+   "#0c424e",
+   "#a80e0e"
+  ],
+  "minecraft:chicken_spawn_egg": [
+   "#a1a1a1",
+   "#ff0000"
+  ],
+  "minecraft:cod_spawn_egg": [
+   "#c1a76a",
+   "#e5c48b"
+  ],
+  "minecraft:cow_spawn_egg": [
+   "#443626",
+   "#a1a1a1"
+  ],
+  "minecraft:creeper_spawn_egg": [
+   "#0da70b",
+   "#000000"
+  ],
+  "minecraft:dolphin_spawn_egg": [
+   "#223b4d",
+   "#f9f9f9"
+  ],
+  "minecraft:donkey_spawn_egg": [
+   "#534539",
+   "#867566"
+  ],
+  "minecraft:drowned_spawn_egg": [
+   "#8ff1d7",
+   "#799c65"
+  ],
+  "minecraft:elder_guardian_spawn_egg": [
+   "#ceccba",
+   "#747693"
+  ],
+  "minecraft:ender_dragon_spawn_egg": [
+   "#1c1c1c",
+   "#e079fa"
+  ],
+  "minecraft:enderman_spawn_egg": [
+   "#161616",
+   "#000000"
+  ],
+  "minecraft:endermite_spawn_egg": [
+   "#161616",
+   "#6e6e6e"
+  ],
+  "minecraft:evoker_spawn_egg": [
+   "#959b9b",
+   "#1e1c1a"
+  ],
+  "minecraft:fox_spawn_egg": [
+   "#d5b69f",
+   "#cc6920"
+  ],
+  "minecraft:frog_spawn_egg": [
+   "#d07444",
+   "#ffc77c"
+  ],
+  "minecraft:ghast_spawn_egg": [
+   "#f9f9f9",
+   "#bcbcbc"
+  ],
+  "minecraft:glow_squid_spawn_egg": [
+   "#095656",
+   "#85f1bc"
+  ],
+  "minecraft:goat_spawn_egg": [
+   "#a5947c",
+   "#55493e"
+  ],
+  "minecraft:guardian_spawn_egg": [
+   "#5a8272",
+   "#f17d30"
+  ],
+  "minecraft:hoglin_spawn_egg": [
+   "#c66e55",
+   "#5f6464"
+  ],
+  "minecraft:horse_spawn_egg": [
+   "#c09e7d",
+   "#eee500"
+  ],
+  "minecraft:husk_spawn_egg": [
+   "#797061",
+   "#e6cc94"
+  ],
+  "minecraft:iron_golem_spawn_egg": [
+   "#dbcdc2",
+   "#74a332"
+  ],
+  "minecraft:llama_spawn_egg": [
+   "#c09e7d",
+   "#995f40"
+  ],
+  "minecraft:magma_cube_spawn_egg": [
+   "#340000",
+   "#fcfc00"
+  ],
+  "minecraft:mooshroom_spawn_egg": [
+   "#a00f10",
+   "#b7b7b7"
+  ],
+  "minecraft:mule_spawn_egg": [
+   "#1b0200",
+   "#51331d"
+  ],
+  "minecraft:ocelot_spawn_egg": [
+   "#efde7d",
+   "#564434"
+  ],
+  "minecraft:panda_spawn_egg": [
+   "#e7e7e7",
+   "#1b1b22"
+  ],
+  "minecraft:parrot_spawn_egg": [
+   "#0da70b",
+   "#ff0000"
+  ],
+  "minecraft:phantom_spawn_egg": [
+   "#43518a",
+   "#88ff00"
+  ],
+  "minecraft:pig_spawn_egg": [
+   "#f0a5a2",
+   "#db635f"
+  ],
+  "minecraft:piglin_brute_spawn_egg": [
+   "#592a10",
+   "#f9f3a4"
+  ],
+  "minecraft:piglin_spawn_egg": [
+   "#995f40",
+   "#f9f3a4"
+  ],
+  "minecraft:pillager_spawn_egg": [
+   "#532f36",
+   "#959b9b"
+  ],
+  "minecraft:polar_bear_spawn_egg": [
+   "#eeeede",
+   "#d5d6cd"
+  ],
+  "minecraft:pufferfish_spawn_egg": [
+   "#f6b201",
+   "#37c3f2"
+  ],
+  "minecraft:rabbit_spawn_egg": [
+   "#995f40",
+   "#734831"
+  ],
+  "minecraft:ravager_spawn_egg": [
+   "#757470",
+   "#5b5049"
+  ],
+  "minecraft:salmon_spawn_egg": [
+   "#a00f10",
+   "#0e8474"
+  ],
+  "minecraft:sheep_spawn_egg": [
+   "#e7e7e7",
+   "#ffb5b5"
+  ],
+  "minecraft:shulker_spawn_egg": [
+   "#946794",
+   "#4d3852"
+  ],
+  "minecraft:silverfish_spawn_egg": [
+   "#6e6e6e",
+   "#303030"
+  ],
+  "minecraft:skeleton_horse_spawn_egg": [
+   "#68684f",
+   "#e5e5d8"
+  ],
+  "minecraft:skeleton_spawn_egg": [
+   "#c1c1c1",
+   "#494949"
+  ],
+  "minecraft:slime_spawn_egg": [
+   "#51a03e",
+   "#7ebf6e"
+  ],
+  "minecraft:sniffer_spawn_egg": [
+   "#871e09",
+   "#25ab70"
+  ],
+  "minecraft:snow_golem_spawn_egg": [
+   "#d9f2f2",
+   "#81a4a4"
+  ],
+  "minecraft:spider_spawn_egg": [
+   "#342d27",
+   "#a80e0e"
+  ],
+  "minecraft:squid_spawn_egg": [
+   "#223b4d",
+   "#708899"
+  ],
+  "minecraft:stray_spawn_egg": [
+   "#617677",
+   "#ddeaea"
+  ],
+  "minecraft:strider_spawn_egg": [
+   "#9c3436",
+   "#4d494d"
+  ],
+  "minecraft:tadpole_spawn_egg": [
+   "#6d533d",
+   "#160a00"
+  ],
+  "minecraft:trader_llama_spawn_egg": [
+   "#eaa430",
+   "#456296"
+  ],
+  "minecraft:tropical_fish_spawn_egg": [
+   "#ef6915",
+   "#fff9ef"
+  ],
+  "minecraft:turtle_spawn_egg": [
+   "#e7e7e7",
+   "#00afaf"
+  ],
+  "minecraft:vex_spawn_egg": [
+   "#7a90a4",
+   "#e8edf1"
+  ],
+  "minecraft:villager_spawn_egg": [
+   "#563c33",
+   "#bd8b72"
+  ],
+  "minecraft:vindicator_spawn_egg": [
+   "#959b9b",
+   "#275e61"
+  ],
+  "minecraft:wandering_trader_spawn_egg": [
+   "#456296",
+   "#eaa430"
+  ],
+  "minecraft:warden_spawn_egg": [
+   "#0f4649",
+   "#39d6e0"
+  ],
+  "minecraft:witch_spawn_egg": [
+   "#340000",
+   "#51a03e"
+  ],
+  "minecraft:wither_skeleton_spawn_egg": [
+   "#141414",
+   "#474d4d"
+  ],
+  "minecraft:wither_spawn_egg": [
+   "#141414",
+   "#4d72a0"
+  ],
+  "minecraft:wolf_spawn_egg": [
+   "#d7d3d3",
+   "#ceaf96"
+  ],
+  "minecraft:zoglin_spawn_egg": [
+   "#c66e55",
+   "#e6e6e6"
+  ],
+  "minecraft:zombie_horse_spawn_egg": [
+   "#315234",
+   "#97c284"
+  ],
+  "minecraft:zombie_spawn_egg": [
+   "#00afaf",
+   "#799c65"
+  ],
+  "minecraft:zombie_villager_spawn_egg": [
+   "#563c33",
+   "#799c65"
+  ],
+  "minecraft:zombified_piglin_spawn_egg": [
+   "#ea9393",
+   "#4c7129"
+  ],
+  "neovitae:daemonium_animaris_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "neovitae:daemonium_corrodis_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "neovitae:daemonium_cruoris_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "neovitae:daemonium_doloris_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "neovitae:daemonium_fervidis_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "neovitae:daemonium_glaciaris_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "neovitae:daemonium_ignis_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "neovitae:daemonium_pestis_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "neovitae:daemonium_rancoris_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "neovitae:daemonium_voraxis_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "neovitae:slime_vitae_spawn_egg": [
+   "#ffffff",
+   "#ffffff"
+  ],
+  "productivebees:spawn_egg_ashy_mining_bee": [
+   "#b2aba1",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_blue_banded_bee": [
+   "#92b7fe",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_bumble_bee": [
+   "#94c1cb",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_chocolate_mining_bee": [
+   "#b2aba1",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_collector_bee": [
+   "#7ebde5",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_creeper_bee": [
+   "#0da70b",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_cupid_bee": [
+   "#0da70b",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_digger_bee": [
+   "#876c47",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_dye_bee": [
+   "#ffde88",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_farmer_bee": [
+   "#92b7fe",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_green_carpenter_bee": [
+   "#92b7fe",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_hoarder_bee": [
+   "#7ebde5",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_leafcutter_bee": [
+   "#1f642a",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_lumber_bee": [
+   "#7ebf6e",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_mason_bee": [
+   "#21f8ce",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_neon_cuckoo_bee": [
+   "#92b7fe",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_nomad_bee": [
+   "#ddb577",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_quarry_bee": [
+   "#737373",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_rancher_bee": [
+   "#92b7fe",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_reed_bee": [
+   "#d2ab00",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_resin_bee": [
+   "#d4b21f",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_sweat_bee": [
+   "#94c1cb",
+   "#5f3225"
+  ],
+  "productivebees:spawn_egg_yellow_black_carpenter_bee": [
+   "#edc343",
+   "#5f3225"
+  ],
+  "supplementaries:plunderer_spawn_egg": [
+   "#6b5745",
+   "#e89e64"
+  ],
+  "twilightforest:alpha_yeti_spawn_egg": [
+   "#cdcdcd",
+   "#29486e"
+  ],
+  "twilightforest:armored_giant_spawn_egg": [
+   "#239391",
+   "#9a9a9a"
+  ],
+  "twilightforest:bighorn_sheep_spawn_egg": [
+   "#dbceaf",
+   "#d7c771"
+  ],
+  "twilightforest:blockchain_goblin_spawn_egg": [
+   "#d3e7bc",
+   "#1f3fff"
+  ],
+  "twilightforest:boar_spawn_egg": [
+   "#83653b",
+   "#ffefca"
+  ],
+  "twilightforest:carminite_broodling_spawn_egg": [
+   "#343c14",
+   "#baee02"
+  ],
+  "twilightforest:carminite_ghastguard_spawn_egg": [
+   "#000001",
+   "#bcbcbc"
+  ],
+  "twilightforest:carminite_ghastling_spawn_egg": [
+   "#000001",
+   "#bcbcbc"
+  ],
+  "twilightforest:carminite_golem_spawn_egg": [
+   "#6b3d20",
+   "#e2ddda"
+  ],
+  "twilightforest:death_tome_spawn_egg": [
+   "#774e22",
+   "#dbcdbe"
+  ],
+  "twilightforest:deer_spawn_egg": [
+   "#7b4d2e",
+   "#4b241d"
+  ],
+  "twilightforest:dwarf_rabbit_spawn_egg": [
+   "#fefeee",
+   "#ccaa99"
+  ],
+  "twilightforest:fire_beetle_spawn_egg": [
+   "#000001",
+   "#1d0b00"
+  ],
+  "twilightforest:giant_miner_spawn_egg": [
+   "#211b52",
+   "#9a9a9a"
+  ],
+  "twilightforest:hedge_spider_spawn_egg": [
+   "#235f13",
+   "#562653"
+  ],
+  "twilightforest:helmet_crab_spawn_egg": [
+   "#000000",
+   "#fb904b"
+  ],
+  "twilightforest:hostile_wolf_spawn_egg": [
+   "#d7d3d3",
+   "#ab1e14"
+  ],
+  "twilightforest:hydra_spawn_egg": [
+   "#000001",
+   "#142940"
+  ],
+  "twilightforest:ice_crystal_spawn_egg": [
+   "#dce9fe",
+   "#adcafb"
+  ],
+  "twilightforest:king_spider_spawn_egg": [
+   "#2c1a0e",
+   "#ffc017"
+  ],
+  "twilightforest:knight_phantom_spawn_egg": [
+   "#a6673b",
+   "#d3e7bc"
+  ],
+  "twilightforest:kobold_spawn_egg": [
+   "#372096",
+   "#895d1b"
+  ],
+  "twilightforest:lich_spawn_egg": [
+   "#000000",
+   "#aca489"
+  ],
+  "twilightforest:lower_goblin_knight_spawn_egg": [
+   "#566055",
+   "#d3e7bc"
+  ],
+  "twilightforest:maze_slime_spawn_egg": [
+   "#000000",
+   "#a3a3a3"
+  ],
+  "twilightforest:minoshroom_spawn_egg": [
+   "#a81012",
+   "#aa7d66"
+  ],
+  "twilightforest:minotaur_spawn_egg": [
+   "#3f3024",
+   "#aa7d66"
+  ],
+  "twilightforest:mist_wolf_spawn_egg": [
+   "#000000",
+   "#3a1411"
+  ],
+  "twilightforest:mosquito_swarm_spawn_egg": [
+   "#080904",
+   "#2d2f21"
+  ],
+  "twilightforest:naga_spawn_egg": [
+   "#000001",
+   "#a4d316"
+  ],
+  "twilightforest:penguin_spawn_egg": [
+   "#12151b",
+   "#f9edd2"
+  ],
+  "twilightforest:pinch_beetle_spawn_egg": [
+   "#bc9327",
+   "#241609"
+  ],
+  "twilightforest:quest_ram_spawn_egg": [
+   "#fefeee",
+   "#33aadd"
+  ],
+  "twilightforest:raven_spawn_egg": [
+   "#000011",
+   "#222233"
+  ],
+  "twilightforest:redcap_sapper_spawn_egg": [
+   "#575d21",
+   "#ab1e14"
+  ],
+  "twilightforest:redcap_spawn_egg": [
+   "#3b3a6c",
+   "#ab1e14"
+  ],
+  "twilightforest:skeleton_druid_spawn_egg": [
+   "#a3a3a3",
+   "#2a3b17"
+  ],
+  "twilightforest:slime_beetle_spawn_egg": [
+   "#0c1606",
+   "#60a74c"
+  ],
+  "twilightforest:snow_guardian_spawn_egg": [
+   "#d3e7bc",
+   "#fefefe"
+  ],
+  "twilightforest:snow_queen_spawn_egg": [
+   "#b1b2d4",
+   "#87006e"
+  ],
+  "twilightforest:squirrel_spawn_egg": [
+   "#904f12",
+   "#eeeeee"
+  ],
+  "twilightforest:stable_ice_core_spawn_egg": [
+   "#000000",
+   "#a1bff3"
+  ],
+  "twilightforest:swarm_spider_spawn_egg": [
+   "#32022e",
+   "#17251e"
+  ],
+  "twilightforest:tiny_bird_spawn_egg": [
+   "#33aadd",
+   "#1188ee"
+  ],
+  "twilightforest:towerwood_borer_spawn_egg": [
+   "#5d2b21",
+   "#aca03a"
+  ],
+  "twilightforest:troll_spawn_egg": [
+   "#9ea98f",
+   "#b0948e"
+  ],
+  "twilightforest:unstable_ice_core_spawn_egg": [
+   "#000000",
+   "#9aacf5"
+  ],
+  "twilightforest:ur_ghast_spawn_egg": [
+   "#000001",
+   "#bcbcbc"
+  ],
+  "twilightforest:winter_wolf_spawn_egg": [
+   "#000000",
+   "#dfe3e5"
+  ],
+  "twilightforest:wraith_spawn_egg": [
+   "#000001",
+   "#505050"
+  ],
+  "twilightforest:yeti_spawn_egg": [
+   "#dedede",
+   "#4675bb"
+  ],
+  "undergarden:brute_spawn_egg": [
+   "#6b5c4e",
+   "#3d3833"
+  ],
+  "undergarden:denizen_spawn_egg": [
+   "#957e66",
+   "#c6c4ba"
+  ],
+  "undergarden:dweller_spawn_egg": [
+   "#494f41",
+   "#ffff00"
+  ],
+  "undergarden:forgotten_guardian_spawn_egg": [
+   "#7bffbd",
+   "#305f58"
+  ],
+  "undergarden:forgotten_spawn_egg": [
+   "#524d45",
+   "#90ff97"
+  ],
+  "undergarden:gloomper_spawn_egg": [
+   "#3f243d",
+   "#64657d"
+  ],
+  "undergarden:greater_dweller_spawn_egg": [
+   "#494f41",
+   "#ffff00"
+  ],
+  "undergarden:gwib_spawn_egg": [
+   "#999361",
+   "#40251b"
+  ],
+  "undergarden:gwibling_spawn_egg": [
+   "#999361",
+   "#f1c7d2"
+  ],
+  "undergarden:minion_spawn_egg": [
+   "#7bffbd",
+   "#305f58"
+  ],
+  "undergarden:mog_spawn_egg": [
+   "#313e2b",
+   "#618e34"
+  ],
+  "undergarden:muncher_spawn_egg": [
+   "#241c02",
+   "#f25527"
+  ],
+  "undergarden:mysterious_pot_spawn_egg": [
+   "#303d2b",
+   "#c0ffa8"
+  ],
+  "undergarden:nargoyle_spawn_egg": [
+   "#392f32",
+   "#eca5a9"
+  ],
+  "undergarden:rotbeast_spawn_egg": [
+   "#554d37",
+   "#a03a34"
+  ],
+  "undergarden:rotbelcher_spawn_egg": [
+   "#554d37",
+   "#a03a34"
+  ],
+  "undergarden:rotling_spawn_egg": [
+   "#554d37",
+   "#a03a34"
+  ],
+  "undergarden:rotwalker_spawn_egg": [
+   "#554d37",
+   "#a03a34"
+  ],
+  "undergarden:scintling_spawn_egg": [
+   "#82906f",
+   "#605a3e"
+  ],
+  "undergarden:smog_mog_spawn_egg": [
+   "#313e2b",
+   "#348e8e"
+  ],
+  "undergarden:sploogie_spawn_egg": [
+   "#a18673",
+   "#4590df"
+  ],
+  "undergarden:stoneborn_spawn_egg": [
+   "#313e2b",
+   "#90ff97"
+  ],
+  "variantsandventures:gelid_spawn_egg": [
+   "#108e9c",
+   "#def7f7"
+  ],
+  "variantsandventures:murk_spawn_egg": [
+   "#c1b1e1",
+   "#a276a9"
+  ],
+  "variantsandventures:thicket_spawn_egg": [
+   "#005b57",
+   "#2b4913"
+  ],
+  "variantsandventures:verdant_spawn_egg": [
+   "#8b8a75",
+   "#4a5d21"
+  ]
+ },
+ "fluidos": {
+  "advanced_ae:quantum_infusion": "#0f4240",
+  "bigreactors:water": "#3f76e4",
+  "bigreactors:yellorium": "#c6ba54",
+  "bigreactors:cyanite": "#5387b7",
+  "bigreactors:blutonium": "#17179c",
+  "bigreactors:magentite": "#e41de4",
+  "bigreactors:rossinite": "#ff0000",
+  "bigreactors:cryomisi": "#f5002d",
+  "bigreactors:tangerium": "#cf463b",
+  "bigreactors:redfrigium": "#fcb3c1",
+  "mekanism:antimatter": "#a464b3",
+  "mekanism:brine": "#feef9c",
+  "mekanism:carbon": "#2c2c2c",
+  "mekanism:chlorine": "#cfe800",
+  "mekanism:diamond": "#6cedd8",
+  "mekanism:ethene": "#eaccf9",
+  "mekanism:fissile_fuel": "#2e332f",
+  "mekanism:gold": "#f2cd67",
+  "mekanism:hydrofluoric_acid": "#c6c7bd",
+  "mekanism:hydrogen_chloride": "#a8f1e9",
+  "mekanism:lithium": "#eba400",
+  "mekanism:nuclear_waste": "#4f412a",
+  "mekanism:osmium": "#52bdca",
+  "mekanism:oxygen": "#6ce2ff",
+  "mekanism:plutonium": "#1f919c",
+  "mekanism:polonium": "#1b9e7b",
+  "mekanism:redstone": "#b30505",
+  "mekanism:refined_obsidian": "#7c00ed",
+  "mekanism:sodium": "#e9fef4",
+  "mekanism:spent_nuclear_waste": "#262015",
+  "mekanism:sulfur_dioxide": "#a99d90",
+  "mekanism:sulfur_trioxide": "#ce6c6c",
+  "mekanism:sulfuric_acid": "#82802b",
+  "mekanism:superheated_sodium": "#d19469",
+  "mekanism:tin": "#ccccd9",
+  "mekanism:uranium_hexafluoride": "#809960",
+  "mekanism:uranium_oxide": "#e1f573",
+  "mekanismgenerators:deuterium": "#ff3232",
+  "mekanismgenerators:fusion_fuel": "#7e007d",
+  "mekanismgenerators:tritium": "#64ff70",
+  "mysticalagradditions:molten_inferium": "#748e00",
+  "mysticalagradditions:molten_prudentium": "#008c23",
+  "mysticalagradditions:molten_tertium": "#b74900",
+  "mysticalagradditions:molten_imperium": "#007fdb",
+  "mysticalagradditions:molten_supremium": "#c40000",
+  "mysticalagradditions:molten_soulium": "#8c563c",
+  "ad_astra:cryo_fuel": "#6cfffa",
+  "ad_astra:fuel": "#e5292b",
+  "ad_astra:hydrogen": "#89cff0",
+  "ad_astra:oil": "#373a36",
+  "ad_astra:oxygen": "#dae6f0",
+  "alltheores:molten_aluminum": "#e3e3e3",
+  "alltheores:molten_brass": "#f4ba45",
+  "alltheores:molten_bronze": "#d98a3d",
+  "alltheores:molten_constantan": "#dab38e",
+  "alltheores:molten_copper": "#c66740",
+  "alltheores:molten_electrum": "#efe5b2",
+  "alltheores:molten_enderium": "#0e6464",
+  "alltheores:molten_gold": "#e2b928",
+  "alltheores:molten_invar": "#cfcfcf",
+  "alltheores:molten_iridium": "#c0c0c0",
+  "alltheores:molten_iron": "#c49c6d",
+  "alltheores:molten_lead": "#7c8cc6",
+  "alltheores:molten_netherite": "#262626",
+  "alltheores:molten_nickel": "#a9a984",
+  "alltheores:molten_osmium": "#c0c9dd",
+  "alltheores:molten_platinum": "#b5b5ff",
+  "alltheores:molten_signalum": "#db7f15",
+  "alltheores:molten_silver": "#a4e0e7",
+  "alltheores:molten_steel": "#696969",
+  "alltheores:molten_tin": "#787878",
+  "alltheores:molten_uranium": "#7ee778",
+  "alltheores:molten_zinc": "#b5b5b5",
+  "create:chocolate": "#622020",
+  "create:honey": "#eaae2f",
+  "create:tea": "#eaae2f",
+  "industrialforegoing:essence": "#0f4240",
+  "industrialforegoing:meat": "#07d000",
+  "industrialforegoing:biofuel": "#0f4240",
+  "irons_spellbooks:blood": "#570001",
+  "irons_spellbooks:common_ink": "#124300",
+  "irons_spellbooks:uncommon_ink": "#0f3844",
+  "irons_spellbooks:rare_ink": "#a52ea0",
+  "irons_spellbooks:epic_ink": "#fcaf1c",
+  "irons_spellbooks:greater_invisibility_elixir": "#73baba",
+  "irons_spellbooks:greater_healing_elixir": "#73baba",
+  "irons_spellbooks:timeless_slurry": "#222222",
+  "justdirethings:xp": "#f000f0",
+  "mekmm:nutritional_paste": "#eb6ca3",
+  "mekmm:nutrient_solution": "#265f0c",
+  "mekmm:uu_matter": "#530570",
+  "mekmm:unstable_dimensional_gas": "#e19427",
+  "pneumaticcraft:biodiesel": "#0f4240",
+  "pneumaticcraft:diesel": "#0f4240",
+  "pneumaticcraft:ethanol": "#061a80",
+  "pneumaticcraft:gasoline": "#16e360",
+  "pneumaticcraft:kerosene": "#10c8e0",
+  "pneumaticcraft:lpg": "#1b7740",
+  "pneumaticcraft:memory_essence": "#d0ff00",
+  "productivemetalworks:meat": "#fd4e67",
+  "productivemetalworks:molten_aluminum": "#e3e3e3",
+  "productivemetalworks:molten_amethyst": "#cfa0f3",
+  "productivemetalworks:molten_ancient_debris": "#4a2c23",
+  "productivemetalworks:molten_blaze": "#fcc900",
+  "productivemetalworks:molten_brass": "#f4ba45",
+  "productivemetalworks:molten_bronze": "#d98a3d",
+  "productivemetalworks:molten_carbon": "#0c0001",
+  "productivemetalworks:molten_constantan": "#dab38e",
+  "productivemetalworks:molten_copper": "#c66740",
+  "productivemetalworks:molten_diamond": "#4bede6",
+  "productivemetalworks:molten_electrum": "#efe5b2",
+  "productivemetalworks:molten_emerald": "#17dd62",
+  "productivemetalworks:molten_ender": "#105e51",
+  "productivemetalworks:molten_enderium": "#0e6464",
+  "productivemetalworks:molten_glass": "#d0eae9",
+  "productivemetalworks:molten_glowstone": "#fbda74",
+  "productivemetalworks:molten_gold": "#e2b928",
+  "productivemetalworks:molten_heavy_core": "#636776",
+  "productivemetalworks:molten_invar": "#cfcfcf",
+  "productivemetalworks:molten_iridium": "#c0c0c0",
+  "productivemetalworks:molten_iron": "#c49c6d",
+  "productivemetalworks:molten_lapis": "#1c3890",
+  "productivemetalworks:molten_lead": "#7c8cc6",
+  "productivemetalworks:molten_magma_cream": "#e97823",
+  "productivemetalworks:molten_netherite": "#262626",
+  "productivemetalworks:molten_nickel": "#a9a984",
+  "productivemetalworks:molten_obsidian": "#100c1c",
+  "productivemetalworks:molten_osmium": "#c0c9dd",
+  "productivemetalworks:molten_platinum": "#b5b5ff",
+  "productivemetalworks:molten_quartz": "#eee6de",
+  "productivemetalworks:molten_redstone": "#a41808",
+  "productivemetalworks:molten_refined_glowstone": "#b1aa56",
+  "productivemetalworks:molten_refined_obsidian": "#654c89",
+  "productivemetalworks:molten_shulker_shell": "#956895",
+  "productivemetalworks:molten_signalum": "#db7f15",
+  "productivemetalworks:molten_silver": "#a4e0e7",
+  "productivemetalworks:molten_slime": "#568f4e",
+  "productivemetalworks:molten_steel": "#696969",
+  "productivemetalworks:molten_tin": "#787878",
+  "productivemetalworks:molten_uranium": "#7ee778",
+  "productivemetalworks:molten_zinc": "#b5b5b5",
+  "railcraft:creosote": "#cca300",
+  "sgearmetalworks:molten_azure_electrum": "#0c21dd",
+  "sgearmetalworks:molten_azure_silver": "#cfa0f3",
+  "sgearmetalworks:molten_blaze_gold": "#d94708",
+  "sgearmetalworks:molten_crimson_iron": "#f0466e",
+  "sgearmetalworks:molten_crimson_steel": "#d9143b",
+  "sgearmetalworks:molten_tyrian_steel": "#ae107e",
+  "sgearmetalworks:molten_uru_metal": "#0b2037",
+  "starbunclemania:source_gas": "#b855ef",
+  "xycraft_world:clean_aluminum_slurry": "#dfe8e1",
+  "xycraft_world:dirty_aluminum_slurry": "#3f475d",
+  "mekanism:nutritional_paste": "#eb6ca3",
+  "mekanismgenerators:bioethanol": "#ceeb3d",
+  "allthemodium:molten_allthemodium": "#ffef0e",
+  "allthemodium:molten_unobtainium": "#d152e3",
+  "allthemodium:molten_vibranium": "#26de88",
+  "modern_industrialization:acetylene": "#603405",
+  "modern_industrialization:acrylic_acid": "#1bdeb5",
+  "modern_industrialization:acrylic_glue": "#1bde54",
+  "modern_industrialization:argon": "#e339a7",
+  "modern_industrialization:benzene": "#f0d179",
+  "modern_industrialization:biodiesel": "#5cb020",
+  "modern_industrialization:boosted_diesel": "#fd9b0a",
+  "modern_industrialization:butadiene": "#d0bd1a",
+  "modern_industrialization:caprolactam": "#795450",
+  "modern_industrialization:chlorine": "#b7c114",
+  "modern_industrialization:chromium_hydrochloric_solution": "#fabe73",
+  "modern_industrialization:creosote": "#636050",
+  "modern_industrialization:crude_oil": "#3e3838",
+  "modern_industrialization:cryofluid": "#3cc0e8",
+  "modern_industrialization:deuterium": "#941bcc",
+  "modern_industrialization:diesel": "#e9bf2d",
+  "modern_industrialization:diethyl_ether": "#8ec837",
+  "modern_industrialization:ethanol": "#608936",
+  "modern_industrialization:ethylbenzene": "#c4fa57",
+  "modern_industrialization:ethylene": "#287671",
+  "modern_industrialization:heavy_water_steam": "#d9cfe8",
+  "modern_industrialization:heavy_water": "#6e18f0",
+  "modern_industrialization:helium_3": "#83de52",
+  "modern_industrialization:helium": "#e6e485",
+  "modern_industrialization:high_pressure_heavy_water_steam": "#6d647a",
+  "modern_industrialization:high_pressure_heavy_water": "#3d0b8a",
+  "modern_industrialization:high_pressure_steam": "#9c9c9c",
+  "modern_industrialization:high_pressure_water": "#144cb8",
+  "modern_industrialization:hydrochloric_acid": "#9ebd06",
+  "modern_industrialization:hydrogen": "#1b4acc",
+  "modern_industrialization:liquid_air": "#76c7f9",
+  "modern_industrialization:manganese_sulfuric_solution": "#b96c3f",
+  "modern_industrialization:methane": "#b740d9",
+  "modern_industrialization:molten_redstone": "#ac0c04",
+  "modern_industrialization:naphtha": "#a5a25e",
+  "modern_industrialization:nitrogen": "#4491a6",
+  "modern_industrialization:nylon": "#986a64",
+  "modern_industrialization:oxygen": "#3296f2",
+  "modern_industrialization:plant_oil": "#78bd1e",
+  "modern_industrialization:platinum_sulfuric_solution": "#e69e75",
+  "modern_industrialization:polyethylene": "#639c98",
+  "modern_industrialization:polyvinyl_chloride": "#f6d3ec",
+  "modern_industrialization:propene": "#98644c",
+  "modern_industrialization:purified_platinum_sulfuric_solution": "#edc08a",
+  "modern_industrialization:raw_biodiesel": "#2c8009",
+  "modern_industrialization:raw_synthetic_oil": "#474740",
+  "modern_industrialization:shale_oil": "#6e7373",
+  "modern_industrialization:sodium_hydroxide": "#5071c9",
+  "modern_industrialization:soldering_alloy": "#abc4bf",
+  "modern_industrialization:steam_cracked_naphtha": "#d2d0ae",
+  "modern_industrialization:steam": "#eeeeee",
+  "modern_industrialization:styrene_butadiene_rubber": "#423821",
+  "modern_industrialization:styrene_butadiene": "#9c8040",
+  "modern_industrialization:styrene": "#9e47f2",
+  "modern_industrialization:sugar_solution": "#8fccdb",
+  "modern_industrialization:sulfuric_acid": "#e15b00",
+  "modern_industrialization:sulfuric_crude_oil": "#4b5151",
+  "modern_industrialization:sulfuric_heavy_fuel": "#f2cf3c",
+  "modern_industrialization:sulfuric_light_fuel": "#f4dd34",
+  "modern_industrialization:sulfuric_naphtha": "#a5975e",
+  "modern_industrialization:synthetic_oil": "#1a1a1a",
+  "modern_industrialization:synthetic_rubber": "#1a1a1a",
+  "modern_industrialization:toluene": "#9ce6ed",
+  "modern_industrialization:tritium": "#cc1b50",
+  "modern_industrialization:uu_matter": "#ff00bf",
+  "modern_industrialization:vinyl_chloride": "#eda7d9",
+  "create_enchantment_industry:apotheotic_essence": "#f56f22",
+  "create_enchantment_industry:crystal_essence": "#8778fa",
+  "enderio:fire_water": "#f000f0",
+  "extended_industrialization:blazing_essence": "#ffd942",
+  "extended_industrialization:npk_fertilizer": "#4abd44",
+  "extended_industrialization:potassium_chloride": "#cecece",
+  "extended_industrialization:honey": "#f2ae21",
+  "extended_industrialization:manure": "#211404",
+  "extended_industrialization:potassium_hydroxide": "#d7af03",
+  "extended_industrialization:distilled_water": "#adcdff",
+  "extended_industrialization:composted_manure": "#301b00"
+ }
+}

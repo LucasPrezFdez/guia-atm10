@@ -1,0 +1,92 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { api } from '../lib/api';
+  import { ir, nav, nombreMod, type Ruta } from '../lib/estado.svelte';
+  import { suena } from '../lib/sonido';
+  import type { Resultados } from '../lib/tipos';
+  import Icono from './Icono.svelte';
+
+  let { semilla = '' }: { semilla?: string } = $props();
+  // svelte-ignore state_referenced_locally
+  let q = $state(semilla);
+  let r = $state<Resultados | null>(null);
+  let sel = $state(0);
+  let campo: HTMLInputElement;
+  let lista = $state<HTMLElement>();
+  onMount(() => { campo.focus(); campo.setSelectionRange(q.length, q.length); });
+
+  let turno = 0;
+  $effect(() => {
+    const t = q.trim(), mio = ++turno;
+    if (!t) { r = null; return; }
+    const id = setTimeout(async () => { const x = await api.buscar(t).catch(() => null); if (mio === turno) { r = x; sel = 0; } }, 50);
+    return () => clearTimeout(id);
+  });
+
+  type Fila = { clave: string; nombre: string; sub: string; icono: string; ruta: Ruta };
+  const tut = $derived<Fila[]>((r?.tutoriales ?? []).map((t) => ({ clave: 't' + t.id, nombre: t.nombre, sub: t.frase, icono: 't/' + t.id, ruta: { p: 'tutorial', id: t.id } })));
+  const obj = $derived<Fila[]>((r?.objetos ?? []).map((o) => ({ clave: 'o' + o.id, nombre: o.nombre, sub: nombreMod(o.mod), icono: 'i/' + o.id, ruta: { p: 'recetas', id: o.id, rol: 0 } })));
+  const mis = $derived<Fila[]>((r?.misiones ?? []).map((m) => ({ clave: 'm' + m.id, nombre: m.titulo, sub: 'Misión', icono: m.icono, ruta: { p: 'misiones', capitulo: m.capitulo, mision: m.id } })));
+  // Los tutoriales que llevan la búsqueda en el nombre van primero; los que solo la citan, al final
+  const plano = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const grupos = $derived.by(() => {
+    const b = plano(q.trim()), directos = tut.filter((t) => plano(t.nombre).includes(b)), citan = tut.filter((t) => !directos.includes(t));
+    let ini = 0;
+    return [{ t: 'Tutoriales', l: directos }, { t: 'Objetos', l: obj }, { t: 'Misiones', l: mis }, { t: 'También sale en', l: citan }].map((g) => { const x = { ...g, ini }; ini += g.l.length; return x; });
+  });
+  const todas = $derived(grupos.flatMap((g) => g.l));
+
+  function abre(f: Fila) { suena('clic'); ir(f.ruta); }
+  function tecla(e: KeyboardEvent) {
+    const n = todas.length;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (n) sel = (sel + (e.key === 'ArrowDown' ? 1 : n - 1)) % n;
+      requestAnimationFrame(() => lista?.querySelector('.sel')?.scrollIntoView({ block: 'nearest' }));
+    } else if (e.key === 'Enter' && todas[sel]) abre(todas[sel]);
+  }
+</script>
+
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+<div class="capa" onclick={(e) => { if (e.target === e.currentTarget) nav.buscador = false; }}>
+  <div class="caja entra" role="dialog" aria-label="Buscar">
+    <div class="linea">
+      <Icono clave="i/minecraft:spyglass" tam={32} />
+      <input class="campo" bind:this={campo} bind:value={q} onkeydown={tecla} placeholder="Busca un mod, un objeto o una misión" spellcheck="false" autocomplete="off" />
+    </div>
+    {#if r}
+      <div class="res" bind:this={lista}>
+        {#if !todas.length}<p class="nada">Nada con «{q}». Prueba con el nombre en inglés, como sale en el juego.</p>{/if}
+        {#each grupos as g (g.t)}
+          {#if g.l.length}
+            <h3>{g.t}</h3>
+            <div class:rejilla={g.t === 'Objetos'}>
+              {#each g.l as f, i (f.clave)}
+                <button class="fila" class:sel={sel === g.ini + i} onclick={() => abre(f)} onmousemove={() => (sel = g.ini + i)}>
+                  <Icono clave={f.icono} tam={32} /><span><b>{f.nombre}</b><i>{f.sub}</i></span>
+                </button>
+              {/each}
+            </div>
+          {/if}
+        {/each}
+      </div>
+    {/if}
+  </div>
+</div>
+
+<style>
+  .capa { position: fixed; inset: 36px 0 0; z-index: 50; background: rgb(0 0 0 / .62); display: grid; justify-items: center; align-items: start; padding: 48px 24px 24px; }
+  .caja { width: min(860px, 100%); display: flex; flex-direction: column; max-height: calc(100vh - 130px); }
+  .linea { display: flex; align-items: center; gap: 10px; background: #000; border: 2px solid #fff; padding: 4px 4px 4px 12px; }
+  .linea .campo { border: 0; height: 48px; }
+  .res { overflow: auto; background: #000000e6; border: 2px solid #5a5a5a; border-top: 0; padding: 8px; }
+  h3 { color: var(--gris); padding: 6px 8px 2px; }
+  .rejilla { display: grid; grid-template-columns: 1fr 1fr; }
+  .fila { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 8px; min-width: 0; text-shadow: var(--sombra); }
+  .fila span { min-width: 0; display: grid; }
+  .fila b, .fila i { font-weight: 400; font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fila i { color: #8b8b8b; }
+  .sel { background: #ffffff24; box-shadow: inset 0 0 0 2px #fff; }
+  .sel b { color: #ffffa0; }
+  .nada { color: var(--gris); padding: 12px; }
+</style>

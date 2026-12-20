@@ -1,0 +1,15 @@
+node_modules/
+/dist/
+/datos/
+public/mc/
+src-tauri/target/
+src-tauri/gen/
+.prueba/
+*.exe
+
+# Geometría sacada de los mods: se regenera con tools/iconos/extraer-modelos.mjs
+tools/iconos/modelos-entidad.json
+
+# Propio de cada PC
+.env
+/tutoriales/

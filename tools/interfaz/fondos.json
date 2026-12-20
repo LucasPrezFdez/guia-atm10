@@ -1,0 +1,20 @@
+{
+  "inicio": { "textura": "minecraft:block/deepslate_tiles" },
+  "madera": { "textura": "minecraft:block/spruce_planks" },
+  "tierra": { "textura": "minecraft:block/dirt" },
+  "piedra": { "textura": "minecraft:block/stone" },
+  "cat-progresion": { "jar": "allthemodium", "textura": "allthemodium:block/ancient_stone_bricks" },
+  "cat-digital": { "jar": "appliedenergistics2", "textura": "ae2:block/sky_stone_block" },
+  "cat-logistica": { "textura": "minecraft:block/barrel_side" },
+  "cat-tecnologia": { "jar": "mekanism-1", "textura": "mekanism:block/block_steel" },
+  "cat-industrial": { "jar": "immersiveengineering", "textura": "immersiveengineering:block/metal/sheetmetal_iron" },
+  "cat-create": { "jar": "create-1", "textura": "create:block/andesite_casing" },
+  "cat-magia": { "jar": "ars_nouveau", "textura": "ars_nouveau:block/sourcestone_small_bricks" },
+  "cat-rituales": { "textura": "minecraft:block/chiseled_bookshelf_side" },
+  "cat-dimensiones": { "textura": "minecraft:block/end_stone_bricks" },
+  "cat-granja": { "textura": "minecraft:block/hay_block_side" },
+  "cat-herramientas": { "textura": "minecraft:block/smithing_table_side" },
+  "cat-decoracion": { "textura": "minecraft:block/bricks" },
+  "cat-utilidades": { "textura": "minecraft:block/bookshelf" },
+  "cat-especiales": { "textura": "minecraft:block/crying_obsidian" }
+}

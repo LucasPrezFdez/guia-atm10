@@ -1,0 +1,147 @@
+{
+ "nota": "Objetos sin dibujo propio: otro objeto al que se parecen, o una lista de texturas «mod:ruta» (con «#color» para teñirlas). «azufre:mod:objeto» lo mete en el tarro de Theurgy.",
+ "ae2:memory_card": [
+  "ae2:item/memory_card_base",
+  "ae2:item/memory_card_led#9d7cff"
+ ],
+ "hostilenetworks:data_model": [
+  "hostilenetworks:item/blank_data_model"
+ ],
+ "refinedstorage:pattern": [
+  "refinedstorage:item/pattern/empty"
+ ],
+ "irons_spellbooks:affinity_ring": [
+  "irons_spellbooks:item/affinity_ring_fire"
+ ],
+ "irons_spellbooks:invisibility_ring": "irons_spellbooks:silver_ring",
+ "irons_spellbooks:pyrium_staff": [
+  "irons_spellbooks:item/pyrium_staff_haft"
+ ],
+ "irons_jewelry:ring": "irons_spellbooks:silver_ring",
+ "irons_jewelry:necklace": "irons_spellbooks:heavy_chain_necklace",
+ "actuallyadditions:coffee_seeds": [
+  "actuallyadditions:item/coffee_beans"
+ ],
+ "mahoutsukai:weapon_projectile_bow": [
+  "mahoutsukai:item/weapon_projectile_bow_standby"
+ ],
+ "mahoutsukai:proximity_projection_keys": [
+  "mahoutsukai:item/red_keys"
+ ],
+ "mahoutsukai:mahoujin_projector": [
+  "mahoutsukai:block/mahoujin_changeable"
+ ],
+ "mahoutsukai:fog_projector": [
+  "mahoutsukai:block/mahoujin_casting"
+ ],
+ "enderio:filled_soul_vial": [
+  "enderio:item/soul_vial_filled"
+ ],
+ "twilightforest:alpha_yeti_trophy": "twilightforest:alpha_yeti_fur",
+ "twilightforest:mystic_crown": "minecraft:golden_helmet",
+ "draconicevolution:mob_soul": "minecraft:zombie_head",
+ "mcwdoors:crimson_nether_door": "mcwdoors:crimson_classic_door",
+ "mcwdoors:warped_mystic_door": "mcwdoors:warped_classic_door",
+ "sophisticatedstorageinmotion:storage_minecart": "minecraft:chest_minecart",
+ "sophisticatedstorageinmotion:storage_boat": "minecraft:oak_chest_boat",
+ "novillagerdm:villager": "easy_villagers:villager",
+ "trophymanager:trophy": "twilightforest:naga_trophy",
+ "railcraft:trackman_backpack": "sophisticatedbackpacks:backpack",
+ "railcraft:iceman_backpack": "sophisticatedbackpacks:backpack",
+ "railcraft:signalman_backpack": "sophisticatedbackpacks:backpack",
+ "railcraft:woven_trackman_backpack": "sophisticatedbackpacks:iron_backpack",
+ "railcraft:woven_iceman_backpack": "sophisticatedbackpacks:iron_backpack",
+ "railcraft:woven_signalman_backpack": "sophisticatedbackpacks:iron_backpack",
+ "everythingcopper:exposed_copper_cauldron": [
+  "everythingcopper:item/copper_cauldron"
+ ],
+ "everythingcopper:weathered_copper_cauldron": [
+  "everythingcopper:item/copper_cauldron"
+ ],
+ "everythingcopper:oxidized_copper_cauldron": [
+  "everythingcopper:item/copper_cauldron"
+ ],
+ "everythingcopper:waxed_exposed_copper_cauldron": [
+  "everythingcopper:item/copper_cauldron"
+ ],
+ "everythingcopper:waxed_weathered_copper_cauldron": [
+  "everythingcopper:item/copper_cauldron"
+ ],
+ "everythingcopper:waxed_oxidized_copper_cauldron": [
+  "everythingcopper:item/copper_cauldron"
+ ],
+ "kubejs:modularium": [
+  "minecraft:item/iron_ingot#e64200"
+ ],
+ "kubejs:modularium_plate": [
+  "alltheores:item/iron_plate#e64200"
+ ],
+ "kubejs:inferium_enchanting_base": [
+  "minecraft:item/enchanted_book#55ff55"
+ ],
+ "kubejs:prudentium_enchanting_base": [
+  "minecraft:item/enchanted_book#00aa00"
+ ],
+ "kubejs:tertium_enchanting_base": [
+  "minecraft:item/enchanted_book#eb7114"
+ ],
+ "kubejs:imperium_enchanting_base": [
+  "minecraft:item/enchanted_book#5555ff"
+ ],
+ "kubejs:supremium_enchanting_base": [
+  "minecraft:item/enchanted_book#ff5555"
+ ],
+ "kubejs:stellarite_sulfur": "azufre:forbidden_arcanus:stellarite_piece",
+ "kubejs:arcane_sulfur": "azufre:forbidden_arcanus:arcane_crystal",
+ "kubejs:runic_sulfur": "azufre:forbidden_arcanus:rune",
+ "kubejs:salt_sulfur": "azufre:alltheores:salt",
+ "kubejs:sulfur_sulfur": "azufre:alltheores:sulfur",
+ "kubejs:prosperity_sulfur": "azufre:mysticalagriculture:prosperity_shard",
+ "kubejs:iesnium_sulfur": "azufre:occultism:iesnium_ingot",
+ "kubejs:mithril_sulfur": "azufre:irons_spellbooks:mithril_ingot",
+ "kubejs:bort_sulfur": "azufre:silentgear:bort",
+ "kubejs:azure_silver_clump": [
+  "mekanism:item/clump_iron#e89ffc"
+ ],
+ "kubejs:azure_silver_crystal": [
+  "mekanism:item/crystal_iron#e89ffc"
+ ],
+ "kubejs:azure_silver_dirty_dust": [
+  "mekanism:item/dirty_dust_iron#e89ffc"
+ ],
+ "kubejs:azure_silver_shard": [
+  "mekanism:item/shard_iron#e89ffc"
+ ],
+ "kubejs:crimson_iron_clump": [
+  "mekanism:item/clump_iron#fc9aad"
+ ],
+ "kubejs:crimson_iron_crystal": [
+  "mekanism:item/crystal_iron#fc9aad"
+ ],
+ "kubejs:crimson_iron_dirty_dust": [
+  "mekanism:item/dirty_dust_iron#fc9aad"
+ ],
+ "kubejs:crimson_iron_shard": [
+  "mekanism:item/shard_iron#fc9aad"
+ ],
+ "twilightforest:minoshroom_trophy": "twilightforest:diamond_minotaur_axe",
+ "securitycraft:display_case": "minecraft:item_frame",
+ "securitycraft:glow_display_case": "minecraft:glow_item_frame",
+ "theurgy:digestion_vat": "minecraft:decorated_pot",
+ "iceandfire:allthemodium_pile": "allthemodium:allthemodium_dust",
+ "iceandfire:vibranium_pile": "allthemodium:vibranium_dust",
+ "iceandfire:unobtainium_pile": "allthemodium:unobtainium_dust",
+ "immersiveengineering:feedthrough": "immersiveengineering:connector_hv",
+ "ars_additions:enchanting_wixie_cauldron": "minecraft:cauldron",
+ "supplementaries:speedometer": "supplementaries:altimeter",
+ "apotheosis:ender_lead": "minecraft:lead",
+ "energymeter:monitor": "cubo:energymeter:monitor/frame",
+ "energymeter:meter": "cubo:energymeter:monitor/frame",
+ "cookingforblockheads:oven": "cookingforblockheads:white_oven",
+ "mahoutsukai:nobu": "immersiveengineering:railgun",
+ "mahoutsukai:william": "minecraft:written_book",
+ "mahoutsukai:mana_circuit": "cubo:mahoutsukai:block/circuit1",
+ "minecraft:dragon_wall_head": "minecraft:dragon_head",
+ "starbunclemania:crucible_wixie_cauldron": "minecraft:cauldron",
+ "evilcraft:broom_part": "evilcraft:broom"
+}

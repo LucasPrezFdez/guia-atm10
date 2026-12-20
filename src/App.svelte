@@ -1,0 +1,98 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { api } from './lib/api';
+  import { avisar, cargarDatos, datos, ir, juego, nav, volver } from './lib/estado.svelte';
+  import { suena } from './lib/sonido';
+  import type { Partida } from './lib/tipos';
+  import BarraTitulo from './componentes/BarraTitulo.svelte';
+  import Barra from './componentes/Barra.svelte';
+  import Globo from './componentes/Globo.svelte';
+  import Avisos from './componentes/Avisos.svelte';
+  import Buscador from './componentes/Buscador.svelte';
+  import Inicio from './paginas/Inicio.svelte';
+  import Mods from './paginas/Mods.svelte';
+  import Tutorial from './paginas/Tutorial.svelte';
+  import Recetas from './paginas/Recetas.svelte';
+  import Misiones from './paginas/Misiones.svelte';
+  import Estrella from './paginas/Estrella.svelte';
+  import Jugador from './paginas/Jugador.svelte';
+  import Ajustes from './paginas/Ajustes.svelte';
+
+  let barra: ReturnType<typeof Barra>;
+  let semilla = $state('');
+
+  async function llegaPartida(p: Partida | null) {
+    const antes = juego.partida;
+    juego.partida = p;
+    if (p?.jugando && !antes?.jugando) {
+      avisar({ titulo: 'Partida conectada', texto: p.mundo.nombre || p.jugador.nombre, icono: 'i/minecraft:ender_eye', color: 'var(--verde)' });
+      suena('nivel');
+      return;
+    }
+    if (!p?.jugando || !antes?.misiones || !p.misiones || antes.jugador.uuid !== p.jugador.uuid) return;
+    const ya = new Set(antes.misiones.hechas);
+    const nuevas = p.misiones.hechas.filter((id) => !ya.has(id));
+    if (!nuevas.length) return;
+    suena('logro');
+    for (const id of nuevas.slice(0, 2)) {
+      const m = await api.mision(id).catch(() => null);
+      if (m) avisar({ titulo: '¡Misión completada!', texto: m.titulo, icono: m.icono });
+    }
+    if (nuevas.length > 2) avisar({ titulo: '¡Más misiones!', texto: `Y otras ${nuevas.length - 2} a la vez`, icono: 'i/ftbquests:book' });
+  }
+
+  onMount(() => {
+    cargarDatos();
+    api.conexion().then((c) => (juego.conexion = c)).catch(() => {});
+    api.partida().then((p) => { juego.partida ??= p; }).catch(() => {});
+    api.siempreEncima().then((x) => (juego.encima = x)).catch(() => {});
+    const bajas = [api.alCambiarPartida(llegaPartida), api.alCambiarEncima((x) => (juego.encima = x)), api.alAbrir((id) => { ir({ p: 'recetas', id, rol: 0 }); suena('pagina'); })];
+    // Objeto pedido desde el juego cuando la ventana aún no existía
+    api.lista().then((x) => { if (x?.objeto) ir({ p: 'recetas', id: x.objeto, rol: 0 }); }).catch(() => {});
+    return () => bajas.forEach((b) => b.then((f) => f()));
+  });
+
+  function tecla(e: KeyboardEvent) {
+    const k = e.key.toLowerCase();
+    if (e.ctrlKey && (k === 'k' || k === 'f')) { e.preventDefault(); semilla = ''; nav.buscador = true; return; }
+    if (e.key === 'Escape' && nav.buscador) { nav.buscador = false; return; }
+    if ((e.target as HTMLElement).matches?.('input, textarea, select') || nav.buscador || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (/^[1-9]$/.test(e.key)) { barra.tecla(+e.key); return; }
+    if (e.key === 'Backspace') { volver(); return; }
+    if (/^[\p{L}/]$/u.test(e.key)) { e.preventDefault(); semilla = e.key === '/' ? '' : e.key; nav.buscador = true; }
+  }
+</script>
+
+<svelte:window
+  onkeydown={tecla}
+  onmouseup={(e) => { if (e.button === 3) { e.preventDefault(); volver(); } }}
+  oncontextmenu={(e) => { if (!(e.target as HTMLElement).closest('input')) e.preventDefault(); }}
+/>
+
+<div class="app">
+  <BarraTitulo />
+  <main>
+    {#if datos.error}
+      <div class="error"><div class="panel"><p>No se han podido abrir los datos de la guía.</p><p class="d">{datos.error}</p></div></div>
+    {:else if nav.ruta.p === 'inicio'}<Inicio />
+    {:else if nav.ruta.p === 'mods'}<Mods categoria={nav.ruta.categoria} vista={nav.ruta.vista ?? 'tutoriales'} />
+    {:else if nav.ruta.p === 'tutorial'}{#key nav.ruta.id}<Tutorial id={nav.ruta.id} seccion={nav.ruta.seccion} />{/key}
+    {:else if nav.ruta.p === 'recetas'}<Recetas id={nav.ruta.id} rol={nav.ruta.rol ?? 0} />
+    {:else if nav.ruta.p === 'misiones'}<Misiones capitulo={nav.ruta.capitulo} mision={nav.ruta.mision} />
+    {:else if nav.ruta.p === 'estrella'}<Estrella />
+    {:else if nav.ruta.p === 'jugador'}<Jugador />
+    {:else}<Ajustes />{/if}
+  </main>
+  <Barra bind:this={barra} />
+  {#if nav.buscador}<Buscador {semilla} />{/if}
+  <Avisos />
+  <Globo />
+</div>
+
+<style>
+  .app { height: 100%; display: flex; flex-direction: column; }
+  main { position: relative; flex: 1; min-height: 0; }
+  .error { display: grid; place-items: center; height: 100%; }
+  .error .panel { padding: 12px 20px; max-width: 640px; }
+  .d { color: #7a1f1f; overflow-wrap: anywhere; user-select: text; }
+</style>

@@ -1,0 +1,108 @@
+<script lang="ts">
+  import { api } from '../lib/api';
+  import { datos, enPartida, hechas, ir, juego, marcas, tutorialDe } from '../lib/estado.svelte';
+  import { fondo, fondoDe } from '../lib/fondos';
+  import { num } from '../lib/acciones';
+  import { suena } from '../lib/sonido';
+  import type { Mision } from '../lib/tipos';
+  import Icono from '../componentes/Icono.svelte';
+  import Conectar from '../componentes/Conectar.svelte';
+
+  const FRASES = ['¡495 mods explicados!', '¡Ahora con tildes!', '¡Pica la uraninita con Silk Touch!', '¡El reactor de Powah no explota!', '¡Mira también JEI!', '¡Sin abrir la wiki!', '¡Hecho de bloques!', '¡Sube de World Tier!', '¡Un cofre no basta!', '¡Automatízalo todo!'];
+  const frase = FRASES[Math.floor(Math.random() * FRASES.length)];
+
+  let siguientes = $state<Mision[]>([]);
+  const n = $derived(hechas().size);
+  $effect(() => {
+    n;
+    if (enPartida() && datos.resumen && juego.partida?.misiones?.total) api.siguientes([...hechas()], 6).then((m) => (siguientes = m)).catch(() => {});
+  });
+  const capitulo = (id: string) => datos.capitulos.find((c) => c.id === id)?.titulo ?? '';
+  const vistos = $derived(marcas.vistos.map(tutorialDe).filter((t) => !!t));
+  const progresion = $derived(datos.tutoriales.filter((t) => t.categoria === datos.categorias[0]?.id));
+  const entra = (id: string) => { suena('pagina'); ir({ p: 'tutorial', id }); };
+</script>
+
+<div class="pagina">
+  <div class="fondo" style:background-image={fondo('inicio')}></div>
+  <div class="ancho">
+    <header>
+      <h1>Guía ATM10</h1>
+      <span class="frase">{frase}</span>
+    </header>
+
+    <div class="dos">
+      {#if enPartida()}
+        <section class="panel">
+          <h2 class="titulo-panel">Ahora te toca</h2>
+          <div class="pasos">
+            {#each siguientes as m (m.id)}
+              <button class="paso" onclick={() => { suena('clic'); ir({ p: 'misiones', capitulo: m.capitulo, mision: m.id }); }}>
+                <span class="marco"><Icono clave={m.icono} tam={32} /></span>
+                <span class="tx"><b>{m.titulo}</b><i>{capitulo(m.capitulo)}</i></span>
+              </button>
+            {:else}<p class="suave">Mirando tus misiones…</p>{/each}
+          </div>
+        </section>
+      {:else}
+        <Conectar />
+      {/if}
+      <section class="panel">
+        <h2 class="titulo-panel">{vistos.length ? 'Últimos que has leído' : 'Empieza por aquí'}</h2>
+        <div class="pasos una">
+          {#each (vistos.length ? vistos : progresion).slice(0, 3) as t (t!.id)}
+            <button class="paso" onclick={() => entra(t!.id)}>
+              <span class="hundido"><Icono clave={'t/' + t!.id} tam={32} /></span>
+              <span class="tx"><b>{t!.nombre}</b><i>{t!.frase}</i></span>
+            </button>
+          {/each}
+        </div>
+      </section>
+    </div>
+
+    <h2 class="sombra cab">Elige un tema</h2>
+    <div class="temas">
+      {#each datos.categorias as c, i (c.id)}
+        <button class="tema entra" style:--f={fondoDe(c.id)} style:animation-delay="{i * 18}ms" onclick={() => { suena('cofre'); ir({ p: 'mods', categoria: c.id }); }}>
+          <Icono clave={c.icono} tam={64} />
+          <span><b>{c.nombre}</b><i>{c.total} {c.total === 1 ? 'tutorial' : 'tutoriales'}</i></span>
+        </button>
+      {/each}
+    </div>
+    {#if datos.resumen}
+      <p class="pie">{num(datos.resumen.mods)} mods · {num(datos.resumen.tutoriales)} tutoriales · {num(datos.resumen.objetos)} objetos · {num(datos.resumen.recetas)} recetas · {num(datos.resumen.misiones)} misiones</p>
+    {/if}
+  </div>
+</div>
+
+<style>
+  header { position: relative; display: grid; place-items: center; padding: 24px 0 44px; }
+  h1 { font-size: 88px; line-height: 88px; font-weight: 700; color: #cfcfcf; letter-spacing: -2px; text-transform: uppercase;
+    text-shadow: 0 -2px 0 #f4f4f4, 0 4px 0 #8c8c8c, 0 8px 0 #6b6b6b, 0 12px 0 #4a4a4a, 0 16px 0 #2e2e2e, 4px 18px 0 #000, -4px 18px 0 #000, 0 22px 18px rgb(0 0 0 / .6); }
+  .frase { position: absolute; left: calc(50% + 330px); top: 92px; translate: -50% 0; color: var(--amarillo); text-shadow: 2px 2px 0 #3f3f00; rotate: -14deg; animation: late .9s ease-in-out 12 alternate; white-space: nowrap; }
+  @keyframes late { to { scale: 1.07; } }
+  .dos { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; align-items: stretch; }
+  .pasos { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; padding: 4px 0; }
+  .una { grid-template-columns: 1fr; }
+  .paso { display: flex; align-items: center; gap: 12px; padding: 4px; min-width: 0; }
+  .paso:hover { background: #ffffff70; }
+  .tx { min-width: 0; display: grid; }
+  .tx b, .tx i { font-weight: 400; font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tx i { color: var(--panel-suave); }
+  .marco { width: 52px; height: 52px; flex: none; display: grid; place-items: center; background: url('/mc/gui/advancements/task_frame_unobtained.png') 0 0 / 52px; image-rendering: pixelated; }
+  .paso:hover .marco { background-image: url('/mc/gui/advancements/task_frame_obtained.png'); }
+  .hundido { flex: none; }
+  .suave { color: var(--panel-suave); }
+  .cab { padding: 24px 0 8px; font-size: 24px; line-height: 32px; }
+  .temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+  .tema { position: relative; display: flex; align-items: center; gap: 16px; padding: 12px 16px; min-height: 96px; text-shadow: var(--sombra); outline: 2px solid #000; outline-offset: -2px;
+    background: linear-gradient(90deg, rgb(0 0 0 / .8), rgb(0 0 0 / .42)), var(--f) 0 0 / 64px; image-rendering: pixelated; box-shadow: inset 4px 4px 0 #ffffff38, inset -4px -4px 0 #00000070; }
+  .tema:hover, .tema:focus-visible { background: linear-gradient(90deg, rgb(0 0 0 / .62), rgb(0 0 0 / .12)), var(--f) 0 0 / 64px; outline-color: #fff; }
+  .tema:hover :global(img) { scale: 1.08; }
+  .tema span { display: grid; min-width: 0; }
+  .tema b { font-weight: 400; }
+  .tema i { font-style: normal; color: #c9c9c9; }
+  .tema:hover b { color: #ffffa0; }
+  .pie { padding-top: 20px; color: #8f8f8f; text-align: center; }
+  @media (max-width: 1060px) { .pasos { grid-template-columns: 1fr; } .paso:nth-child(n + 4) { display: none; } h1 { font-size: 72px; } }
+</style>

@@ -1,0 +1,48 @@
+[package]
+name = "guia-atm10"
+version = "0.1.0"
+description = "Guía de All the Mods 10 vinculada con la partida"
+edition = "2021"
+
+# La biblioteca lleva la lógica sin nada de Tauri: así las pruebas compilan y arrancan rápido.
+[lib]
+name = "guia_atm10"
+path = "src/lib.rs"
+
+[[bin]]
+name = "guia-atm10"
+path = "src/main.rs"
+test = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+notify = "9"
+percent-encoding = "2"
+rfd = "0.18"
+windows-registry = "0.6"
+# Las mismas versiones que usa Tauri, para pedirle al navegador que suelte memoria
+webview2-com = "0.39"
+windows-core = "0.62"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# SQLite va optimizado también al desarrollar, para que los tiempos medidos se parezcan a los reales
+[profile.dev.package.libsqlite3-sys]
+opt-level = 2
