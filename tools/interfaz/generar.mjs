@@ -145,15 +145,26 @@ console.log('sonidos', Object.keys(SONIDOS).length);
 // ---------- Fondos: un bloque por categoría ----------
 const FONDOS = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fondos.json'), 'utf8'));
 const jars = new Map(), lista = fs.readdirSync(MODS).filter((f) => f.endsWith('.jar'));
-for (const [nombre, { jar, textura }] of Object.entries(FONDOS)) {
+const leerTextura = (nombre, { jar, textura }) => {
   let z = juego;
-  if (jar) { const f = lista.find((x) => x.toLowerCase().startsWith(jar)); if (!f) { console.log('sin jar para', nombre); continue; } z = jars.get(f) ?? abrirZip(path.join(MODS, f)); jars.set(f, z); }
+  if (jar) { const f = lista.find((x) => x.toLowerCase().startsWith(jar)); if (!f) { console.log('sin jar para', nombre); return; } z = jars.get(f) ?? abrirZip(path.join(MODS, f)); jars.set(f, z); }
   const [ns, r] = textura.split(':'), leer = z.get(`assets/${ns}/textures/${r}.png`);
-  if (!leer) { console.log('sin textura', nombre, textura); continue; }
+  if (!leer) console.log('sin textura', nombre, textura);
+  return leer;
+};
+for (const [nombre, dato] of Object.entries(FONDOS)) {
+  const leer = leerTextura(nombre, dato);
+  if (!leer) continue;
   const img = sharp(leer()), md = await img.metadata();
   guardar(`fondos/${nombre}.png`, await img.extract({ left: 0, top: 0, width: md.width, height: md.width }).png().toBuffer());
 }
 console.log('fondos', fs.readdirSync(path.join(SALIDA, 'fondos')).length, 'de', Object.keys(FONDOS).length);
+
+// ---------- Bloques de las maquetas de los tutoriales ----------
+const BLOQUES = Object.entries(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'bloques.json'), 'utf8')));
+let puestos = 0;
+for (const [nombre, dato] of BLOQUES) { const leer = leerTextura(nombre, dato); if (leer) { guardar(`bloques/${nombre}.png`, leer()); puestos++; } }
+console.log('bloques', puestos, 'de', BLOQUES.length);
 
 // ---------- Recortes para marcos que se estiran ----------
 const libro = juego.get('assets/minecraft/textures/gui/book.png')();

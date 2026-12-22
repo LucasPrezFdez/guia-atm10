@@ -5,7 +5,7 @@ App de escritorio para consultar ATM10. Tauri 2 + Svelte 5 + SQLite. Todo en esp
 | Carpeta | Qué es |
 |---|---|
 | `src/`, `index.html` | Interfaz (Svelte) |
-| `tools/interfaz/` → `datos/mc/` | Letra, marcos, sonidos y fondos del juego |
+| `tools/interfaz/` → `datos/mc/` | Letra, marcos, sonidos, fondos y bloques (los de las maquetas) del juego |
 | `tools/iconos/` → `datos/iconos.db` | Imágenes de objetos y de mods |
 | `tools/datos/` → `datos/atm10.db` | Tutoriales, objetos, recetas y misiones |
 | `tools/mesas/` → `datos/mc/mesas/` | Pantallas de las máquinas, para ver las recetas |

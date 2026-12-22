@@ -39,7 +39,8 @@
     <section class="panel caja">
       <div class="mandos">
         <h1>{actual?.nombre ?? 'Encantamientos'}</h1>
-        {#if tutorialDe(GUIA)}<button class="boton" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: GUIA }); }}><Icono clave="i/minecraft:enchanting_table" tam={24} />Cómo encantar</button>{/if}
+        {#if tutorialDe(GUIA)}<button class="boton" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: GUIA }); }}><Icono clave="i/minecraft:enchanting_table" tam={24} />Cómo encantar</button>
+          <button class="boton" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: GUIA, seccion: 'montaje-final-recomendado-100-100-100' }); }}><Icono clave="i/apothic_enchanting:pearl_endshelf" tam={24} />Mesa al 100</button>{/if}
         <input class="campo" bind:value={q} placeholder="Filtrar" aria-label="Filtrar encantamientos" spellcheck="false" />
       </div>
       {#if !grupo && !q.trim()}

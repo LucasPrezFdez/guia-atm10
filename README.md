@@ -30,7 +30,7 @@ Cerrar la ventana no cierra el programa: se queda en la bandeja esperando. Para 
 
 **Ver el crafteo:** pon el ratón sobre cualquier objeto y pulsa Shift. Sale la mesa de crafteo, o la pantalla de la máquina del mod, con cada cosa en su casilla. Mantén la tecla para echar un vistazo, o dale un toque para dejarlo abierto y seguir con los ingredientes. La rueda del ratón pasa de una receta a otra.
 
-**Encantamientos:** desde el inicio. Elige qué quieres encantar (espada, pico, casco…) y pulsa los niveles de cada uno para ver cuánto da.
+**Encantamientos:** desde el inicio. Elige qué quieres encantar (espada, pico, casco…) y pulsa los niveles de cada uno para ver cuánto da. El botón **Mesa al 100** enseña en una maqueta dónde va cada estantería.
 
 **Cuando actualices ATM10**, entra en Ajustes y pulsa «Preparar otra vez».
 

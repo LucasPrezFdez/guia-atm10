@@ -1,0 +1,19 @@
+{
+  "suelo": { "textura": "minecraft:block/polished_deepslate" },
+  "mesa-arriba": { "textura": "minecraft:block/enchanting_table_top" },
+  "mesa-lado": { "textura": "minecraft:block/enchanting_table_side" },
+  "bookshelf": { "textura": "minecraft:block/bookshelf" },
+  "tablones": { "textura": "minecraft:block/oak_planks" },
+  "wither": { "textura": "minecraft:entity/skeleton/wither_skeleton" },
+  "base": { "jar": "apothicenchanting", "textura": "apothic_enchanting:blocks/base_shelf" },
+  "sculk-arriba": { "jar": "apothicenchanting", "textura": "apothic_enchanting:blocks/sculkshelf_top" },
+  "pearlescent": { "jar": "apothicenchanting", "textura": "apothic_enchanting:blocks/pearl_endshelf" },
+  "echoing": { "jar": "apothicenchanting", "textura": "apothic_enchanting:blocks/echoing_sculkshelf" },
+  "soul": { "jar": "apothicenchanting", "textura": "apothic_enchanting:blocks/soul_touched_sculkshelf" },
+  "draconic": { "jar": "apothicenchanting", "textura": "apothic_enchanting:blocks/draconic_endshelf" },
+  "geode": { "jar": "apothicenchanting", "textura": "apothic_enchanting:blocks/geode_shelf" },
+  "geode-lado": { "jar": "apothicenchanting", "textura": "apothic_enchanting:blocks/filtering_shelf/side" },
+  "treasure": { "jar": "apothicenchanting", "textura": "apothic_enchanting:blocks/treasure_shelf_side" },
+  "treasure-arriba": { "jar": "apothicenchanting", "textura": "apothic_enchanting:blocks/treasure_shelf_top" },
+  "heart": { "jar": "apothicenchanting", "textura": "apothic_enchanting:blocks/heart_seashelf" }
+}

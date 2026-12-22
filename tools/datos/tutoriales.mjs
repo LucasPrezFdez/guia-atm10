@@ -174,7 +174,8 @@ export function leerTutoriales(m, pesos, modsReales) {
           if (depth === 2) indice.push({ id, texto });
           return `<h${depth} id="${id}">${html}</h${depth}>\n`;
         },
-        image: ({ text }) => escapar(text || ''),
+        // Una imagen con el texto «lamina:<nombre>» es una maqueta que dibuja la propia app
+        image: ({ text }) => { const m = /^lamina:([a-z-]+)$/.exec(text || ''); return m ? `<span class="lamina" data-lamina="${m[1]}"></span>` : escapar(text || ''); },
         html: ({ text }) => escapar(text),
       },
     });

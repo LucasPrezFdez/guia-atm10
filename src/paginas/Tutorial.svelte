@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { mount, unmount, untrack } from 'svelte';
   import { api, icono } from '../lib/api';
   import { ajustes, datos, globo, ir, marcarVisto, nombre, pistaObjeto, tutorialDe } from '../lib/estado.svelte';
   import { fondoDe } from '../lib/fondos';
@@ -6,6 +7,7 @@
   import { suena } from '../lib/sonido';
   import type { TutorialCompleto } from '../lib/tipos';
   import BotonGuardar from '../componentes/BotonGuardar.svelte';
+  import Lamina from '../componentes/Lamina.svelte';
   import Icono from '../componentes/Icono.svelte';
   import Ranura from '../componentes/Ranura.svelte';
 
@@ -26,6 +28,8 @@
   // Cada objeto citado lleva su dibujo delante
   $effect(() => {
     if (!t || !hoja) return;
+    const h = hoja;
+    const laminas = untrack(() => [...h.querySelectorAll<HTMLElement>('[data-lamina]')].map((target) => mount(Lamina, { target, props: { cual: target.dataset.lamina! } })));
     for (const a of hoja.querySelectorAll<HTMLElement>('a.obj')) {
       const im = new Image();
       im.loading = 'lazy'; im.alt = ''; im.draggable = false;
@@ -45,7 +49,7 @@
     const p = pagina;
     marca();
     p.addEventListener('scroll', baja, { passive: true });
-    return () => { p.removeEventListener('scroll', baja); cancelAnimationFrame(pedido); };
+    return () => { p.removeEventListener('scroll', baja); cancelAnimationFrame(pedido); for (const x of laminas) unmount(x); };
   });
 
   const enlace = (e: Event) => (e.target as HTMLElement).closest<HTMLElement>('a.obj, a.tut');
@@ -145,6 +149,7 @@
   .texto :global(h2) { font-size: 24px; line-height: 32px; font-weight: 700; margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--papel-linea); scroll-margin-top: 20px; }
   .texto :global(h3) { font-weight: 700; margin: 20px 0 6px; color: #6b3f12; }
   .texto :global(p) { margin: 8px 0; }
+  .texto :global(.lamina) { display: block; }
   .texto :global(ul), .texto :global(ol) { margin: 8px 0; padding-left: 26px; }
   .texto :global(li) { margin: 4px 0; }
   .texto :global(li::marker) { color: #a3702f; }
