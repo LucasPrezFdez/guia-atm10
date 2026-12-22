@@ -2,7 +2,6 @@
   import { api } from '../lib/api';
   import { datos, enPartida, hechas, ir, juego, marcas, tutorialDe } from '../lib/estado.svelte';
   import { fondo, fondoDe } from '../lib/fondos';
-  import { ENCANTAMIENTOS } from '../lib/encantamientos';
   import { num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
   import type { Mision } from '../lib/tipos';
@@ -63,7 +62,7 @@
 
     <button class="tema libro" style:--f={fondo('cat-rituales')} onclick={() => { suena('pagina'); ir({ p: 'encantamientos' }); }}>
       <Icono clave="i/minecraft:enchanting_table" tam={64} />
-      <span><b>Encantamientos</b><i>Qué hace cada uno y cuánto da en cada nivel. {ENCANTAMIENTOS.length} explicados</i></span>
+      <span><b>Encantamientos</b><i>Elige espada, pico, casco… y mira qué puedes ponerle y cuánto da cada nivel</i></span>
       <span class="muestra">{#each ['diamond_sword', 'bow', 'diamond_pickaxe', 'diamond_chestplate', 'shield'] as o (o)}<Icono clave={'i/minecraft:' + o} tam={48} />{/each}</span>
     </button>
 

@@ -1,19 +1,66 @@
 // Qué hace cada encantamiento de ATM10 8.7. Los textos son propios; los niveles y los números salen de los
 // archivos de cada mod y del config de Apotheosis, que sube el máximo de casi todos.
 export type Medida = [que: string, valor: (n: number) => string];
-export type Encantamiento = { id: string; nombre: string; grupo: Grupo; icono: string; donde: string; max: number; normal: number; texto: string; medidas: Medida[]; top: boolean; choca: string };
-export type Grupo = 'armas' | 'distancia' | 'herramientas' | 'armadura' | 'escudo' | 'todo' | 'mods' | 'maldicion';
+export type Encantamiento = { id: string; nombre: string; icono: string; donde: string; max: number; normal: number; texto: string; medidas: Medida[]; top: boolean; malo: boolean; choca: string; sirve: Objeto[] };
+type Tipo = 'armas' | 'distancia' | 'herramientas' | 'armadura' | 'escudo' | 'todo' | 'mods' | 'maldicion';
 
+export const OBJETOS = [
+  { id: 'sword', nombre: 'Espada', icono: 'i/minecraft:diamond_sword' },
+  { id: 'axe', nombre: 'Hacha', icono: 'i/minecraft:diamond_axe' },
+  { id: 'pickaxe', nombre: 'Pico', icono: 'i/minecraft:diamond_pickaxe' },
+  { id: 'shovel', nombre: 'Pala', icono: 'i/minecraft:diamond_shovel' },
+  { id: 'hoe', nombre: 'Azada', icono: 'i/minecraft:diamond_hoe' },
+  { id: 'helmet', nombre: 'Casco', icono: 'i/minecraft:diamond_helmet' },
+  { id: 'chestplate', nombre: 'Pechera', icono: 'i/minecraft:diamond_chestplate' },
+  { id: 'leggings', nombre: 'Pantalones', icono: 'i/minecraft:diamond_leggings' },
+  { id: 'boots', nombre: 'Botas', icono: 'i/minecraft:diamond_boots' },
+  { id: 'shield', nombre: 'Escudo', icono: 'i/minecraft:shield' },
+  { id: 'bow', nombre: 'Arco', icono: 'i/minecraft:bow' },
+  { id: 'crossbow', nombre: 'Ballesta', icono: 'i/minecraft:crossbow' },
+  { id: 'trident', nombre: 'Tridente', icono: 'i/minecraft:trident' },
+  { id: 'mace', nombre: 'Maza', icono: 'i/minecraft:mace' },
+  { id: 'shears', nombre: 'Tijeras', icono: 'i/minecraft:shears' },
+  { id: 'fishing_rod', nombre: 'Caña de pescar', icono: 'i/minecraft:fishing_rod' },
+] as const;
+export type Objeto = (typeof OBJETOS)[number]['id'];
+export type Grupo = Objeto | 'mods' | 'maldicion';
 export const GRUPOS: { id: Grupo; nombre: string; icono: string }[] = [
-  { id: 'armas', nombre: 'Espadas y otras armas', icono: 'i/minecraft:diamond_sword' },
-  { id: 'distancia', nombre: 'Arco, ballesta y tridente', icono: 'i/minecraft:bow' },
-  { id: 'herramientas', nombre: 'Herramientas', icono: 'i/minecraft:diamond_pickaxe' },
-  { id: 'armadura', nombre: 'Armadura', icono: 'i/minecraft:diamond_chestplate' },
-  { id: 'escudo', nombre: 'Escudo', icono: 'i/minecraft:shield' },
-  { id: 'todo', nombre: 'Casi cualquier objeto', icono: 'i/minecraft:anvil' },
-  { id: 'mods', nombre: 'Objetos propios de un mod', icono: 'i/minecraft:chest' },
-  { id: 'maldicion', nombre: 'Maldiciones y pegas', icono: 'i/minecraft:wither_skeleton_skull' },
+  ...OBJETOS,
+  { id: 'mods', nombre: 'Objetos de mods', icono: 'i/create:potato_cannon' },
+  { id: 'maldicion', nombre: 'Maldiciones', icono: 'i/minecraft:wither_skeleton_skull' },
 ];
+export const deGrupo = (g: Grupo) => ENCANTAMIENTOS.filter((x) => (g === 'maldicion' ? x.malo : g === 'mods' ? !x.sirve.length : x.sirve.includes(g)));
+
+// A qué se le puede poner cada uno, según las etiquetas de objetos del juego y de todos los mods (* = a todo)
+const SIRVE: [objetos: string, ids: string][] = [
+  ['helmet', 'aqua_affinity respiration ad_astra_giselle_addon:space_breathing tombstone:spectral_conjurer'],
+  ['sword axe mace', 'bane_of_arthropods smite deeperdarker:catalysis deeperdarker:sculk_smite dungeons_arise:discharge dungeons_arise:ensnaring dungeons_arise:lolths_curse evilcraft:life_stealing minecolonies:raider_damage_enchant occultism:fracture_soul'],
+  ['helmet chestplate leggings boots', 'binding_curse blast_protection fire_protection projectile_protection protection thorns ars_additions:spellweave ars_elemental:curse_mana ars_nouveau:mana_boost ars_nouveau:mana_regen dungeons_arise:purification eternal_starlight:poisoning tombstone:blessing twilightforest:chill_aura twilightforest:fire_react'],
+  ['mace', 'breach density wind_burst'],
+  ['trident', 'channeling impaling loyalty riptide the_bumblezone:potent_poison'],
+  ['boots', 'depth_strider feather_falling frost_walker soul_speed ad_astra_giselle_addon:gravity_normalizing apothic_enchanting:stable_footing tombstone:spectral_bite'],
+  ['axe pickaxe shovel hoe shears', 'efficiency'],
+  ['sword mace', 'fire_aspect'],
+  ['bow', 'flame infinity power punch apothic_enchanting:endless_quiver evilcraft:poison_tip'],
+  ['axe pickaxe shovel hoe', 'fortune silk_touch astralsorcery:scorching_heat'],
+  ['sword', 'knockback looting sweeping_edge forbidden_arcanus:soul_looting reliquary:severing'],
+  ['fishing_rod', 'luck_of_the_sea lure'],
+  ['*', 'mending unbreaking vanishing_curse apothic_enchanting:life_mending ars_elemental:soulbound ars_nouveau:reactive evilcraft:breaking evilcraft:unusing evilcraft:vengeance tombstone:soulbound'],
+  ['crossbow', 'multishot piercing quick_charge apothic_enchanting:crescendo_of_bolts dungeons_arise:voltaic_shot'],
+  ['sword axe', 'sharpness apothic_enchanting:knowledge_of_the_ages apothic_enchanting:scavenger apothic_spawners:capturing draconicevolution:reaper eternal_starlight:fearless'],
+  ['leggings', 'swift_sneak'],
+  ['chestplate', 'ad_astra_giselle_addon:acid_rain_proof ad_astra_giselle_addon:space_fire_proof apothic_enchanting:berserkers_fury apothic_enchanting:icy_thorns tombstone:curse_of_bones'],
+  ['pickaxe', 'quarryplus:quarry_pickaxe apothic_enchanting:boon_of_the_earth'],
+  ['axe', 'apothic_enchanting:chainsaw'],
+  ['shears', 'apothic_enchanting:chromatic apothic_enchanting:growth_serum apothic_enchanting:worker_exploitation'],
+  ['hoe', 'apothic_enchanting:natures_blessing apothic_enchanting:tempting'],
+  ['chestplate leggings', 'apothic_enchanting:rebounding'],
+  ['shield', 'apothic_enchanting:reflective_defenses apothic_enchanting:shield_bash ars_elemental:mirror_shield'],
+  ['hoe shears', 'botanypots:idle_hands'],
+  ['sword shears', 'the_bumblezone:comb_cutter'],
+  ['sword axe mace bow crossbow trident', 'tombstone:decrepitude tombstone:frostbite tombstone:incurable_wounds tombstone:magic_siphon tombstone:plague_bringer tombstone:ruthless_strike tombstone:sanctified'],
+];
+const sirveA = new Map(SIRVE.flatMap(([o, ids]) => ids.split(' ').map((id) => [id.includes(':') ? id : 'minecraft:' + id, (o === '*' ? OBJETOS.map((x) => x.id) : o.split(' ')) as Objeto[]] as const)));
 
 const ROMANOS: [number, string][] = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
 export function romano(n: number) { let r = ''; for (const [v, s] of ROMANOS) while (n >= v) { r += s; n -= v; } return r; }
@@ -24,17 +71,18 @@ const v = (base: number, paso: number, fin = '', antes = '', tope = Infinity, su
 const pct = (x: number, antes = '', tope = Infinity) => v(x, x, ' %', antes, tope);
 const seg = (base: number, paso = base) => v(base, paso, ' s');
 
-const DONDE: Record<string, [Grupo, string, string]> = {
+const DONDE: Record<string, [Tipo, string, string]> = {
   arma: ['armas', 'diamond_sword', 'Espada y hacha'], espada: ['armas', 'diamond_sword', 'Espada'], maza: ['armas', 'mace', 'Maza'], todas: ['armas', 'netherite_sword', 'Cualquier arma'],
   arco: ['distancia', 'bow', 'Arco'], ballesta: ['distancia', 'crossbow', 'Ballesta'], tridente: ['distancia', 'trident', 'Tridente'],
   util: ['herramientas', 'diamond_pickaxe', 'Pico, hacha, pala y azada'], pico: ['herramientas', 'diamond_pickaxe', 'Pico'], hacha: ['herramientas', 'diamond_axe', 'Hacha'], azada: ['herramientas', 'diamond_hoe', 'Azada'], tijeras: ['herramientas', 'shears', 'Tijeras'], cana: ['herramientas', 'fishing_rod', 'Caña de pescar'],
   armadura: ['armadura', 'diamond_chestplate', 'Las 4 piezas'], casco: ['armadura', 'diamond_helmet', 'Casco'], pechera: ['armadura', 'diamond_chestplate', 'Pechera'], pantalon: ['armadura', 'diamond_leggings', 'Pantalones'], botas: ['armadura', 'diamond_boots', 'Botas'],
   escudo: ['escudo', 'shield', 'Escudo'], todo: ['todo', 'anvil', 'Todo lo que se gasta'],
 };
-type Extra = { top?: 1; choca?: string; grupo?: Grupo; icono?: string; donde?: string };
+type Extra = { top?: 1; choca?: string; grupo?: Tipo; icono?: string; donde?: string };
 const e = (id: string, nombre: string, sitio: string, max: number, normal: number, texto: string, medidas: Medida[] = [], x: Extra = {}): Encantamiento => {
-  const [grupo, icono, donde] = DONDE[sitio] ?? ['mods', 'enchanted_book', sitio];
-  return { id: id.includes(':') ? id : 'minecraft:' + id, nombre, grupo: x.grupo ?? grupo, icono: 'i/' + (x.icono ?? 'minecraft:' + icono), donde: x.donde ?? donde, max, normal, texto, medidas, top: !!x.top, choca: x.choca ?? '' };
+  const [, icono, donde] = DONDE[sitio] ?? ['mods', 'enchanted_book', sitio];
+  const clave = id.includes(':') ? id : 'minecraft:' + id;
+  return { id: clave, nombre, malo: x.grupo === 'maldicion', sirve: sirveA.get(clave) ?? [], icono: 'i/' + (x.icono ?? 'minecraft:' + icono), donde: x.donde ?? donde, max, normal, texto, medidas, top: !!x.top, choca: x.choca ?? '' };
 };
 const DANO = 'los otros de daño extra (Smite, Bane of Arthropods…)';
 const MALO: Extra = { grupo: 'maldicion' };
@@ -147,12 +195,12 @@ export const ENCANTAMIENTOS: Encantamiento[] = [
   // ---------- Casi cualquier objeto ----------
   e('mending', 'Mending', 'todo', 1, 1, 'La experiencia que coges repara el objeto: 2 de durabilidad por punto. Solo sale en la mesa con la Deepshelf of Arcane Treasures.', [], { top: 1, choca: 'Infinity y Life-Mending' }),
   e('unbreaking', 'Unbreaking', 'todo', 8, 3, 'Se gasta mucho más despacio.', [['Las herramientas duran', v(2, 1, '', '×')], ['La armadura dura', (n) => '×' + cifra(1 / (1 - 2 * n / (5 + 5 * n)))]], { top: 1 }),
-  e('tombstone:soulbound', 'Tombstone Soulbound', 'todo', 1, 1, 'No pierdes el objeto al morir.', [], { top: 1, choca: 'Curse of Vanishing' }),
+  e('tombstone:soulbound', 'Tombstone Soulbound', 'todo', 1, 1, 'No pierdes el objeto al morir. Es el de Corail Tombstone.', [], { top: 1, choca: 'Curse of Vanishing' }),
   e('evilcraft:unusing', 'Unusing', 'todo', 1, 1, 'Cuando le queda 1 de durabilidad deja de funcionar, así no se rompe.'),
   e('ars_nouveau:reactive', 'Reactive', 'todo', 8, 4, 'Lanza el hechizo de Ars Nouveau que le grabes, al usar el objeto o al recibir daño.', [['Probabilidad', pct(25, '', 100)]], { donde: 'Cualquier objeto' }),
 
   // ---------- Objetos propios de un mod ----------
-  e('ars_elemental:soulbound', 'Soulbound', 'Objetos de Ars Elemental', 1, 1, 'No pierdes el objeto al morir.', [], { icono: 'ars_nouveau:novice_spell_book' }),
+  e('ars_elemental:soulbound', 'Soulbound', 'todo', 1, 1, 'No pierdes el objeto al morir. Es el de Ars Elemental.', [], { top: 1 }),
   e('create:capacity', 'Capacity', 'Backtank (Create)', 6, 3, 'El tanque de aire comprimido guarda más aire.', [], { icono: 'create:copper_backtank' }),
   e('create:potato_recovery', 'Potato Recovery', 'Potato Cannon (Create)', 6, 3, 'A veces el disparo no gasta la patata.', [], { icono: 'create:potato_cannon' }),
   e('deeperdarker:reverberation', 'Reverberation', 'Sonorous Staff', 8, 3, 'El rayo sónico llega más lejos.', [], { icono: 'deeperdarker:sonorous_staff' }),
@@ -200,7 +248,7 @@ export const ENCANTAMIENTOS: Encantamiento[] = [
 ];
 
 const plano = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-const indice = ENCANTAMIENTOS.map((x) => ({ x, nombre: plano(x.nombre), todo: plano([x.nombre, x.donde, x.texto].join(' ')) }));
+const indice = ENCANTAMIENTOS.map((x) => ({ x, nombre: plano(x.nombre), todo: plano([x.nombre, x.donde, x.texto, ...(x.sirve.length < OBJETOS.length ? OBJETOS.filter((o) => x.sirve.includes(o.id)).map((o) => o.nombre) : [])].join(' ')) }));
 export function buscarEncantamientos(q: string, soloNombre = false) {
   const t = plano(q.trim()).split(/\s+/);
   return indice.filter((f) => t.every((p) => (soloNombre ? f.nombre : f.todo).includes(p))).map((f) => f.x);
