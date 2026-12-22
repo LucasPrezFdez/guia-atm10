@@ -2,6 +2,7 @@
   import { api } from '../lib/api';
   import { datos, enPartida, hechas, ir, juego, marcas, tutorialDe } from '../lib/estado.svelte';
   import { fondo, fondoDe } from '../lib/fondos';
+  import { ENCANTAMIENTOS } from '../lib/encantamientos';
   import { num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
   import type { Mision } from '../lib/tipos';
@@ -60,6 +61,12 @@
       </section>
     </div>
 
+    <button class="tema libro" style:--f={fondo('cat-rituales')} onclick={() => { suena('pagina'); ir({ p: 'encantamientos' }); }}>
+      <Icono clave="i/minecraft:enchanting_table" tam={64} />
+      <span><b>Encantamientos</b><i>Qué hace cada uno y cuánto da en cada nivel. {ENCANTAMIENTOS.length} explicados</i></span>
+      <span class="muestra">{#each ['diamond_sword', 'bow', 'diamond_pickaxe', 'diamond_chestplate', 'shield'] as o (o)}<Icono clave={'i/minecraft:' + o} tam={48} />{/each}</span>
+    </button>
+
     <h2 class="sombra cab">Elige un tema</h2>
     <div class="temas">
       {#each datos.categorias as c, i (c.id)}
@@ -103,6 +110,9 @@
   .tema b { font-weight: 400; }
   .tema i { font-style: normal; color: #c9c9c9; }
   .tema:hover b { color: #ffffa0; }
+  .libro { width: 100%; margin-top: 12px; box-shadow: inset 4px 4px 0 #c77dff90, inset -4px -4px 0 #3c0a5cc0; }
+  .libro b { font-size: 24px; line-height: 32px; color: #e3b3ff; }
+  .tema .muestra { display: flex; gap: 12px; margin-left: auto; }
   .pie { padding-top: 20px; color: #8f8f8f; text-align: center; }
-  @media (max-width: 1060px) { .pasos { grid-template-columns: 1fr; } .paso:nth-child(n + 4) { display: none; } h1 { font-size: 72px; } }
+  @media (max-width: 1060px) { .tema .muestra { display: none; } .pasos { grid-template-columns: 1fr; } .paso:nth-child(n + 4) { display: none; } h1 { font-size: 72px; } }
 </style>

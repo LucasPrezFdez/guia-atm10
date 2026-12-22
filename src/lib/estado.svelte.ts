@@ -1,4 +1,5 @@
 import { api } from './api';
+import type { Grupo } from './encantamientos';
 import type { Mod, Capitulo, Categoria, Conexion, Partida, Resumen, Tutorial } from './tipos';
 
 // ---------- Guardado entre sesiones: al cerrar, la ventana se destruye ----------
@@ -17,6 +18,7 @@ export type Ruta =
   | { p: 'recetas'; id?: string; rol?: 0 | 1 }
   | { p: 'misiones'; capitulo?: string; mision?: string }
   | { p: 'estrella' }
+  | { p: 'encantamientos'; grupo?: Grupo; busca?: string }
   | { p: 'jugador' }
   | { p: 'ajustes' };
 

@@ -1,6 +1,6 @@
 # Guía ATM10
 
-Programa de Windows para consultar All the Mods 10 con aspecto de Minecraft: 225 tutoriales en español, todas las recetas, las misiones y el árbol de la ATM Star. Se conecta con tu partida, también en servidores.
+Programa de Windows para consultar All the Mods 10 con aspecto de Minecraft: 225 tutoriales en español, qué hace cada encantamiento, todas las recetas, las misiones y el árbol de la ATM Star. Se conecta con tu partida, también en servidores.
 
 ## [⬇ Descargar el instalador](https://github.com/LucasPrezFdez/guia-atm10/releases/latest/download/Guia-ATM10-Instalador.exe)
 
@@ -29,6 +29,8 @@ Cerrar la ventana no cierra el programa: se queda en la bandeja esperando. Para 
 **Guardados:** pulsa la estrella de los mods que te interesen. No hay límite. El cofre de abajo a la izquierda los enseña todos, y ahí eliges cuáles van en las teclas 7 y 8 de la barra.
 
 **Ver el crafteo:** pon el ratón sobre cualquier objeto y pulsa Shift. Sale la mesa de crafteo, o la pantalla de la máquina del mod, con cada cosa en su casilla. Mantén la tecla para echar un vistazo, o dale un toque para dejarlo abierto y seguir con los ingredientes. La rueda del ratón pasa de una receta a otra.
+
+**Encantamientos:** desde el inicio. Elige para qué objeto lo quieres y pulsa los niveles de cada uno para ver cuánto da.
 
 **Cuando actualices ATM10**, entra en Ajustes y pulsa «Preparar otra vez».
 
