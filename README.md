@@ -1,6 +1,6 @@
 # Guía ATM10
 
-Programa de Windows para consultar All the Mods 10 con aspecto de Minecraft: 225 tutoriales en español, qué hace cada encantamiento, todas las recetas, las misiones y el árbol de la ATM Star. Se conecta con tu partida, también en servidores.
+Programa de Windows para consultar All the Mods 10 con aspecto de Minecraft: 227 tutoriales en español, qué hace cada encantamiento, todas las recetas, las misiones y el árbol de la ATM Star. Se conecta con tu partida, también en servidores.
 
 ## [⬇ Descargar el instalador](https://github.com/LucasPrezFdez/guia-atm10/releases/latest/download/Guia-ATM10-Instalador.exe)
 
