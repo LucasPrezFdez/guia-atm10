@@ -1,6 +1,6 @@
 <script lang="ts">
   import { api } from '../lib/api';
-  import { ajustarRuta, datos, enPartida, ir, juego, pistaObjeto, tengo, tutorialDe } from '../lib/estado.svelte';
+  import { ajustarRuta, enPartida, ir, juego, legible, pistaObjeto, recordar, tengo, tutorialDe } from '../lib/estado.svelte';
   import { fondo } from '../lib/fondos';
   import { alVer, ayuda, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
@@ -16,29 +16,34 @@
   let recetas = $state.raw<TReceta[]>([]);
   let total = $state(0);
   let cargando = $state(false);
+  let fallo = $state(false), desconocido = $state(false), intento = $state(0);
   let panel = $state<HTMLElement>();
   let turno = 0;
   $effect(() => {
     const x = id, r = rol, mio = ++turno;
-    recetas = []; total = 0; cargando = true;
+    intento;
+    recetas = []; total = 0; cargando = true; fallo = desconocido = false;
     if (!x) { obj = null; cargando = false; return; }
-    api.objeto(x).then((o) => { if (mio === turno) obj = o; }).catch(() => {});
-    api.recetas(x, r, 0, TANDA).then((d) => { if (mio !== turno) return; recetas = d.filas; total = d.total; cargando = false; panel?.scrollTo(0, 0); }).catch(() => { if (mio === turno) cargando = false; });
+    api.objeto(x).then((o) => { if (mio === turno) { obj = o; desconocido = !o; } }).catch(() => { if (mio === turno) { obj = null; fallo = true; } });
+    api.recetas(x, r, 0, TANDA).then((d) => { if (mio !== turno) return; recetas = d.filas; total = d.total; cargando = false; panel?.scrollTo(0, 0); }).catch(() => { if (mio === turno) { cargando = false; fallo = true; } });
   });
   async function mas() {
-    if (!id || cargando || recetas.length >= total) return;
+    if (!id || recetas.length >= total) return false;
+    if (cargando) return true;
     cargando = true;
     const mio = turno;
     const d = await api.recetas(id, rol, recetas.length, TANDA).catch(() => null);
-    if (mio !== turno) return;
+    if (mio !== turno) return true;
     if (d) recetas = [...recetas, ...d.filas];
     cargando = false;
+    return !!d?.filas.length;
   }
   const tutorial = $derived(tutorialDe(obj?.tutorial ?? ''));
 
   // ---------- Lista de objetos, a la derecha como en JEI ----------
   const PAG = 240;
-  let q = $state('');
+  const antes: string | undefined = recordar((): string => q);
+  let q = $state(antes ?? '');
   let objetos = $state.raw<Objeto[]>([]);
   let cuantos = $state(0);
   let turnoLista = 0, pidiendo = false;
@@ -55,21 +60,28 @@
     return () => clearTimeout(espera);
   });
   async function masObjetos() {
-    if (pidiendo || objetos.length >= cuantos) return;
+    if (objetos.length >= cuantos) return false;
+    if (pidiendo) return true;
     pidiendo = true;
     const mio = turnoLista, t = q.trim(), m = t.match(/^@(\S+)\s*(.*)$/);
     const d = await api.objetos({ q: (m ? m[2] : t) || undefined, modId: m?.[1], desde: objetos.length, cuantos: PAG }).catch(() => null);
     pidiendo = false;
-    if (d && mio === turnoLista) objetos = [...objetos, ...d.filas];
+    if (mio !== turnoLista) return true;
+    if (d) objetos = [...objetos, ...d.filas];
+    return !!d?.filas.length;
   }
   const abre = (x: string, r: 0 | 1) => { suena('clic'); ir({ p: 'recetas', id: x, rol: r }); };
   const encima = $derived([...new Map((juego.partida?.inventario ?? []).map((o) => [o.id, o])).values()]);
 </script>
 
+{#snippet nose()}
+  <div class="panel vacio" role="alert"><p>No he podido leer las recetas.</p><button class="boton" onclick={() => { suena('clic'); intento++; }}>Reintentar</button></div>
+{/snippet}
+
 <div class="pagina sin">
   <div class="fondo" style:background-image={fondo('piedra')}></div>
   <div class="cuerpo">
-    <section class="visor" bind:this={panel}>
+    <section class="visor" data-sitio bind:this={panel}>
       {#if id && obj}
         <header class="panel">
           <div class="hundido" data-obj={id}><Icono clave={'i/' + id} tam={64} /></div>
@@ -89,12 +101,21 @@
           {#each recetas as r (r.id)}<Receta {r} />{/each}
         </div>
         {#if recetas.length < total}<div class="fin" use:alVer={mas}></div>{/if}
-        {#if !total && !cargando}
+        {#if fallo}
+          {@render nose()}
+        {:else if !total && !cargando}
           <div class="panel vacio">
             <p>{rol === 0 ? 'No se fabrica.' : 'No se usa en ninguna receta.'}</p>
-            <p class="suave">{rol === 0 ? 'Suele salir de un cofre, de un bicho, de picar un bloque o de una misión.' : 'Es un producto final o se usa de otra forma.'}{#if tutorial} Mira el tutorial para saberlo.{/if}</p>
+            <p class="suave">{rol === 0 ? 'Suele salir de un cofre, de un bicho, de picar un bloque o de una misión.' : 'Es un producto final o se usa de otra forma.'}{#if tutorial}{' '}Mira el tutorial para saberlo.{/if}</p>
           </div>
         {/if}
+      {:else if id && fallo}
+        {@render nose()}
+      {:else if id && desconocido}
+        <div class="panel hola">
+          <div class="hundido"><Icono clave={'i/' + id} tam={64} /></div>
+          <div><h1>{legible(id)}</h1><p class="suave">No está en los datos de la guía. Si has actualizado ATM10, entra en Ajustes y pulsa «Preparar otra vez».</p><button class="boton" onclick={() => { suena('clic'); ir({ p: 'ajustes' }); }}>Abrir Ajustes</button></div>
+        </div>
       {:else if !id}
         <div class="panel hola">
           <div class="hundido"><Icono clave="i/minecraft:crafting_table" tam={64} /></div>
@@ -115,18 +136,18 @@
     </section>
 
     <aside>
-      <div class="rej" role="list">
+      <div class="pie">
+        <input class="campo" bind:value={q} placeholder="Buscar, o @mod" aria-label="Buscar objeto" spellcheck="false" />
+        <span class="sombra">{num(cuantos)} objetos</span>
+      </div>
+      <div class="rej" role="list" data-sitio>
         {#each objetos as o (o.id)}
           <button class="obj" class:sel={o.id === id} data-obj={o.id} aria-label={o.nombre} onclick={() => abre(o.id, 0)} oncontextmenu={(e) => { e.preventDefault(); abre(o.id, 1); }} use:ayuda={() => ({ titulo: o.nombre, mod: o.mod, pista: pistaObjeto() })}>
             <Icono clave={'i/' + o.id} tam={32} />
           </button>
         {/each}
         {#if objetos.length < cuantos}<div class="fin" use:alVer={masObjetos}></div>{/if}
-        {#if !objetos.length && q.trim()}<p class="nada">Ningún objeto se llama así. Escribe el nombre en inglés.</p>{/if}
-      </div>
-      <div class="pie">
-        <input class="campo" bind:value={q} placeholder="Buscar, o @mod" aria-label="Buscar objeto" spellcheck="false" />
-        <span class="sombra">{num(cuantos)} objetos</span>
+        {#if !objetos.length && q.trim()}<p class="nada">Ningún objeto se llama así. Prueba con el nombre en inglés.</p>{/if}
       </div>
     </aside>
   </div>
@@ -156,7 +177,10 @@
   .obj { display: grid; place-items: center; padding: 4px; }
   .obj:hover, .obj:focus-visible { background: rgb(255 255 255 / .3); outline: 0; }
   .sel { box-shadow: inset 0 0 0 2px #fff; }
-  .pie { display: flex; align-items: center; gap: 12px; padding: 8px 14px 0 0; }
+  .pie { display: flex; align-items: center; gap: 12px; padding: 0 14px 8px 0; }
+  .pie .campo { flex: 1; min-width: 0; }
   .pie span { white-space: nowrap; color: var(--gris); }
+  .vacio .boton, .hola .boton { margin-top: 8px; }
+  @media (max-width: 1160px) { .pie { display: block; } .pie span { display: block; padding-top: 4px; } }
   .nada { grid-column: 1 / -1; color: var(--gris); padding: 16px; }
 </style>

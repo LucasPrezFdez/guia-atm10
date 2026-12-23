@@ -24,11 +24,16 @@
   let MISIONES_POR_TICK = 200
   // Andar no cuenta como cambio hasta alejarse tanto; el latido pone al día el resto.
   let BLOQUES_DE_CAMBIO = 5
+  let ANDANDO_MS = 5000
   let FALLOS_MAXIMOS = 3
+  // Si no se puede escribir (un antivirus, una copia de seguridad), se prueba cada 4 s y, si sigue igual,
+  // cada 30. La app da la partida por cerrada a los 15 s sin noticias.
+  let REINTENTO_MS = 4000
+  let REINTENTO_LARGO_MS = 30000
 
   // ---------------------------------------------------------------- Protección
   // Cada parte falla por su cuenta: al tercer fallo seguido se apaga hasta salir del mundo,
-  // y solo se avisa en el registro la primera vez.
+  // y solo se avisa en el registro la primera vez. La escritura no se apaga nunca: espera y reintenta.
 
   function crearParte(nombre) {
     return { nombre: nombre, fallos: 0, apagada: false, avisada: false }
@@ -90,7 +95,10 @@
   let dentro = false
   let ticks = 0
   let cambiado = false
+  let movido = false
   let ultimaEscritura = 0
+  let fallosAlEscribir = 0
+  let esperarHasta = 0
   let mundo = null
   let quien = null
   let datos = null
@@ -148,7 +156,8 @@
     }
     let firma = ''
     for (let campo in datos) if (campo !== 'pos') firma += datos[campo] + '|'
-    if (firma === firmaDatos && !seHaMovido()) return
+    movido = seHaMovido()
+    if (firma === firmaDatos) return
     firmaDatos = firma
     cambiado = true
   }
@@ -341,16 +350,36 @@
   // ---------------------------------------------------------------- Escritura
 
   function escribir(ahora, jugando) {
-    // Se apunta antes de escribir: si el disco falla, se vuelve a probar en el siguiente latido.
-    ultimaEscritura = ahora
-    posEscrita = datos.pos
-    cambiado = false
     let estado = { v: 1, t: ahora, jugando: jugando, jugador: quien, mundo: mundo }
     for (let campo in datos) estado[campo] = datos[campo]
     estado.inventario = inventario
-    estado.misiones = misiones || { hechas: [], total: 0 }
+    // Hasta que el servidor las manda no se sabe cuáles hay hechas: «null», no una lista vacía.
+    estado.misiones = misiones
     if (pedido) estado.pedido = pedido
     JsonIO.write(RUTA, estado)
+    // Solo si ha salido bien: lo que no se haya podido apuntar sigue pendiente.
+    ultimaEscritura = ahora
+    posEscrita = datos.pos
+    cambiado = false
+    movido = false
+  }
+
+  // Un pedido o una misión recién completada (yaMismo) prueban aunque toque esperar.
+  function guardar(ahora, yaMismo) {
+    if (ahora < esperarHasta && !yaMismo) return
+    let quieto = ahora - ultimaEscritura
+    if (!cambiado && quieto < LATIDO_MS && !(movido && quieto >= ANDANDO_MS)) return
+    let intento = LISTO.thenRun(() => escribir(ahora, true))
+    if (!intento.isCompletedExceptionally()) {
+      fallosAlEscribir = 0
+      esperarHasta = 0
+      return
+    }
+    fallosAlEscribir++
+    esperarHasta = ahora + (fallosAlEscribir < FALLOS_MAXIMOS ? REINTENTO_MS : REINTENTO_LARGO_MS)
+    if (fallosAlEscribir < FALLOS_MAXIMOS || partes.archivo.avisada) return
+    partes.archivo.avisada = true
+    console.warn('Guía ATM10: no se puede escribir ' + partes.archivo.nombre + '; se sigue probando. ' + intento.exceptionNow())
   }
 
   // ---------------------------------------------------------------- Ciclo
@@ -359,6 +388,9 @@
     dentro = true
     ticks = 0
     ultimaEscritura = 0
+    fallosAlEscribir = 0
+    esperarHasta = 0
+    movido = false
     mundo = null
     quien = null
     datos = null
@@ -375,7 +407,7 @@
   }
 
   function ciclo(mc, jugador) {
-    if (partes.archivo.apagada || !jugador || !mc.level) return
+    if (!jugador || !mc.level) return
     if (!dentro) entrar()
 
     let ahora = Date.now()
@@ -397,7 +429,7 @@
     if (!repaso && (repasoPendiente || ahora - ultimoRepaso >= MISIONES_MS)) {
       intentar(partes.misiones, () => empezarRepaso(ahora))
     }
-    if (datos && (cambiado || latido)) intentar(partes.archivo, () => escribir(ahora, true))
+    if (datos) guardar(ahora, yaMismo)
   }
 
   function salir() {

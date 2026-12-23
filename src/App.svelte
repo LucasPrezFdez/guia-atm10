@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api } from './lib/api';
-  import { avisar, cargarDatos, datos, ir, juego, nav, volver } from './lib/estado.svelte';
+  import { ajustarRuta, avisar, cargarDatos, datos, ir, juego, nav, volver } from './lib/estado.svelte';
   import { suena } from './lib/sonido';
   import type { Partida, Preparacion } from './lib/tipos';
   import BarraTitulo from './componentes/BarraTitulo.svelte';
@@ -18,6 +18,7 @@
   import Misiones from './paginas/Misiones.svelte';
   import Encantamientos from './paginas/Encantamientos.svelte';
   import Estrella from './paginas/Estrella.svelte';
+  import Ruta from './paginas/Ruta.svelte';
   import Jugador from './paginas/Jugador.svelte';
   import Ajustes from './paginas/Ajustes.svelte';
   import Preparar from './paginas/Preparar.svelte';
@@ -35,7 +36,8 @@
       suena('nivel');
       return;
     }
-    if (!p?.jugando || !antes?.misiones || !p.misiones || antes.jugador.uuid !== p.jugador.uuid) return;
+    // Al entrar, el juego manda 0 misiones hasta que llegan las del servidor: esas no son nuevas
+    if (!p?.jugando || !antes?.misiones?.total || !p.misiones || antes.jugador.uuid !== p.jugador.uuid) return;
     const ya = new Set(antes.misiones.hechas);
     const nuevas = p.misiones.hechas.filter((id) => !ya.has(id));
     if (!nuevas.length) return;
@@ -44,17 +46,17 @@
       const m = await api.mision(id).catch(() => null);
       if (m) avisar({ titulo: '¡Misión completada!', texto: m.titulo, icono: m.icono });
     }
-    if (nuevas.length > 2) avisar({ titulo: '¡Más misiones!', texto: `Y otras ${nuevas.length - 2} a la vez`, icono: 'i/ftbquests:book' });
+    if (nuevas.length > 2) avisar({ titulo: '¡Más misiones!', texto: nuevas.length === 3 ? 'Y otra a la vez' : `Y otras ${nuevas.length - 2} a la vez`, icono: 'i/ftbquests:book' });
   }
 
   let parar: (() => void) | undefined;
   function empezar() {
     if (parar) return;
     cargarDatos();
-    api.conexion().then((c) => (juego.conexion = c)).catch(() => {});
+    api.conexion().then((c) => { juego.conexion = c; }).catch(() => {});
     api.partida().then((p) => { juego.partida ??= p; }).catch(() => {});
-    api.siempreEncima().then((x) => (juego.encima = x)).catch(() => {});
-    const bajas = [api.alCambiarPartida(llegaPartida), api.alCambiarEncima((x) => (juego.encima = x)), api.alAbrir((id) => { ir({ p: 'recetas', id, rol: 0 }); suena('pagina'); })];
+    api.siempreEncima().then((x) => { juego.encima = x; }).catch(() => {});
+    const bajas = [api.alCambiarPartida(llegaPartida), api.alCambiarEncima((x) => { juego.encima = x; }), api.alAbrir((id) => { ir({ p: 'recetas', id, rol: 0 }); suena('pagina'); })];
     // Objeto pedido desde el juego cuando la ventana aún no existía
     api.lista().then((x) => { if (x?.objeto) ir({ p: 'recetas', id: x.objeto, rol: 0 }); }).catch(() => {});
     parar = () => bajas.forEach((b) => b.then((f) => f()));
@@ -78,12 +80,15 @@
     return () => { parar?.(); baja.then((f) => f()); };
   });
 
+  async function otraVez() { try { await api.preparar(); } catch (e) { datos.error = String(e); } }
+
   function tecla(e: KeyboardEvent) {
     if (!preparacion || preparando) return;
     const k = e.key.toLowerCase();
     if (e.ctrlKey && (k === 'k' || k === 'f')) { e.preventDefault(); semilla = ''; nav.guardados = false; nav.buscador = true; return; }
     if (e.key === 'Escape' && nav.buscador) { nav.buscador = false; return; }
     if (e.key === 'Escape' && nav.guardados) { nav.guardados = false; return; }
+    if (e.key === 'Escape' && nav.ruta.p === 'misiones' && nav.ruta.mision) { ajustarRuta({ p: 'misiones', capitulo: nav.ruta.capitulo }); return; }
     if ((e.target as HTMLElement).matches?.('input, textarea, select') || nav.buscador || e.ctrlKey || e.altKey || e.metaKey) return;
     if (e.key === '0') { e.preventDefault(); suena('cofre'); nav.guardados = !nav.guardados; return; }
     if (/^[1-9]$/.test(e.key)) { barra?.tecla(+e.key); return; }
@@ -104,7 +109,7 @@
   <main>
     {#if preparacion && preparando}<Preparar p={preparacion} {seguir} />
     {:else if datos.error}
-      <div class="error"><div class="panel"><p>No se han podido abrir los datos de la guía.</p><p class="d">{datos.error}</p></div></div>
+      <div class="error"><div class="panel"><p>No se han podido abrir los datos de la guía.</p><p class="d">{datos.error}</p><p>Vuelve a sacarlos de tu ATM10: tarda unos minutos y no toca tus guardados.</p><button class="boton" onclick={otraVez}>Preparar otra vez</button></div></div>
     {:else if !preparacion}<!-- Se está comprobando si hay datos: un instante -->
     {:else if nav.ruta.p === 'inicio'}<Inicio />
     {:else if nav.ruta.p === 'mods'}<Mods categoria={nav.ruta.categoria} vista={nav.ruta.vista ?? 'tutoriales'} />
@@ -112,6 +117,7 @@
     {:else if nav.ruta.p === 'recetas'}<Recetas id={nav.ruta.id} rol={nav.ruta.rol ?? 0} />
     {:else if nav.ruta.p === 'misiones'}<Misiones capitulo={nav.ruta.capitulo} mision={nav.ruta.mision} />
     {:else if nav.ruta.p === 'estrella'}<Estrella />
+    {:else if nav.ruta.p === 'ruta'}<Ruta etapa={nav.ruta.etapa} />
     {:else if nav.ruta.p === 'encantamientos'}<Encantamientos grupo={nav.ruta.grupo} busca={nav.ruta.busca} />
     {:else if nav.ruta.p === 'jugador'}<Jugador />
     {:else}<Ajustes />{/if}
@@ -128,5 +134,6 @@
   main { position: relative; flex: 1; min-height: 0; }
   .error { display: grid; place-items: center; height: 100%; }
   .error .panel { padding: 12px 20px; max-width: 640px; }
+  .error .boton { margin-top: 8px; }
   .d { color: #7a1f1f; overflow-wrap: anywhere; user-select: text; }
 </style>

@@ -1,11 +1,13 @@
+import { onDestroy } from 'svelte';
 import { api } from './api';
 import type { Grupo } from './encantamientos';
 import type { Mod, Capitulo, Categoria, Conexion, Partida, Resumen, Tutorial } from './tipos';
 
 // ---------- Guardado entre sesiones: al cerrar, la ventana se destruye ----------
 const leer = <T>(k: string, def: T): T => { try { const v = localStorage.getItem(k); return v ? { ...def, ...JSON.parse(v) } : def; } catch { return def; } };
-const leerLista = (k: string): string[] => { try { return JSON.parse(localStorage.getItem(k) ?? '[]'); } catch { return []; } };
-const guardar = (k: string, v: unknown) => localStorage.setItem(k, JSON.stringify(v));
+const leerLista = (k: string): string[] => { try { const v = JSON.parse(localStorage.getItem(k) ?? '[]'); return Array.isArray(v) ? v.map((x) => (typeof x === 'string' ? x : '')) : []; } catch { return []; } };
+// Si el disco está lleno la guía sigue funcionando; solo no se acuerda de lo último
+const guardar = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.warn('No se ha podido guardar', k, e); } };
 
 export const ajustes = $state(leer('ajustes', { sonido: true, letraClara: false, ordenGuardados: 'recientes' as 'recientes' | 'nombre' | 'tema', tecla: 'Shift', teclaNombre: 'Shift' }));
 export const guardarAjustes = () => guardar('ajustes', ajustes);
@@ -18,28 +20,65 @@ export type Ruta =
   | { p: 'recetas'; id?: string; rol?: 0 | 1 }
   | { p: 'misiones'; capitulo?: string; mision?: string }
   | { p: 'estrella' }
+  | { p: 'ruta'; etapa?: string }
   | { p: 'encantamientos'; grupo?: Grupo; busca?: string }
   | { p: 'jugador' }
   | { p: 'ajustes' };
 
 const rutaInicial = (() => { try { return JSON.parse(localStorage.getItem('ruta') ?? 'null') as Ruta | null; } catch { return null; } })();
-export const nav = $state<{ ruta: Ruta; atras: Ruta[]; buscador: boolean; guardados: boolean }>({ ruta: rutaInicial ?? { p: 'inicio' }, atras: [], buscador: false, guardados: false });
+export const nav = $state<{ ruta: Ruta; buscador: boolean; guardados: boolean }>({ ruta: rutaInicial?.p ? rutaInicial : { p: 'inicio' }, buscador: false, guardados: false });
+
+/** Página a la que se puede volver: por dónde iba y lo que ella misma quiso recordar */
+type Anterior = { ruta: Ruta; sitios: { x: number; y: number }[]; memoria: unknown };
+let atras = $state.raw<Anterior[]>([]);
+export const hayAtras = () => atras.length > 0;
+let saca: (() => unknown) | null = null, recuperada: unknown;
+/** La llama una página al crearse. `f` da lo que hay que recordar al salir; devuelve lo recordado si se ha vuelto a ella. */
+export function recordar<T>(f: () => T): T | undefined {
+  const m = recuperada as T | undefined;
+  recuperada = undefined; saca = f;
+  onDestroy(() => { if (saca === f) saca = null; });
+  return m;
+}
+// Lo que se desplaza en cada página lleva `data-sitio`
+const conSitio = () => [...document.querySelectorAll<HTMLElement>('main [data-sitio]')];
+let recolocando = 0;
+/** El contenido llega poco a poco: se insiste hasta que el sitio se mantiene, o hasta que el usuario se mueve */
+function recoloca(sitios: Anterior['sitios']) {
+  const mio = ++recolocando, t0 = performance.now(), para = () => { if (mio === recolocando) recolocando++; };
+  if (!sitios.some((s) => s.x || s.y)) return;
+  const avisos = ['wheel', 'pointerdown', 'keydown'] as const;
+  for (const a of avisos) addEventListener(a, para, { capture: true, passive: true });
+  let bien = 0;
+  const paso = () => {
+    const l = conSitio(), ya = mio === recolocando && l.length === sitios.length && l.every((e, i) => { e.scrollTo({ left: sitios[i].x, top: sitios[i].y, behavior: 'instant' }); return Math.abs(e.scrollTop - sitios[i].y) < 2 && Math.abs(e.scrollLeft - sitios[i].x) < 2; });
+    bien = ya ? bien + 1 : 0;
+    if (mio !== recolocando || bien > 24 || performance.now() - t0 > 2500) { for (const a of avisos) removeEventListener(a, para, { capture: true }); return; }
+    requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+}
 
 export function ir(r: Ruta) {
   nav.buscador = nav.guardados = false;
+  globo.dato = null;
   if (JSON.stringify(r) === JSON.stringify(nav.ruta)) return;
-  nav.atras = [...nav.atras.slice(-40), $state.snapshot(nav.ruta) as Ruta];
+  recolocando++; recuperada = undefined;
+  atras = [...atras.slice(-40), { ruta: $state.snapshot(nav.ruta) as Ruta, sitios: conSitio().map((e) => ({ x: e.scrollLeft, y: e.scrollTop })), memoria: saca?.() }];
   nav.ruta = r;
   guardar('ruta', r);
 }
 /** Cambia detalles de la página actual sin añadir un paso al historial */
 export function ajustarRuta(r: Ruta) { nav.ruta = r; guardar('ruta', r); }
 export function volver() {
-  const r = nav.atras.at(-1);
-  if (!r) return false;
-  nav.atras = nav.atras.slice(0, -1);
-  nav.ruta = r;
-  guardar('ruta', r);
+  const a = atras.at(-1);
+  if (!a) return false;
+  atras = atras.slice(0, -1);
+  globo.dato = null;
+  recuperada = a.memoria;
+  nav.ruta = a.ruta;
+  guardar('ruta', a.ruta);
+  recoloca(a.sitios);
   return true;
 }
 
@@ -66,7 +105,7 @@ export const tutorialDe = (id: string) => datos.tutoriales.find((t) => t.id === 
 // guardados, solo como mucho dos tutoriales fijados sin el «t/»: esos pasan a la lista.
 const barraGuardada = leerLista('fijados').map((x) => (!x || x.includes('/') ? x : 't/' + x));
 if (localStorage.getItem('guardados') === null) guardar('guardados', barraGuardada.filter(Boolean));
-export const marcas = $state({ guardados: leerLista('guardados'), barra: [barraGuardada[0] ?? '', barraGuardada[1] ?? ''], vistos: leerLista('vistos'), obtenidos: leerLista('obtenidos') });
+export const marcas = $state({ guardados: leerLista('guardados'), barra: [barraGuardada[0] ?? '', barraGuardada[1] ?? ''], vistos: leerLista('vistos'), obtenidos: leerLista('obtenidos'), ruta: leerLista('ruta-hechos') });
 const guardadosSet = $derived(new Set(marcas.guardados));
 export const estaGuardado = (clave: string) => guardadosSet.has(clave);
 /** Guarda un mod, o lo quita si ya estaba. Nunca echa a otro: la lista no tiene límite. */
@@ -108,15 +147,34 @@ export function alternarObtenido(id: string) {
   marcas.obtenidos = marcas.obtenidos.includes(id) ? marcas.obtenidos.filter((x) => x !== id) : [...marcas.obtenidos, id];
   guardar('obtenidos', marcas.obtenidos);
 }
+/** Objetivos de la ruta marcados a mano; los que demuestra una misión no se guardan */
+export function alternarObjetivo(id: string) {
+  marcas.ruta = marcas.ruta.includes(id) ? marcas.ruta.filter((x) => x !== id) : [...marcas.ruta, id];
+  guardar('ruta-hechos', marcas.ruta);
+}
+export function marcarObjetivos(ids: string[]) { marcas.ruta = [...new Set([...marcas.ruta, ...ids])]; guardar('ruta-hechos', marcas.ruta); }
 
 // ---------- Partida ----------
-export const juego = $state<{ partida: Partida | null; conexion: Conexion | null; encima: boolean }>({ partida: null, conexion: null, encima: false });
-export const enPartida = () => !!juego.partida?.jugando;
-const hechasSet = $derived(new Set(juego.partida?.misiones?.hechas ?? []));
+// El juego manda novedades cada segundo. Las misiones y el inventario se conservan si no cambian, para no repintar sin motivo
+let partida = $state.raw<Partida | null>(null);
+const otros = $state<{ conexion: Conexion | null; encima: boolean }>({ conexion: null, encima: false });
+const igual = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+export const juego = {
+  get partida() { return partida; },
+  set partida(p: Partida | null) {
+    if (p && partida) p = { ...p, misiones: igual(p.misiones, partida.misiones) ? partida.misiones : p.misiones, inventario: igual(p.inventario, partida.inventario) ? partida.inventario : p.inventario };
+    partida = p;
+  },
+  get conexion() { return otros.conexion; }, set conexion(c: Conexion | null) { otros.conexion = c; },
+  get encima() { return otros.encima; }, set encima(e: boolean) { otros.encima = e; },
+};
+const jugando = $derived(!!partida?.jugando), misiones = $derived(partida?.misiones), inventario = $derived(partida?.inventario);
+export const enPartida = () => jugando;
+const hechasSet = $derived(new Set(misiones?.hechas ?? []));
 export const hechas = () => hechasSet;
 const cantidades = $derived.by(() => {
   const m = new Map<string, number>();
-  for (const o of juego.partida?.inventario ?? []) m.set(o.id, (m.get(o.id) ?? 0) + o.n);
+  for (const o of inventario ?? []) m.set(o.id, (m.get(o.id) ?? 0) + o.n);
   return m;
 });
 /** Cuántas unidades lleva encima el jugador */
@@ -135,7 +193,8 @@ export function avisar(a: Omit<Aviso, 'id'>) {
 
 // ---------- Globo de ayuda que sigue al ratón ----------
 export type Globo = { titulo: string; color?: string; lineas?: string[]; mod?: string; pista?: string };
-export const globo = $state<{ dato: Globo | null; x: number; y: number }>({ dato: null, x: 0, y: 0 });
+/** Con una función, el globo se pone al día solo si cambia lo que enseña */
+export const globo = $state<{ dato: Globo | (() => Globo | null) | null; x: number; y: number }>({ dato: null, x: 0, y: 0 });
 
 /** Lo que se puede hacer sobre cualquier objeto */
 export const pistaObjeto = () => `${ajustes.teclaNombre}: ver el crafteo · Clic: recetas · Clic derecho: para qué sirve`;

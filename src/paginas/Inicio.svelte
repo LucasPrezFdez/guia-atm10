@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { api } from '../lib/api';
   import { datos, enPartida, hechas, ir, juego, marcas, tutorialDe } from '../lib/estado.svelte';
   import { fondo, fondoDe } from '../lib/fondos';
@@ -7,23 +8,34 @@
   import type { Mision } from '../lib/tipos';
   import Icono from '../componentes/Icono.svelte';
   import Conectar from '../componentes/Conectar.svelte';
+  import Consejo from '../componentes/Consejo.svelte';
+  import { cuantos, cumplido, ETAPAS, etapaActual, rutaAcabada } from '../lib/ruta.svelte';
 
   const FRASES = ['¡495 mods explicados!', '¡Ahora con tildes!', '¡Pica la uraninita con Silk Touch!', '¡El reactor de Powah no explota!', '¡Mira también JEI!', '¡Sin abrir la wiki!', '¡Hecho de bloques!', '¡Sube de World Tier!', '¡Un cofre no basta!', '¡Automatízalo todo!'];
   const frase = FRASES[Math.floor(Math.random() * FRASES.length)];
 
   let siguientes = $state<Mision[]>([]);
   const n = $derived(hechas().size);
+  // Solo se vuelve a preguntar cuando cambian las misiones, no con cada novedad de la partida
+  const sabe = $derived(enPartida() && !!datos.resumen && !!juego.partida?.misiones?.total);
+  let estado = $state<'espera' | 'listo' | 'fallo'>('espera');
+  let turno = 0;
   $effect(() => {
     n;
-    if (enPartida() && datos.resumen && juego.partida?.misiones?.total) api.siguientes([...hechas()], 6).then((m) => (siguientes = m)).catch(() => {});
+    const mio = ++turno;
+    if (!sabe) { estado = 'espera'; return; }
+    api.siguientes(untrack(() => [...hechas()]), 6).then((m) => { if (mio === turno) { siguientes = m; estado = 'listo'; } }).catch(() => { if (mio === turno) estado = 'fallo'; });
   });
+  const etapa = $derived(ETAPAS[etapaActual()]);
+  const objetivo = $derived(etapa.objetivos.find((o) => !cumplido(o)));
   const capitulo = (id: string) => datos.capitulos.find((c) => c.id === id)?.titulo ?? '';
   const vistos = $derived(marcas.vistos.map(tutorialDe).filter((t) => !!t));
-  const progresion = $derived(datos.tutoriales.filter((t) => t.categoria === datos.categorias[0]?.id));
+  // Lo primero que conviene leer; el resto de la categoría es para el final del juego
+  const progresion = $derived(['progresion-de-atm10-que-hago-ahora', 'que-armas-y-armaduras-hacerse-progresion-de-equipo', 'dimensiones-por-orden-de-dificultad'].map(tutorialDe).filter((t) => !!t));
   const entra = (id: string) => { suena('pagina'); ir({ p: 'tutorial', id }); };
 </script>
 
-<div class="pagina">
+<div class="pagina" data-sitio>
   <div class="fondo" style:background-image={fondo('inicio')}></div>
   <div class="ancho">
     <header>
@@ -31,17 +43,31 @@
       <span class="frase">{frase}</span>
     </header>
 
+    <section class="ruta panel">
+      <span class="hundido"><Icono clave={'i/' + (objetivo?.objeto ?? etapa.icono)} tam={64} /></span>
+      <div class="que">
+        <p class="et">Etapa {etapaActual() + 1} de {ETAPAS.length}: {etapa.nombre} · {cuantos(etapa)} de {etapa.objetivos.length}</p>
+        {#if objetivo}<h2>{objetivo.texto}</h2><p>{objetivo.porque}</p>
+        {:else if rutaAcabada()}<h2>¡Ruta terminada!</h2><p>{etapa.lista}</p>{/if}
+      </div>
+      <div class="bot">
+        {#if objetivo?.tutorial && tutorialDe(objetivo.tutorial)}<button class="boton" onclick={() => entra(objetivo.tutorial!)}>Cómo se hace</button>{/if}
+        <button class="boton" onclick={() => { suena('pagina'); ir({ p: 'ruta' }); }}>Ver la ruta</button>
+      </div>
+    </section>
+    <Consejo />
+
     <div class="dos">
       {#if enPartida()}
         <section class="panel">
-          <h2 class="titulo-panel">Ahora te toca</h2>
+          <h2 class="titulo-panel">Misiones que puedes hacer ya</h2>
           <div class="pasos">
             {#each siguientes as m (m.id)}
               <button class="paso" onclick={() => { suena('clic'); ir({ p: 'misiones', capitulo: m.capitulo, mision: m.id }); }}>
                 <span class="marco"><Icono clave={m.icono} tam={32} /></span>
                 <span class="tx"><b>{m.titulo}</b><i>{capitulo(m.capitulo)}</i></span>
               </button>
-            {:else}<p class="suave">Mirando tus misiones…</p>{/each}
+            {:else}<p class="suave">{estado === 'fallo' ? 'No he podido leer las misiones. Vuelve a entrar en Inicio para reintentarlo.' : estado === 'listo' ? '¡No te queda ninguna misión por hacer!' : 'Esperando a que el servidor mande tus misiones…'}</p>{/each}
           </div>
         </section>
       {:else}
@@ -87,7 +113,13 @@
     text-shadow: 0 -2px 0 #f4f4f4, 0 4px 0 #8c8c8c, 0 8px 0 #6b6b6b, 0 12px 0 #4a4a4a, 0 16px 0 #2e2e2e, 4px 18px 0 #000, -4px 18px 0 #000, 0 22px 18px rgb(0 0 0 / .6); }
   .frase { position: absolute; left: calc(50% + 330px); top: 92px; translate: -50% 0; color: var(--amarillo); text-shadow: 2px 2px 0 #3f3f00; rotate: -14deg; animation: late .9s ease-in-out 12 alternate; white-space: nowrap; }
   @keyframes late { to { scale: 1.07; } }
-  .dos { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; align-items: stretch; }
+  .ruta { display: flex; align-items: center; gap: 16px; }
+  .ruta .hundido { flex: none; }
+  .que { flex: 1; min-width: 0; }
+  .que h2 { font-size: 24px; line-height: 32px; color: #202020; }
+  .et { color: #1d5c1d; }
+  .bot { display: grid; gap: 4px; flex: none; }
+  .dos { margin-top: 12px; display: grid; grid-template-columns: 3fr 2fr; gap: 12px; align-items: stretch; }
   .pasos { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; padding: 4px 0; }
   .una { grid-template-columns: 1fr; }
   .paso { display: flex; align-items: center; gap: 12px; padding: 4px; min-width: 0; }

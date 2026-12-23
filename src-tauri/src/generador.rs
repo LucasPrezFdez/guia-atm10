@@ -7,7 +7,7 @@ use std::{
     fs::{self, File},
     io::{BufRead, BufReader},
     os::windows::process::CommandExt,
-    path::Path,
+    path::{Path, PathBuf},
     process::{Command, Stdio},
     thread,
 };
@@ -24,6 +24,8 @@ pub struct Marcha {
     texto: String,
     parte: f64,
     error: Option<String>,
+    /// Los datos de esta instancia ya están hechos y solo falta ponerlos en su sitio.
+    por_estrenar: Option<PathBuf>,
 }
 
 /// Lo que ve la interfaz.
@@ -73,18 +75,30 @@ fn contar(app: &AppHandle, f: impl FnOnce(&mut Marcha)) {
 pub fn empezar(app: &AppHandle) -> Result<(), String> {
     let estado = app.state::<Estado>();
     let instancia = estado.instancia().0.ok_or("Primero elige la carpeta de All the Mods 10.")?;
-    {
+    let ya_hechos = {
         let mut m = estado.marcha.lock().unwrap();
         if m.activa {
             return Ok(());
         }
+        let ya_hechos = m.por_estrenar.as_ref() == Some(&instancia)
+            && preparacion::lista(&preparacion::provisional(&estado.carpeta_datos));
         *m = Marcha { activa: true, texto: "Empezando".into(), ..Default::default() };
-    }
+        ya_hechos
+    };
     let app = app.clone();
     thread::spawn(move || {
         contar(&app, |_| {});
-        let error = trabajar(&app, &instancia).err();
-        contar(&app, |m| *m = Marcha { error, ..Default::default() });
+        let hechos = if ya_hechos { Ok(()) } else { trabajar(&app, &instancia) };
+        let fin = match hechos {
+            Err(error) => Marcha { error: Some(error), ..Default::default() },
+            Ok(()) => match estrenar(&app) {
+                Ok(()) => Marcha::default(),
+                Err(error) => {
+                    Marcha { error: Some(error), por_estrenar: Some(instancia), ..Default::default() }
+                }
+            },
+        };
+        contar(&app, |m| *m = fin);
     });
     Ok(())
 }
@@ -133,7 +147,19 @@ fn trabajar(app: &AppHandle, instancia: &Path) -> Result<(), String> {
             registro.display()
         ));
     }
+    Ok(())
+}
+
+/// Cambia los datos viejos por los nuevos. Entre medias nadie puede abrir ninguno.
+fn estrenar(app: &AppHandle) -> Result<(), String> {
     contar(app, |m| (m.texto, m.parte) = ("Últimos retoques".into(), 1.0));
+    let estado = app.state::<Estado>();
+    let _cambio = estado.cambio.write().unwrap();
     estado.soltar_memoria();
-    preparacion::estrenar(datos).map_err(no_se_pudo)
+    preparacion::estrenar(&estado.carpeta_datos).map_err(|e| {
+        format!(
+            "Los datos ya están preparados, pero otro programa tiene abiertos los de antes y no se han \
+             podido cambiar ({e}). Vuelve a intentarlo: solo falta ese paso."
+        )
+    })
 }

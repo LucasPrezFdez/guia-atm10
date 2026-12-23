@@ -55,7 +55,8 @@ impl Seguimiento {
             let cuando = p.get("t").and_then(hora).unwrap_or(0);
             if cuando > self.ultimo_pedido {
                 self.ultimo_pedido = cuando;
-                pedido = p.get("id").and_then(Value::as_str).map(String::from);
+                // Si el juego no pudo escribir a tiempo, abrir la ventana ahora ya no viene a cuento
+                pedido = reciente(cuando, ahora).then_some(p).and_then(|p| Some(p.get("id")?.as_str()?.into()));
             }
         }
 
@@ -64,7 +65,7 @@ impl Seguimiento {
         Some(Novedad { cambio, pedido })
     }
 
-    fn jugando(&self) -> bool {
+    pub fn jugando(&self) -> bool {
         self.estado.as_ref().is_some_and(|e| e["jugando"] == Value::Bool(true))
     }
 
@@ -178,6 +179,9 @@ mod pruebas {
         let n = s.leer(&texto(AHORA + 1000, 20, AHORA + 900), AHORA + 1000).unwrap();
         assert_eq!(n.pedido.as_deref(), Some("powah:crystal_nitro"));
         assert_eq!(s.leer(&texto(AHORA + 2000, 20, AHORA + 900), AHORA + 2000).unwrap().pedido, None);
+        // una pulsación que llega con mucho retraso ya no abre nada
+        let tarde = AHORA + 40_000;
+        assert_eq!(s.leer(&texto(tarde, 20, AHORA + 2500), tarde).unwrap().pedido, None);
         // el mismo objeto pedido otra vez
         assert!(s.leer(&texto(AHORA + 3000, 20, AHORA + 2900), AHORA + 3000).unwrap().pedido.is_some());
     }

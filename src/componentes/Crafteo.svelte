@@ -19,6 +19,7 @@
   let total = $state(0);
   let n = $state(0);
   let cargando = $state(false);
+  let fallo = $state(false);
   let fijo = $state(false);
   let sitio = $state({ x: 0, y: 0 });
   let an = $state(0), al = $state(0), vw = $state(0), vh = $state(0);
@@ -32,9 +33,10 @@
 
   async function carga(de: string) {
     const mio = ++turno;
-    recetas = []; total = 0; n = 0; cargando = true;
+    recetas = []; total = 0; n = 0; cargando = true; fallo = false;
     const d = await api.recetas(de, 0, 0, TANDA).catch(() => null);
     if (mio !== turno) return;
+    fallo = !d;
     recetas = (d?.filas ?? []).toSorted((a, b) => interes(de, b) - interes(de, a)); total = d?.total ?? 0; cargando = false;
   }
   function abre(de: string) {
@@ -133,7 +135,7 @@
         <div class="notas">{#if r.tipo === 'minecraft:crafting_shapeless'}<span>En cualquier orden</span>{/if}{#each r.notas as t}<span>{t}</span>{/each}</div>
       {/if}
     {:else if !cargando}
-      <p class="nada">No se fabrica. Suele salir de un cofre, de un bicho, de picar un bloque o de una misión.</p>
+      <p class="nada">{fallo ? 'No he podido leer las recetas. Ciérralo y prueba otra vez.' : 'No se fabrica. Suele salir de un cofre, de un bicho, de picar un bloque o de una misión.'}</p>
     {/if}
     <footer>
       <span>{fijo ? 'Clic en un ingrediente: cómo se hace' : total > 1 ? 'Rueda: otra receta' : `Toca ${ajustes.teclaNombre} para dejarlo abierto`}</span>
@@ -155,7 +157,7 @@
   .hoja { display: grid; justify-content: center; padding: 6px 0 4px; }
   .notas { display: flex; flex-wrap: wrap; gap: 0 16px; max-width: 420px; color: #3a3a3a; padding-top: 4px; }
   .nada { max-width: 340px; padding: 8px 0; color: var(--panel-suave); }
-  footer { display: flex; justify-content: space-between; gap: 20px; padding-top: 4px; color: #7b7b7b; }
+  footer { display: flex; justify-content: space-between; gap: 20px; padding-top: 4px; color: var(--panel-suave); }
   footer button { color: #2f3fb0; text-decoration: underline; text-underline-offset: 4px; }
   footer button:hover { color: #000; }
 </style>

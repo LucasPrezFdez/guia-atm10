@@ -176,7 +176,17 @@ pub async fn elegir_instancia(app: AppHandle, ruta: Option<String>) -> Respuesta
         "" => None,
         r => Some(conexion::validar(&PathBuf::from(r))?.to_string_lossy().into_owned()),
     };
+    let antes = e.instancia().0;
     e.cambiar(|a| a.instancia = elegida)?;
+    let ahora = e.instancia().0;
+    let texto = |i: PathBuf| i.to_string_lossy().into_owned();
+    e.cambiar(|a| {
+        // La nueva puede ser una de las que estaban por limpiar
+        let nueva = ahora.clone().map(texto);
+        a.quitar_de.extend(antes.filter(|i| Some(i) != ahora.as_ref()).map(texto));
+        a.quitar_de.retain(|i| Some(i) != nueva.as_ref());
+        a.quitar_de = conexion::quitar_de(&a.quitar_de);
+    })?;
     let _ = e.avisos.send(Aviso::Revisar);
     Ok(conexion(e))
 }

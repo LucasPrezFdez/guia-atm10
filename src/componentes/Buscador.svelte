@@ -3,6 +3,7 @@
   import { api } from '../lib/api';
   import { buscarEncantamientos } from '../lib/encantamientos';
   import { ir, nav, nombreMod, type Ruta } from '../lib/estado.svelte';
+  import { modal } from '../lib/acciones';
   import { suena } from '../lib/sonido';
   import type { Resultados } from '../lib/tipos';
   import Icono from './Icono.svelte';
@@ -16,11 +17,14 @@
   let lista = $state<HTMLElement>();
   onMount(() => { campo.focus(); campo.setSelectionRange(q.length, q.length); });
 
+  // Intro antes de que lleguen los resultados: se abre el primero en cuanto lleguen, no uno de la búsqueda anterior
+  let buscado = '', intro = false;
   let turno = 0;
   $effect(() => {
     const t = q.trim(), mio = ++turno;
-    if (!t) { r = null; return; }
-    const id = setTimeout(async () => { const x = await api.buscar(t).catch(() => null); if (mio === turno) { r = x; sel = 0; } }, 50);
+    intro = false;
+    if (!t) { r = null; buscado = ''; return; }
+    const id = setTimeout(async () => { const x = await api.buscar(t).catch(() => null); if (mio !== turno) return; r = x; sel = 0; buscado = t; if (intro && todas[0]) abre(todas[0]); intro = false; }, 50);
     return () => clearTimeout(id);
   });
 
@@ -45,13 +49,13 @@
       e.preventDefault();
       if (n) sel = (sel + (e.key === 'ArrowDown' ? 1 : n - 1)) % n;
       requestAnimationFrame(() => lista?.querySelector('.sel')?.scrollIntoView({ block: 'nearest' }));
-    } else if (e.key === 'Enter' && todas[sel]) abre(todas[sel]);
+    } else if (e.key === 'Enter' && e.target === campo) { if (q.trim() !== buscado) intro = true; else if (todas[sel]) abre(todas[sel]); }
   }
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="capa" onclick={(e) => { if (e.target === e.currentTarget) nav.buscador = false; }}>
-  <div class="caja entra" role="dialog" aria-label="Buscar">
+  <div class="caja entra" role="dialog" aria-label="Buscar" aria-modal="true" use:modal>
     <div class="linea">
       <Icono clave="i/minecraft:spyglass" tam={32} />
       <input class="campo" bind:this={campo} bind:value={q} onkeydown={tecla} placeholder="Busca un mod, un objeto o una misión" spellcheck="false" autocomplete="off" />
@@ -87,7 +91,7 @@
   .fila { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 8px; min-width: 0; text-shadow: var(--sombra); }
   .fila span { min-width: 0; display: grid; }
   .fila b, .fila i { font-weight: 400; font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fila i { color: #8b8b8b; }
+  .fila i { color: #a0a0a0; }
   .sel { background: #ffffff24; box-shadow: inset 0 0 0 2px #fff; }
   .sel b { color: #ffffa0; }
   .nada { color: var(--gris); padding: 12px; }

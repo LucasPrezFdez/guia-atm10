@@ -4,6 +4,7 @@ import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { BASE, SALIDA, cifra } from './comun.mjs';
+import { SIN_IDENTIFICAR } from './recetas.mjs';
 
 const db = new DatabaseSync(BASE, { readOnly: true });
 const todas = (s, ...p) => db.prepare(s).all(...p);
@@ -16,7 +17,7 @@ const ver = (nombre, malos, grave = true) => {
 
 // ───────────────────────── Totales ─────────────────────────
 console.log(`Base: ${cifra(Math.round(statSync(BASE).size / 1e6))} MB, pack ${una("SELECT valor FROM meta WHERE clave = 'version_pack'")}, hecha el ${una("SELECT valor FROM meta WHERE clave = 'fecha'")}`);
-for (const t of ['categoria', 'tutorial', 'mod', 'objeto', 'receta', 'receta_objeto', 'capitulo', 'mision']) console.log(`  ${t.padEnd(14)} ${cifra(una(`SELECT COUNT(*) FROM ${t}`)).padStart(9)}`);
+for (const t of ['categoria', 'tutorial', 'mod', 'objeto', 'receta', 'receta_objeto', 'objeto_grupo', 'grupo_receta', 'capitulo', 'mision']) console.log(`  ${t.padEnd(14)} ${cifra(una(`SELECT COUNT(*) FROM ${t}`)).padStart(9)}`);
 console.log('  ' + todas("SELECT CASE estado WHEN '' THEN 'sin tocar' ELSE estado END e, COUNT(*) n FROM receta GROUP BY 1").map((x) => `${x.e}: ${cifra(x.n)}`).join(' · '));
 ver('tablas de búsqueda con distinto número de filas', [['tutorial_fts', 'tutorial'], ['objeto_fts', 'objeto'], ['mision_fts', 'mision']].filter(([a, b]) => una(`SELECT COUNT(*) FROM ${a}`) !== una(`SELECT COUNT(*) FROM ${b}`)).map((x) => x[0]));
 
@@ -32,6 +33,8 @@ const vacio = (h) => h && !h.o?.length && !h.f;
 ver('recetas con un hueco sin objeto', recetas.filter((r) => [...r.entradas, ...r.salidas].some(vacio)).map((r) => r.id));
 ver('huecos con objetos que no existen', [...new Set(recetas.flatMap((r) => [...r.entradas, ...r.salidas].flatMap((h) => (h?.o || []).filter((o) => !nombres.has(o)))))]);
 ver('huecos con más de 12 objetos', recetas.filter((r) => [...r.entradas, ...r.salidas].some((h) => h?.o?.length > 12)).map((r) => r.id));
+ver('huecos recortados sin su total (o al revés)', recetas.filter((r) => [...r.entradas, ...r.salidas].some((h) => h?.m !== undefined && !(h.m > 12 && h.o.length === 12))).map((r) => r.id));
+ver('ingredientes sin identificar', recetas.filter((r) => r.notas.some((n) => n.startsWith(SIN_IDENTIFICAR))).map((r) => `${r.id} (${r.notas.find((n) => n.startsWith(SIN_IDENTIFICAR)).slice(SIN_IDENTIFICAR.length)})`));
 ver('cantidades o probabilidades raras', recetas.filter((r) => [...r.entradas, ...r.salidas].some((h) => h && (!(h.n > 0) || (h.p !== undefined && !(h.p > 0 && h.p <= 1))))).map((r) => r.id));
 ver('rejillas que no cuadran', recetas.filter((r) => r.ancho && r.entradas.length !== r.ancho * r.alto).map((r) => r.id));
 ver('máquinas que no existen', [...new Set(recetas.filter((r) => r.maquina && !nombres.has(r.maquina)).map((r) => `${r.tipo} → ${r.maquina}`))]);
@@ -45,6 +48,10 @@ const completas = recetas.length - new Set([...sinEntrada, ...sinSalida]).size;
 console.log(`  Con entradas y salidas: ${cifra(completas)} de ${cifra(recetas.length)} (${cifra(Math.round(completas / recetas.length * 1000) / 10)} %)`);
 ver('índice: recetas inexistentes', todas('SELECT DISTINCT receta FROM receta_objeto WHERE receta NOT IN (SELECT id FROM receta) LIMIT 5').map((x) => x.receta));
 ver('índice: objetos inexistentes', todas('SELECT DISTINCT objeto FROM receta_objeto WHERE objeto NOT IN (SELECT id FROM objeto) LIMIT 5').map((x) => x.objeto));
+ver('grupos: recetas u objetos inexistentes', [...todas('SELECT DISTINCT receta x FROM grupo_receta WHERE receta NOT IN (SELECT id FROM receta) LIMIT 5'), ...todas('SELECT DISTINCT objeto x FROM objeto_grupo WHERE objeto NOT IN (SELECT id FROM objeto) LIMIT 5')].map((f) => f.x));
+const cultivados = new Set(recetas.filter((r) => /^botanypotsmystical:/.test(r.tipo)).flatMap((r) => r.entradas.flatMap((h) => h?.o || [])));
+ver('cultivos de Mystical Agriculture sin Botany Pot', recetas.filter((r) => r.tipo === 'mysticalagriculture:cultivo').map((r) => r.id));
+ver('cultivos de Mystical Agriculture sin Garden Cloche', (() => { const c = new Set(recetas.filter((r) => /cloche/.test(r.tipo)).flatMap((r) => r.entradas.flatMap((h) => h?.o || []))); return [...cultivados].filter((x) => !c.has(x)); })());
 
 // ───────────────────────── Tutoriales ─────────────────────────
 const tutoriales = todas('SELECT * FROM tutorial');
@@ -54,6 +61,7 @@ ver('enlaces data-obj rotos', tutoriales.flatMap((t) => citas(t.html, 'obj').fil
 ver('enlaces data-tut rotos', tutoriales.flatMap((t) => citas(t.html, 'tut').filter((o) => !ids.has(o)).map((o) => `${t.id}: ${o}`)));
 ver('tutoriales de una categoría que no existe', tutoriales.filter((t) => !categorias.has(t.categoria)).map((t) => t.id));
 ver('tutoriales sin frase o que no empieza en mayúscula', tutoriales.filter((t) => !t.frase || /^\p{Ll}/u.test(t.frase)).map((t) => t.id));
+ver('tutoriales con una dificultad que no es Fácil, Media o Difícil', tutoriales.filter((t) => !['Fácil', 'Media', 'Difícil'].includes(t.dificultad)).map((t) => `${t.id}: ${t.dificultad}`));
 ver('índices que apuntan a un título que no está', tutoriales.flatMap((t) => JSON.parse(t.indice).filter((i) => !t.html.includes(`<h2 id="${i.id}"`)).map((i) => `${t.id}#${i.id}`)));
 ver('tutoriales con mods que no existen', tutoriales.flatMap((t) => JSON.parse(t.mods).filter((x) => !mods.has(x)).map((x) => `${t.id}: ${x}`)));
 ver('tutoriales con objetos que no existen', tutoriales.flatMap((t) => JSON.parse(t.objetos).filter((x) => !nombres.has(x)).map((x) => `${t.id}: ${x}`)));
@@ -72,6 +80,7 @@ ver('misiones sin título', misiones.filter((q) => !q.titulo).map((q) => q.id));
 ver('textos de misiones con códigos sin limpiar', misiones.filter((q) => /[&§][0-9a-fk-or](?![a-z]* ?=)|\{[a-z@]|\\n|\{"/.test(q.titulo + '\n' + q.subtitulo + '\n' + q.texto)).map((q) => q.id + ' ' + q.titulo), false);
 ver('tareas o premios con objetos que no existen', misiones.flatMap((q) => [...q.tareas, ...q.premios].filter((t) => t.o && !nombres.has(t.o)).map((t) => t.o)));
 ver('tareas o premios sin texto', misiones.flatMap((q) => [...q.tareas, ...q.premios].filter((t) => !t.texto).map(() => q.id)));
+ver('misiones sin decir si son invisibles', misiones.filter((q) => q.invisible !== 0 && q.invisible !== 1).map((q) => q.id));
 ver('totales de capítulo que no cuadran', capitulos.filter((c) => c.total !== misiones.filter((q) => q.capitulo === c.id).length).map((c) => c.titulo));
 ver('misiones: total distinto de 4.826', misiones.length === 4826 ? [] : [misiones.length]);
 

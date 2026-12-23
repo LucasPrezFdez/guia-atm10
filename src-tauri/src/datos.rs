@@ -6,6 +6,7 @@
 use rusqlite::{params, types::ValueRef, Connection, OpenFlags, OptionalExtension, Params};
 use serde_json::value::RawValue;
 use std::{
+    cmp::Reverse,
     collections::{HashMap, HashSet},
     path::PathBuf,
     sync::Mutex,
@@ -190,6 +191,85 @@ pub fn like(q: &str) -> String {
     q.replace('\\', "\\\\").replace('%', "\\%").replace('_', "\\_")
 }
 
+/// Palabras corrientes en español y cómo se llaman en el juego, que solo sale en inglés. Sin tildes
+/// y en singular; las que ya significan algo en inglés («red», «base»…) no están a propósito.
+#[rustfmt::skip]
+const DICCIONARIO: &[(&str, &str)] = &[
+    ("hierro", "iron"), ("oro", "gold"), ("cobre", "copper"), ("estano", "tin"), ("plomo", "lead"),
+    ("plata", "silver"), ("acero", "steel"), ("bronce", "bronze"), ("laton", "brass"),
+    ("niquel", "nickel"), ("aluminio", "aluminum"), ("uranio", "uranium"), ("carbon", "coal"),
+    ("carbon vegetal", "charcoal"), ("diamante", "diamond"), ("esmeralda", "emerald"),
+    ("cuarzo", "quartz"), ("amatista", "amethyst"), ("lapislazuli", "lapis"),
+    ("piedra luminosa", "glowstone"), ("obsidiana", "obsidian"), ("perla", "pearl"),
+    ("lingote", "ingot"), ("pepita", "nugget"), ("polvo", "dust"), ("bloque", "block"),
+    ("mena", "ore"), ("mineral", "ore"), ("placa", "plate"), ("engranaje", "gear"),
+    ("varilla", "rod"), ("gema", "gem"), ("semilla", "seeds"), ("esencia", "essence"),
+    ("fragmento", "shard"), ("piedra", "stone"), ("roca", "cobblestone"), ("arena", "sand"),
+    ("tierra", "dirt"), ("madera", "wood"), ("tablon", "planks"), ("tronco", "log"),
+    ("palo", "stick"), ("hoja", "leaves"), ("cristal", "glass"), ("vidrio", "glass"),
+    ("ladrillo", "brick"), ("lana", "wool"), ("cuero", "leather"), ("hueso", "bone"),
+    ("hilo", "string"), ("espada", "sword"), ("pico", "pickaxe"), ("hacha", "axe"),
+    ("pala", "shovel"), ("azada", "hoe"), ("arco", "bow"), ("flecha", "arrow"),
+    ("escudo", "shield"), ("martillo", "hammer"), ("llave inglesa", "wrench"),
+    ("cana de pescar", "fishing rod"), ("casco", "helmet"), ("pechera", "chestplate"),
+    ("pantalones", "leggings"), ("botas", "boots"), ("armadura", "armor"), ("mochila", "backpack"),
+    ("anillo", "ring"), ("cofre", "chest"), ("barril", "barrel"), ("cajon", "drawer"),
+    ("horno", "furnace"), ("mesa de trabajo", "crafting table"),
+    ("mesa de encantamientos", "enchanting table"), ("mesa", "table"), ("yunque", "anvil"),
+    ("tolva", "hopper"), ("caldero", "cauldron"), ("antorcha", "torch"), ("lampara", "lamp"),
+    ("puerta", "door"), ("escalera", "stairs"), ("cama", "bed"), ("libro", "book"),
+    ("estanteria", "bookshelf"), ("cubo", "bucket"), ("tuberia", "pipe"), ("tubo", "pipe"),
+    ("cinta transportadora", "belt"), ("generador", "generator"), ("bateria", "battery"),
+    ("deposito", "tank"), ("tanque", "tank"), ("triturador", "crusher"), ("mejora", "upgrade"),
+    ("maquina", "machine"), ("circuito", "circuit"), ("tarjeta", "card"),
+    ("terminal inalambrica", "wireless terminal"), ("trigo", "wheat"), ("zanahoria", "carrot"),
+    ("patata", "potato"), ("calabaza", "pumpkin"), ("huevo", "egg"), ("miel", "honey"),
+    ("pocion", "potion"), ("huevo generador", "spawn egg"), ("estrella del nether", "nether star"),
+    ("rojo", "red"), ("azul", "blue"), ("verde", "green"), ("amarillo", "yellow"),
+    ("negro", "black"), ("blanco", "white"), ("morado", "purple"), ("naranja", "orange"),
+    ("encantado", "enchanted"),
+];
+
+fn en_ingles(frase: &str) -> Option<&'static str> {
+    let buscar = |f: &str| DICCIONARIO.iter().find(|(es, _)| *es == f).map(|(_, en)| *en);
+    // Tal cual, en singular (lingotes, tablones, hachas) o en masculino (lana roja, espada encantada)
+    let una = frase.strip_suffix('s').unwrap_or(frase);
+    buscar(frase)
+        .or_else(|| buscar(una))
+        .or_else(|| buscar(frase.strip_suffix("es")?))
+        .or_else(|| buscar(&format!("{}o", una.strip_suffix('a')?)))
+}
+
+/// La búsqueda en inglés si lleva alguna palabra en español: «lingote de hierro» → «iron ingot».
+/// Lo que no está en el diccionario (el nombre de un mod, por ejemplo) se deja igual.
+pub fn traducir(q: &str) -> Option<String> {
+    const ENLACES: [&str; 11] = ["de", "del", "la", "el", "los", "las", "con", "para", "y", "un", "una"];
+    let q = llano(q);
+    let palabras: Vec<&str> = q.split_whitespace().collect();
+    let mut partes: Vec<&str> = Vec::new();
+    let mut traducida = false;
+    let mut i = 0;
+    while i < palabras.len() {
+        // Primero las expresiones de varias palabras: «mesa de trabajo» no es una mesa cualquiera
+        let hallada = (1..=3.min(palabras.len() - i))
+            .rev()
+            .find_map(|n| en_ingles(&palabras[i..i + n].join(" ")).map(|en| (n, en)));
+        if let Some((n, en)) = hallada {
+            partes.push(en);
+            traducida = true;
+            i += n;
+        } else {
+            if !ENLACES.contains(&palabras[i]) {
+                partes.push(palabras[i]);
+            }
+            i += 1;
+        }
+    }
+    // En inglés, lo que describe va delante
+    partes.reverse();
+    traducida.then(|| partes.join(" "))
+}
+
 /// 0 = igual, 1 = empieza así, 2 = alguna palabra empieza así, 3 = lo demás.
 fn parecido(nombre: &str, q: &str) -> u8 {
     let n = llano(nombre);
@@ -280,7 +360,7 @@ pub fn buscar(c: &Connection, q: &str) -> Consulta<Json> {
         8,
         "SELECT m.titulo, '', m.id, m.titulo, m.capitulo, m.icono
          FROM mision_fts JOIN mision m ON m.rowid = mision_fts.rowid
-         WHERE mision_fts MATCH ?1 ORDER BY bm25(mision_fts, 10, 4, 1) LIMIT 60",
+         WHERE mision_fts MATCH ?1 AND m.invisible = 0 ORDER BY bm25(mision_fts, 10, 4, 1) LIMIT 60",
         &["id", "titulo", "capitulo", "icono"],
     )?;
     let (_, objetos) = buscar_objetos(c, &q, None, 0, 24, false)?;
@@ -289,9 +369,7 @@ pub fn buscar(c: &Connection, q: &str) -> Consulta<Json> {
     )))
 }
 
-/// Busca por palabras y pone delante lo que se llama igual o empieza igual que lo escrito.
-/// Las dos primeras columnas de la consulta son el nombre con el que se compara y sus otros
-/// nombres, separados por comas.
+/// Resultados de lo escrito y, si estaba en español y queda sitio, los de su traducción.
 fn buscar_texto(
     c: &Connection,
     q: &str,
@@ -299,7 +377,30 @@ fn buscar_texto(
     sql: &str,
     columnas: &[&str],
 ) -> Consulta<String> {
-    let Some(consulta) = fts_palabras(q) else { return Ok("[]".into()) };
+    let mut filas = buscar_palabras(c, q, maximo, sql, columnas)?;
+    if filas.len() < maximo {
+        if let Some(ingles) = traducir(q) {
+            for f in buscar_palabras(c, &ingles, maximo, sql, columnas)? {
+                if filas.len() < maximo && !filas.contains(&f) {
+                    filas.push(f);
+                }
+            }
+        }
+    }
+    Ok(format!("[{}]", filas.join(",")))
+}
+
+/// Busca por palabras y pone delante lo que se llama igual o empieza igual que lo escrito.
+/// Las dos primeras columnas de la consulta son el nombre con el que se compara y sus otros
+/// nombres, separados por comas.
+fn buscar_palabras(
+    c: &Connection,
+    q: &str,
+    maximo: usize,
+    sql: &str,
+    columnas: &[&str],
+) -> Consulta<Vec<String>> {
+    let Some(consulta) = fts_palabras(q) else { return Ok(Vec::new()) };
     let q = llano(q);
     let mut st = c.prepare_cached(sql)?;
     let mut filas = st
@@ -318,8 +419,7 @@ fn buscar_texto(
         })?
         .collect::<Consulta<Vec<_>>>()?;
     filas.sort_by_key(|f| f.0); // estable: a igualdad se mantiene el orden de FTS
-    let textos: Vec<String> = filas.into_iter().take(maximo).map(|f| f.1).collect();
-    Ok(format!("[{}]", textos.join(",")))
+    Ok(filas.into_iter().take(maximo).map(|f| f.1).collect())
 }
 
 pub fn objetos(
@@ -353,29 +453,57 @@ fn buscar_objetos(
     let mut orden = String::from("o.peso DESC, o.nombre");
 
     if !q.is_empty() {
-        let prefijo = parametro(format!("{}%", like(q)));
-        let palabra = parametro(format!("% {}%", like(q)));
-        let igual = parametro(q.to_lowercase());
-        let empieza = format!("o.nombre LIKE {prefijo} ESCAPE '\\'");
-        let contiene = format!("o.nombre LIKE {palabra} ESCAPE '\\'");
+        // Escrito en español: se suma lo que sale en inglés, detrás de lo que se llama como lo escrito
+        let traduccion = traducir(q).and_then(|ingles| Some((fts_trigramas(&ingles).0?, ingles)));
+        let mut puestos = |q: &str, primero: u8| {
+            let prefijo = parametro(format!("{}%", like(q)));
+            let palabra = parametro(format!("% {}%", like(q)));
+            let igual = parametro(q.to_lowercase());
+            let empieza = format!("o.nombre LIKE {prefijo} ESCAPE '\\'");
+            let casos = format!(
+                "WHEN lower(o.nombre) = {igual} OR o.id = {igual} THEN {primero}
+                 WHEN {empieza} THEN {} WHEN o.nombre LIKE {palabra} ESCAPE '\\' THEN {} ",
+                primero + 1,
+                primero + 2
+            );
+            (empieza, casos)
+        };
+        let (empieza, mut casos) = puestos(q, 0);
+        if let Some((_, ingles)) = &traduccion {
+            casos += &puestos(ingles, 3).1;
+        }
+        let en_fts = |consulta: String| {
+            format!("o.rowid IN (SELECT rowid FROM objeto_fts WHERE objeto_fts MATCH {consulta})")
+        };
+        let mut escrito: Vec<String> = Vec::new();
         let (consulta, cortas) = fts_trigramas(q);
         if let Some(consulta) = consulta {
-            origen = "objeto_fts JOIN objeto o ON o.rowid = objeto_fts.rowid";
-            condiciones.push(format!("objeto_fts MATCH {}", parametro(consulta)));
+            let consulta = parametro(consulta);
+            escrito.push(if traduccion.is_some() {
+                en_fts(consulta)
+            } else {
+                origen = "objeto_fts JOIN objeto o ON o.rowid = objeto_fts.rowid";
+                format!("objeto_fts MATCH {consulta}")
+            });
             for corta in cortas {
                 let trozo = parametro(format!("%{}%", like(&corta)));
-                condiciones.push(format!(
+                escrito.push(format!(
                     "(o.nombre LIKE {trozo} ESCAPE '\\' OR o.id LIKE {trozo} ESCAPE '\\')"
                 ));
             }
         } else {
-            condiciones.push(empieza.clone());
+            escrito.push(empieza);
         }
-        orden = format!(
-            "CASE WHEN lower(o.nombre) = {igual} OR o.id = {igual} THEN 0
-                  WHEN {empieza} THEN 1 WHEN {contiene} THEN 2 ELSE 3 END,
-             o.peso DESC, length(o.nombre), o.nombre"
-        );
+        let escrito = escrito.join(" AND ");
+        condiciones.push(match traduccion {
+            Some((consulta, _)) => {
+                let traducido = en_fts(parametro(consulta));
+                casos += &format!("WHEN {traducido} THEN 6 ");
+                format!("(({escrito}) OR {traducido})")
+            }
+            None => escrito,
+        });
+        orden = format!("CASE {casos} ELSE 7 END, o.peso DESC, length(o.nombre), o.nombre");
     }
     if let Some(m) = mod_id {
         // El juego base tiene objetos, pero no sale en la tabla de mods
@@ -419,7 +547,8 @@ pub fn objeto(c: &Connection, id: &str) -> Consulta<Json> {
         "SELECT o.id, o.nombre, o.mod,
                 CASE o.mod WHEN 'minecraft' THEN 'Minecraft' ELSE m.nombre END AS modNombre, NULLIF(m.tutorial, '') AS tutorial,
                 (SELECT COUNT(DISTINCT receta) FROM receta_objeto WHERE objeto = o.id AND rol = 0) AS hace,
-                (SELECT COUNT(DISTINCT receta) FROM receta_objeto WHERE objeto = o.id AND rol = 1) AS usos
+                (SELECT COUNT(*) FROM (SELECT receta FROM receta_objeto WHERE objeto = o.id AND rol = 1 UNION
+                 SELECT r.receta FROM objeto_grupo g JOIN grupo_receta r ON r.grupo = g.grupo WHERE g.objeto = o.id)) AS usos
          FROM objeto o LEFT JOIN mod m ON m.id = o.mod WHERE o.id = ?1",
         [id],
     )
@@ -437,16 +566,20 @@ pub fn nombres(c: &Connection, ids: &[String]) -> Consulta<HashMap<String, Strin
 }
 
 /// Recetas de las que sale (rol 0) o en las que se gasta (rol 1) un objeto. Primero las de la
-/// mesa de crafteo y después por máquina.
+/// mesa de crafteo y después por máquina. Los huecos que aceptan muchos objetos (cualquier tablón,
+/// cualquier lana) no están en `receta_objeto` uno a uno, sino en un grupo.
 pub fn recetas(c: &Connection, id: &str, rol: u8, desde: u32, cuantos: u32) -> Consulta<Json> {
+    const SUYAS: &str = "SELECT receta FROM receta_objeto WHERE objeto = ?1 AND rol = ?2 UNION
+         SELECT r.receta FROM objeto_grupo g JOIN grupo_receta r ON r.grupo = g.grupo WHERE g.objeto = ?1 AND ?2 = 1";
     let total: u32 = c
-        .prepare_cached("SELECT COUNT(DISTINCT receta) FROM receta_objeto WHERE objeto = ?1 AND rol = ?2")?
+        .prepare_cached(&format!("SELECT COUNT(*) FROM ({SUYAS})"))?
         .query_row(params![id, rol], |f| f.get(0))?;
     let filas = lista(
         c,
-        "SELECT * FROM receta
-         WHERE id IN (SELECT receta FROM receta_objeto WHERE objeto = ?1 AND rol = ?2)
-         ORDER BY tipo NOT LIKE 'minecraft:crafting%', titulo, id LIMIT ?3 OFFSET ?4",
+        &format!(
+            "SELECT * FROM receta WHERE id IN ({SUYAS})
+             ORDER BY tipo NOT LIKE 'minecraft:crafting%', titulo, id LIMIT ?3 OFFSET ?4"
+        ),
         params![id, rol, cuantos, desde],
     )?;
     Ok(crudo(format!(r#"{{"total":{total},"filas":{filas}}}"#)))
@@ -481,21 +614,28 @@ struct Pendiente {
     /// 3 = capítulo principal que aún no toca, 4 = capítulo sin grupo.
     prioridad: u8,
     opcional: bool,
-    abre_otras: bool,
+    /// Misiones que hay que pasar antes, contando desde el principio de su cadena.
+    pasos: usize,
+    /// Misiones que quedan más accesibles al hacerla, contando toda la cadena.
+    abre: usize,
 }
 
 /// Misiones que ya se pueden hacer, de más a menos útiles para avanzar. La línea principal es el
 /// primer grupo con nombre; los capítulos sin grupo (bienvenida, recompensas y consejos) van al final.
 /// Un capítulo principal que aún no toca (queda algo por hacer en uno anterior) espera detrás de lo
-/// demás, salvo las misiones que continúan algo ya hecho en él.
+/// demás, salvo las misiones que continúan algo ya hecho en él. Mientras quede algo del primer capítulo
+/// principal no se propone nada que no sea suyo o continuación de lo hecho: a quien empieza, los jefes y
+/// los mods sueltos solo lo despistan.
 pub fn siguientes(c: &Connection, hechas: &[String], cuantas: usize) -> Consulta<Json> {
     let hechas: HashSet<&str> = hechas.iter().map(String::as_str).collect();
     let mut principal = String::new();
     let mut actual: Option<i64> = None;
-    let mut necesarias: HashSet<String> = HashSet::new();
+    let mut primero: Option<i64> = None;
+    let mut previas: HashMap<String, Vec<String>> = HashMap::new();
+    let mut siguen: HashMap<String, Vec<String>> = HashMap::new();
     let mut listas: Vec<Pendiente> = Vec::new();
     let mut st = c.prepare_cached(
-        "SELECT m.id, m.capitulo, m.deps, m.modo_deps, m.opcional, k.orden, COALESCE(k.grupo, '')
+        "SELECT m.id, m.capitulo, m.deps, m.modo_deps, m.opcional, k.orden, COALESCE(k.grupo, ''), m.invisible
          FROM mision m JOIN capitulo k ON k.id = m.capitulo ORDER BY k.orden, m.y, m.x",
     )?;
     let mut filas = st.query([])?;
@@ -505,17 +645,25 @@ pub fn siguientes(c: &Connection, hechas: &[String], cuantas: usize) -> Consulta
             principal.clone_from(&grupo);
         }
         let id: String = f.get(0)?;
-        if hechas.contains(id.as_str()) {
+        let orden: i64 = f.get(5)?;
+        let deps: Option<String> = f.get(2)?;
+        let deps: Vec<String> = deps.and_then(|d| serde_json::from_str(&d).ok()).unwrap_or_default();
+        for d in &deps {
+            siguen.entry(d.clone()).or_default().push(id.clone());
+        }
+        previas.insert(id.clone(), deps.clone());
+        if !grupo.is_empty() && grupo == principal {
+            primero.get_or_insert(orden);
+        }
+        // Las invisibles no salen en el mapa del juego: cuentan como paso previo, pero no se proponen
+        if hechas.contains(id.as_str()) || f.get::<_, Option<i64>>(7)?.unwrap_or(0) != 0 {
             continue;
         }
-        let orden: i64 = f.get(5)?;
         let opcional = f.get::<_, Option<i64>>(4)?.unwrap_or(0) != 0;
         let es_principal = !grupo.is_empty() && grupo == principal;
         if es_principal && !opcional {
             actual.get_or_insert(orden);
         }
-        let deps: Option<String> = f.get(2)?;
-        let deps: Vec<String> = deps.and_then(|d| serde_json::from_str(&d).ok()).unwrap_or_default();
         let modo: Option<String> = f.get(3)?;
         let cumplidas = deps.iter().filter(|d| hechas.contains(d.as_str())).count();
         let basta_una = modo.is_some_and(|m| m.contains("one"));
@@ -533,15 +681,24 @@ pub fn siguientes(c: &Connection, hechas: &[String], cuantas: usize) -> Consulta
                 2
             };
             let capitulo = f.get(1)?;
-            listas.push(Pendiente { id, capitulo, orden, prioridad, opcional, abre_otras: false });
+            listas.push(Pendiente { id, capitulo, orden, prioridad, opcional, pasos: 0, abre: 0 });
         }
-        necesarias.extend(deps);
     }
     drop(filas);
-    for m in &mut listas {
-        m.abre_otras = necesarias.contains(&m.id);
+    if actual.is_some() && actual == primero && listas.iter().any(|m| m.prioridad < 2) {
+        listas.retain(|m| m.prioridad < 2);
     }
-    listas.sort_by_key(|m| (m.prioridad, m.opcional, m.orden, !m.abre_otras));
+    let mut pasos = HashMap::new();
+    for m in &mut listas {
+        m.pasos = profundidad(&m.id, &previas, &mut pasos);
+        m.abre = alcance(&m.id, &siguen);
+    }
+    // En la línea principal, por orden de capítulo y de menos a más avanzadas; en lo demás, lo que más abre
+    listas.sort_by_key(|m| {
+        let principal = m.prioridad == 0;
+        let (capitulo, pasos) = if principal { (m.orden, m.pasos) } else { (0, 0) };
+        (m.prioridad, m.opcional, capitulo, pasos, Reverse(m.abre), m.orden, m.pasos)
+    });
     // Por separado, para que la variedad no adelante nunca a los capítulos sin grupo
     let (con_grupo, sin_grupo) = listas.into_iter().partition(|m| m.prioridad < 4);
     let mut elegidas = variar(con_grupo, cuantas);
@@ -560,6 +717,32 @@ pub fn siguientes(c: &Connection, hechas: &[String], cuantas: usize) -> Consulta
     }
     s.push(']');
     Ok(crudo(s))
+}
+
+/// Pasos que hay desde el principio de la cadena hasta una misión. Un ciclo cuenta como 0.
+fn profundidad<'a>(id: &'a str, previas: &'a HashMap<String, Vec<String>>, ya: &mut HashMap<&'a str, usize>) -> usize {
+    if let Some(&n) = ya.get(id) {
+        return n;
+    }
+    ya.insert(id, 0);
+    let deps = previas.get(id).map(Vec::as_slice).unwrap_or_default();
+    let n = deps.iter().filter(|d| previas.contains_key(*d)).map(|d| profundidad(d, previas, ya) + 1).max().unwrap_or(0);
+    ya.insert(id, n);
+    n
+}
+
+/// Cuántas misiones cuelgan de una, directa o indirectamente.
+fn alcance(id: &str, siguen: &HashMap<String, Vec<String>>) -> usize {
+    let mut vistas: HashSet<&str> = HashSet::new();
+    let mut cola = vec![id];
+    while let Some(m) = cola.pop() {
+        for s in siguen.get(m).into_iter().flatten() {
+            if vistas.insert(s) {
+                cola.push(s);
+            }
+        }
+    }
+    vistas.len()
 }
 
 /// Reparte la lista para que no salgan más de 4 seguidas de un capítulo mientras queden de otros.

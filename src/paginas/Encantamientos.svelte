@@ -27,7 +27,7 @@
   const GUIA = 'apothic-enchanting';
 </script>
 
-<div class="pagina">
+<div class="pagina" data-sitio>
   <div class="fondo" style:background-image={fondo('cat-rituales')}></div>
   <div class="ancho">
     <div class="pestanas" role="tablist">

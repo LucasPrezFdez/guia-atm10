@@ -2,6 +2,7 @@
 import { humanizar, cifra, tiempo, porcentaje, sinColores, leerJson } from './comun.mjs';
 import { partirPila, esLista, idsDeIngrediente } from './ingredientes.mjs';
 import { leerComponentes } from './snbt.mjs';
+import { piezasCultivo } from './cultivos.mjs';
 import { crearMaquinas } from './maquinas.mjs';
 
 const MAX = 12;
@@ -44,6 +45,8 @@ const MATERIALES = {
   fletching: 'minecraft:feather minecraft:paper minecraft:oak_leaves', grip: 'minecraft:leather minecraft:white_wool minecraft:phantom_membrane silentgear:fine_silk_cloth',
   lining: 'minecraft:leather minecraft:white_wool minecraft:slime_block minecraft:phantom_membrane silentgear:fine_silk_cloth', setting: 'minecraft:diamond minecraft:emerald minecraft:amethyst_shard minecraft:quartz minecraft:lapis_lazuli',
 };
+/** Neo Vitae: orbes de sangre por nivel, del 0 al 5 (data_maps/item/blood_orb_stats.json). */
+const ORBES = 'weak apprentice magician master archmage transcendent'.split(' ').map((x) => `neovitae:blood_orb_${x}`);
 const ES_FLUIDO = /fluid|chemical|solvent/i, NO_FLUIDO = /^item|_item|Items|pedestal/;
 
 const TICKS = new Set('duration time ticks cookingtime cookingTime cooking_time cookTime processingTime processing_time processing_duration grow_time craftingDuration incubationtime infusing_time repairTime burn_time burnTime filter_time duration_ticks crushing_time crystallize_time distillationTime'.split(' '));
@@ -63,6 +66,9 @@ const NOTAS = {
   fluidDrain: (v) => cifra(v) + ' mB', durability: (v) => 'Repara ' + cifra(v), boost: (v) => 'Mejora ×' + cifra(v), strength: (v) => 'Fuerza ' + cifra(v),
 };
 
+/** Principio de la nota de los ingredientes que no se han sabido leer. */
+export const SIN_IDENTIFICAR = 'Ingrediente sin identificar: ';
+
 const ROMANOS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const romano = (n) => ROMANOS[n] || String(n);
 const sinNs = (s) => String(s).replace(/^#?[a-z0-9_.-]+:/, '');
@@ -81,7 +87,7 @@ export function crearTraductor(m) {
   const existe = (id) => {
     if (objetos.has(id)) return true;
     if (!id || !id.includes(':') || !m.deModCargado(id) || id === 'minecraft:air' || fluidos.has(id)) return false;
-    if (!m.nombres.has(id) && !f.modelos.has(id)) return false;
+    if (m.fantasmas.has(id) || (!m.nombres.has(id) && !f.modelos.has(id))) return false;
     objetos.add(id);
     return true;
   };
@@ -95,6 +101,13 @@ export function crearTraductor(m) {
     return [`${ns}:${r}_spawn_egg`, `${ns}:spawn_egg_${r}`, `${ns}:${r}_egg`].find((x) => objetos.has(x)) || '';
   };
   const abeja = (id) => (objetos.has('productivebees:spawn_egg_' + sinNs(id)) ? 'productivebees:spawn_egg_' + sinNs(id) : /^minecraft:bee$/.test(id) ? 'minecraft:bee_spawn_egg' : 'productivebees:spawn_egg_configurable_bee');
+
+  /** Texto de un nombre puesto a mano: llega como JSON de Minecraft, a veces dentro de una cadena. */
+  const textoDe = (v) => {
+    if (typeof v === 'string') { const j = /^\s*[[{"]/.test(v) ? leerJson(v) : null; return j ? textoDe(j) : v; }
+    if (esLista(v)) return v.map(textoDe).join('');
+    return v && typeof v === 'object' && !v.translate ? textoDe(v.text ?? '') + textoDe(v.extra || []) : '';
+  };
 
   /** Qué tiene de especial un objeto según sus componentes: «Unbreaking III», «Abeja: Iron Bee»… */
   function describir(componentes, id) {
@@ -112,6 +125,10 @@ export function crearTraductor(m) {
       else if (k === 'spell_container') { for (const s of v?.data || v?.spells || []) if (s?.id) salida.push((t('spell.' + s.id.replace(':', '.')) || humanizar(sinNs(s.id))) + (s.level ? ', nivel ' + s.level : '')); }
       else if (/^(gem|rarity|purity|affix_rarity|program|focus|lumen|wood_type|storage_type)$/.test(k) && typeof v === 'string') salida.push(humanizar(sinNs(v)));
       else if (/fluid/.test(k) && v && typeof v === 'object') { const q = v.fluid && typeof v.fluid === 'object' ? v.fluid : v; if (q.id) salida.push(`${q.amount ? cifra(q.amount) + ' mB de ' : ''}${nombrarFluido(q.id)}`); }
+      else if (k === 'custom_name') { const n = sinColores(textoDe(v)).trim(); if (n) salida.push(`con el nombre «${n}»`); }
+      else if (/^ae2wtlib:has_.*_terminal$/.test(clave)) salida.push('con ' + humanizar(k.slice(4)));
+      else if (clave === 'ae2:stored_energy' && v > 0) salida.push(cifra(v) + ' AE guardados');
+      else if (clave === 'enderio:conduit' && typeof v === 'string') salida.push(t('conduit.' + v.replace(':', '.')) || humanizar(sinNs(v)));
       else if (k === 'energy' && typeof v === 'number' && v > 0) salida.push(cifra(v) + ' FE guardados');
     }
     return salida.filter(Boolean);
@@ -211,6 +228,17 @@ export function crearTraductor(m) {
     return h;
   }
 
+  /** Un hueco que acepta cualquiera de los objetos de `ids`. */
+  function deVarios(ids, c) {
+    const todos = ids.filter(existe);
+    if (!todos.length) return null;
+    const h = { o: ordenar(todos, ctx.ns).slice(0, MAX), n: c.n ?? 1 };
+    listas.set(h, todos);
+    return h;
+  }
+  /** Cubos llenos de un fluido o de cualquiera de una etiqueta. */
+  const cubosDe = (fluido, tag) => (tag ? miembros('fluid', tag) : [fluido]).flatMap((x) => [x + '_bucket', x.replace(/:(?:flowing|still)_|_(?:still|source)$/g, (s) => (s[0] === ':' ? ':' : '')) + '_bucket']);
+
   const INGREDIENTES = {  // tipos de ingrediente propios de algún mod
     'mysticalagriculture:crop_component': (v, c) => {
       const q = cultivos.get(v.crop);
@@ -241,6 +269,17 @@ export function crearTraductor(m) {
     'apotheosis:gem': (v, c) => { nota((v.purity ? 'Pureza ' + humanizar(v.purity) : 'Gema') + (v.gem ? ': ' + (t('item.apotheosis.gem.' + v.gem) || humanizar(sinNs(v.gem))) : '')); return deObjeto('apotheosis:gem', c); },
     'minecolonies:food': (v, c) => deObjeto('minecraft:rotten_flesh', c),
     'minecolonies:plant': () => null,
+    'neovitae:orb_tier': (v, c) => { if (v.tier > 0) nota(`Orbe de sangre de nivel ${v.tier} o más`); return deVarios(ORBES.slice(v.tier || 0), c); },
+    'enderio:conduit': (v, c) => deObjeto('enderio:conduit', c, { 'enderio:conduit': v.conduit_type }),
+    // Tablones que no tienen cajón propio: el roble y los de otros mods
+    'functionalstorage:woodless': (v, c) => deVarios(['minecraft:oak_planks', ...miembros('item', 'minecraft:planks').filter((x) => !x.startsWith('minecraft:'))], c),
+    'apotheosis:spawn_egg': (v, c) => { nota('Vale cualquier huevo generador'); return deVarios([...objetos].filter((x) => /_spawn_egg$|[:/]spawn_egg[_/]/.test(x)), c); },
+    'sophisticatedstorage:non_sophisticated_chest': (v, c) => deVarios(miembros('item', 'c:chests').filter((x) => !x.startsWith('sophisticatedstorage:')), c),
+    'sophisticatedstorage:base_tier_wooden_storage': (v, c) => deEtiquetaDeObjetos('sophisticatedstorage:base_tier_wooden_storage', c),
+    'astralsorcery:lumen_bindable': (v, c) => { nota('Vale cualquier armadura, arma, herramienta de minería, botella de agua o Stardew'); return deObjeto('astralsorcery:stardew', c); },
+    'astralsorcery:has_stored_lumen': () => { nota('Hace falta cualquier objeto con lumen guardado'); return null; },
+    'tombstone:impregnated_bone_needle': (v, c) => { nota(`Bone Needle: impregnada con una criatura (por ejemplo, ${nombreEntidad(v.sample_entity_type)})`); return deObjeto('tombstone:bone_needle', c); },
+    'mob_grinding_utils:fluid': (v, c) => { const x = v.value || {}; return deVarios(cubosDe(String(x.fluid?.id || x.fluid || ''), x.Tag), c); },
   };
 
   // Moonlight: la misma receta de madera de roble con otra madera
@@ -251,6 +290,8 @@ export function crearTraductor(m) {
     return nuevo ? { ...h, o: [nuevo] } : h;
   };
 
+  /** Un tipo de ingrediente que aún no se entiende: se dice en las notas en vez de dejar el hueco vacío sin más. */
+  const sinIdentificar = (tipo) => { if (tipo.includes(':')) nota(SIN_IDENTIFICAR + humanizar(sinNs(tipo))); };
   const numero = (x) => (typeof x === 'number' && Number.isFinite(x) ? x : undefined);
 
   function hueco(v, c) {
@@ -321,7 +362,7 @@ export function crearTraductor(m) {
     if (v.block?.id) return acabar(deBloqueONada(v.block.id, q));
     const id = v.item || v.id || (typeof v.items === 'string' ? v.items : '');
     if (esLista(v.items)) return acabar(huecos(v.items, { ...q, alternativas: true })[0] || null);
-    if (!id) return null;
+    if (!id) { sinIdentificar(tipo); return null; }
     if (String(id)[0] === '#') return acabar(deEtiquetaDeObjetos(id, q));
     // «amount» sin «count» son mB: solo los fluidos y los químicos se miden así
     if (esDeFluido || (sinCuenta && c.fluido !== false && !v.item && (v.amount > 1 || !objetos.has(id)))) return acabar(deFluido(id, q));
@@ -442,7 +483,7 @@ export function crearTraductor(m) {
     'botanypots:soil': (j) => ({ input: j.input, growth_modifier: j.growth_modifier, yield_modifier: j.yield_modifier, _: nota('Sirve de suelo') }),
     'botanypots:fertilizer': (j) => ({ held_item: j.held_item, _: nota('Acelera el crecimiento') }),
     'botanypots:crop': (j) => { if (j.drops?.table_id) nota('Botín: ' + humanizar(sinNs(j.drops.table_id))); return { input: j.input, soil: j.soil, grow_time: j.grow_time, results: [].concat(j.drops?.items || (esLista(j.drops) ? j.drops.flatMap((d) => d.items || []) : [])) }; },
-    'botanypotsmystical:mystical_crop': (j) => { const c = cultivos.get(j.crop_id); return { input: { item: j.crop_id + '_seeds' }, results: [{ id: j.crop_id + '_essence' }, { id: j.crop_id + '_seeds' }], _: c?.esencia && nota('Suelo: la farmland de su nivel') }; },
+    'botanypotsmystical:mystical_crop': (j) => { const c = cultivos.get(j.crop_id), { esencia, semillas } = piezasCultivo(j.crop_id); if (c?.apagado) return null; return { input: { item: semillas }, results: [{ id: esencia }, { id: semillas }], _: c?.tierra && nota(`Suelo: la farmland de su nivel (${nombrar(c.tierra)})`) }; },
     'envirotech:void_miner_drops': (j) => {
       const pesos = (j.config || []).filter((x) => x.weight);
       nota('Programa: ' + (j.programs || []).map((p) => humanizar(sinNs(p))).join(', '));
@@ -623,7 +664,12 @@ export function crearTraductor(m) {
       for (const s of filas) for (let x = 0; x < ancho; x++) {
         const c = s[x];
         if (!c || c === ' ' || !(c in j.key)) { rejilla.push(null); continue; }
-        hechos[c] ??= huecos(j.key[c], { alternativas: true })[0] || null;
+        if (!(c in hechos)) {
+          const habia = ctx.notas.size, v = j.key[c];
+          hechos[c] = huecos(v, { alternativas: true })[0] || null;
+          const id = v?.item || v?.id || (typeof v === 'string' ? v : '');
+          if (!hechos[c] && v && ctx.notas.size === habia && !/^(?:minecraft:)?air$/.test(id)) nota(SIN_IDENTIFICAR + humanizar(sinNs(v.type || id || c)));
+        }
         rejilla.push(hechos[c]);
       }
     }
@@ -658,6 +704,7 @@ export function crearTraductor(m) {
     // Recetas que devuelven el mismo objeto que entra (vaciar, limpiar): no enseñan a hacer nada
     if (!ancho && !ajuste && sueltas.length === 1 && fuera.length === 1 && sueltas[0].o.length === 1 && sueltas[0].o[0] === fuera[0].o[0] && sueltas[0].n >= fuera[0].n && !ctx.notas.size) { contar(cuenta.tiradas, tipo); return null; }
 
+    for (const h of [...sueltas, ...fuera]) if (h?.o.length === MAX) { const n = new Set(citados(h)).size; if (n > MAX) h.m = n; }
     let { titulo, maquina } = maquinaDe(tipo, ancho > 0);
     if (ctx.maquina && objetos.has(ctx.maquina)) { maquina = ctx.maquina; if (titulo !== 'Hephaestus Forge') titulo = nombrar(maquina); }
     return { id, tipo, titulo, maquina, ancho, alto, entradas: sueltas, salidas: fuera, notas: [...ctx.notas], estado: estado || '', completa: hay(fuera) && hay(sueltas) };

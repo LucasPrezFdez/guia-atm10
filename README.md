@@ -26,6 +26,8 @@ Está probado con ATM10 8.7 instalado desde CurseForge. Con otro lanzador, elige
 
 Cerrar la ventana no cierra el programa: se queda en la bandeja esperando. Para cerrarlo del todo, «Salir» en la bandeja.
 
+**Ruta a la ATM Star:** desde el inicio. Diez etapas con qué hacer, por qué, qué evitar y cuándo seguir. Con la partida conectada, los objetivos se marcan solos según tus misiones; también puedes marcarlos a mano. El inicio enseña tu siguiente paso y un consejo según tu etapa, la dimensión en la que estás, tu vida y tu hambre.
+
 **Guardados:** pulsa la estrella de los mods que te interesen. No hay límite. El cofre de abajo a la izquierda los enseña todos, y ahí eliges cuáles van en las teclas 7 y 8 de la barra.
 
 **Ver el crafteo:** pon el ratón sobre cualquier objeto y pulsa Shift. Sale la mesa de crafteo, o la pantalla de la máquina del mod, con cada cosa en su casilla. Mantén la tecla para echar un vistazo, o dale un toque para dejarlo abierto y seguir con los ingredientes. La rueda del ratón pasa de una receta a otra.
@@ -65,7 +67,7 @@ Los generadores buscan ATM10 donde lo instala CurseForge. Si lo tienes en otro s
 | `ATM10_TUTORIALES` | Carpeta de los tutoriales |
 | `ATM10_SALIDA` | Dónde dejar los datos generados |
 
-Para repetir solo una parte: `npm run datos`, `npm run iconos` o `npm run interfaz`. `node tools/datos/comprobar.mjs` avisa si falta algo. Si un cambio necesita que todo el mundo prepare los datos de nuevo, sube el número de `tools/formato.txt`.
+Para repetir solo una parte: `npm run datos`, `npm run iconos` o `npm run interfaz`. `node tools/datos/comprobar.mjs` avisa si falta algo y `node tools/datos/comprobar-ruta.mjs`, si la ruta cita algo que ya no existe. Si un cambio necesita que todo el mundo prepare los datos de nuevo, sube el número de `tools/formato.txt`.
 
 | Carpeta | Contenido |
 |---|---|

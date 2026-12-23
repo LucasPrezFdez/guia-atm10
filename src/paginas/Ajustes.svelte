@@ -7,7 +7,10 @@
   import { codigoDe, nombreDe, RESERVADAS } from '../lib/teclas';
 
   let ocupado = $state(false);
-  let error = $state('');
+  // Cada fallo sale en su apartado, junto a lo que se ha pulsado
+  let fallo = $state({ donde: '', texto: '' });
+  const falla = (donde: string) => (e: unknown) => { fallo = { donde, texto: String(e) }; };
+  const limpia = () => { fallo = { donde: '', texto: '' }; };
   let inicia = $state(false);
   let atajo = $state('');
   let versionInstalada = $state<string | null>(null);
@@ -18,17 +21,17 @@
   const c = $derived(juego.conexion);
 
   async function haz(f: () => Promise<any>, aviso?: string) {
-    ocupado = true; error = ''; suena('clic');
+    ocupado = true; limpia(); suena('clic');
     try { juego.conexion = await f(); if (aviso) { avisar({ titulo: 'Hecho', texto: aviso, icono: 'i/minecraft:ender_eye' }); suena('orbe'); } }
-    catch (e) { error = String(e); }
+    catch (e) { falla('conexion')(e); }
     ocupado = false;
   }
   function alterna(k: 'sonido' | 'letraClara') {
     ajustes[k] = !ajustes[k]; guardarAjustes(); suena('clic');
   }
-  async function preparar() { suena('clic'); error = ''; try { await api.preparar(); } catch (e) { error = String(e); } }
-  async function cambiaEncima() { suena('clic'); try { juego.encima = await api.siempreEncima(!juego.encima); } catch (e) { error = String(e); } }
-  async function cambiaInicio() { suena('clic'); try { inicia = await api.autoarranque(!inicia); } catch (e) { error = String(e); } }
+  async function preparar() { suena('clic'); limpia(); await api.preparar().catch(falla('datos')); }
+  async function cambiaEncima() { suena('clic'); limpia(); await api.siempreEncima(!juego.encima).then((x) => { juego.encima = x; }).catch(falla('ventana')); }
+  async function cambiaInicio() { suena('clic'); limpia(); await api.autoarranque(!inicia).then((x) => { inicia = x; }).catch(falla('ventana')); }
   function eligeTecla(e: KeyboardEvent) {
     e.preventDefault(); e.stopPropagation();
     if (e.key === 'Escape') { eligiendo = false; noVale = ''; return; }
@@ -44,8 +47,8 @@
     if (e.key === 'Escape') { escuchando = false; return; }
     if (['Control', 'Alt', 'Shift', 'Meta'].includes(e.key) || !(e.ctrlKey || e.altKey)) return;
     const t = [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', e.code.replace(/^(Key|Digit)/, '')].filter(Boolean).join('+');
-    escuchando = false;
-    try { atajo = await api.atajo(t); suena('orbe'); } catch (x) { error = String(x); }
+    escuchando = false; limpia();
+    await api.atajo(t).then((x) => { atajo = x; suena('orbe'); }).catch(falla('ventana'));
   }
 </script>
 
@@ -58,12 +61,14 @@
   </button>
 {/snippet}
 
+{#snippet aviso(donde: string)}{#if fallo.donde === donde}<p class="error" role="alert">{fallo.texto}</p>{/if}{/snippet}
+
 {#snippet carpeta()}
   <button class="boton" disabled={ocupado} onclick={() => haz(() => api.elegirInstancia())}>{c?.instancia ? 'Usar otra carpeta' : 'Elegir carpeta'}</button>
   {#if c?.carpetaElegida}<button class="boton" disabled={ocupado} onclick={() => haz(() => api.elegirInstancia(''))}>Buscarla sola</button>{/if}
 {/snippet}
 
-<div class="pagina">
+<div class="pagina" data-sitio>
   <div class="fondo" style:background-image={fondo('tierra')}></div>
   <div class="ancho">
     <h1 class="sombra">Ajustes</h1>
@@ -86,7 +91,7 @@
           <p>No encuentro ATM10 en este PC. Elige tú la carpeta: en CurseForge se ve con los tres puntos del pack y «Abrir carpeta».</p>
           <div class="fila">{@render carpeta()}</div>
         {/if}
-        {#if error}<p class="error" role="alert">{error}</p>{/if}
+        {@render aviso('conexion')}
       </section>
 
       <section class="panel">
@@ -97,6 +102,7 @@
           <p>Sacados de tu ATM10{datos.resumen ? ` ${datos.resumen.version}` : ''}. Cuando actualices el modpack, prepárala otra vez.</p>
         {/if}
         <div class="fila"><button class="boton" disabled={ocupado || !c?.instancia} onclick={preparar}>Preparar otra vez</button></div>
+        {@render aviso('datos')}
       </section>
 
       <section class="panel">
@@ -122,6 +128,7 @@
           <span><b>Atajo para abrir y esconder</b><i>Funciona también dentro del juego</i></span>
           <button class="boton" class:activo={escuchando} onclick={() => { suena('clic'); escuchando = !escuchando; }}>{escuchando ? 'Pulsa las teclas…' : atajo || 'Sin atajo'}</button>
         </div>
+        {@render aviso('ventana')}
         <button class="boton salir" onclick={() => api.salir()}>Cerrar del todo</button>
       </section>
       {#if datos.resumen}<p class="pie">Imágenes, letra y sonidos sacados de tu propia instalación de Minecraft.</p>{/if}

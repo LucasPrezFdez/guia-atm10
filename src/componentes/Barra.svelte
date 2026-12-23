@@ -46,7 +46,7 @@
         {#each comida as c}<span class="pic" style:background-image="{c ? `url(http://icono.localhost/mc/gui/hud/food_${c}.png), ` : ''}url(http://icono.localhost/mc/gui/hud/food_empty.png)"></span>{/each}
       </div>
     </div>
-    <button class="xp" onclick={() => ir({ p: 'misiones' })} aria-label="Misiones completadas" use:ayuda={() => ({ titulo: 'Misiones', color: 'var(--verde)', lineas: [sabe ? `${num(hechas().size)} de ${num(total)} completadas` : 'Esperando a que lleguen del servidor'] })} transition:fly={{ y: 20, duration: 200 }}>
+    <button class="xp" onclick={() => ir({ p: 'misiones' })} aria-label="Misiones completadas" use:ayuda={() => ({ titulo: 'Misiones', color: 'var(--verde)', lineas: sabe ? [`${num(hechas().size)} de ${num(total)} completadas`, 'No es tu nivel de experiencia'] : ['Esperando a que lleguen del servidor'] })} transition:fly={{ y: 20, duration: 200 }}>
       <span class="relleno" style:width="{Math.max(parte * 100, hechas().size ? 1 : 0)}%"></span>
       {#if sabe}<b>{num(hechas().size)}</b>{/if}
     </button>
@@ -93,5 +93,7 @@
   .luz { width: 10px; height: 10px; flex: none; background: #555; box-shadow: 0 0 0 2px #000; }
   .vivo .luz { background: var(--verde); }
   .estado:hover { color: #fff; }
+  /* Con poca altura, la vida y el hambre sobran: están en Jugador y taparían un tercio de la página */
+  @media (max-height: 720px) { .vida { display: none; } .alto { height: 150px; } }
   @media (max-width: 1080px) { .estado span:last-child { display: none; } }
 </style>

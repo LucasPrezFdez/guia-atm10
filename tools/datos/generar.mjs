@@ -12,7 +12,7 @@ import { leerTutoriales } from './tutoriales.mjs';
 
 const inicio = Date.now();
 const paso = (t) => console.log(`${((Date.now() - inicio) / 1000).toFixed(1).padStart(5)} s  ${t}`);
-/** Las etiquetas con más miembros que esto solo se indexan por los objetos que se ven en el hueco. */
+/** Los huecos que aceptan más objetos que esto (tablones, lana, cristal…) se guardan una vez como grupo, no objeto a objeto. */
 const MAX_INDICE = 64;
 
 // ───────────────────────── Recetas ─────────────────────────
@@ -61,6 +61,7 @@ modPrincipal.set('irons_patreon_lib', 'irons_lib');
 const modDe = (id) => { const ns = id.split(':')[0]; return mods.has(ns) ? ns : modPrincipal.get(ns) || ns; };
 
 // ───────────────────────── Índice receta ↔ objeto ─────────────────────────
+const grupos = new Map(), filasGrupo = [];  // «a|b|c…» → {n, l}
 const filasIndice = [], pesos = new Map(), usados = new Set();
 for (const r of recetas) {
   const ya = new Set();
@@ -71,6 +72,12 @@ for (const r of recetas) {
       // En los cinceles vale cualquiera del grupo: basta con enlazar el bloque base, o el índice se llenaría de repeticiones
       const lista = CINCELES.has(r.tipo) && rol ? h.o.slice(0, 1) : todos.length > MAX_INDICE ? h.o : [...new Set([...h.o, ...todos])];
       for (const o of h.o) usados.add(o);
+      if (rol && todos.length > MAX_INDICE && !CINCELES.has(r.tipo)) {
+        const l = [...new Set(todos)].sort(), k = l.join('|');
+        if (!grupos.has(k)) { grupos.set(k, { n: grupos.size + 1, l }); for (const o of l) usados.add(o); }
+        const { n } = grupos.get(k);
+        if (!ya.has(n)) { ya.add(n); filasGrupo.push([n, r.id]); }
+      }
       for (const o of lista) {
         usados.add(o);
         const k = rol + o;
@@ -87,7 +94,7 @@ for (const r of recetas) {
   const x = mods.get(r.mod);
   if (x) x.recetas++;
 }
-paso(`${cifra(filasIndice.length)} enlaces entre recetas y objetos`);
+paso(`${cifra(filasIndice.length)} enlaces entre recetas y objetos, y ${cifra(filasGrupo.length)} con ${grupos.size} grupos grandes`);
 
 // ───────────────────────── Tutoriales y misiones ─────────────────────────
 const { tutoriales, categorias, tutorialDeMod } = leerTutoriales(m, pesos, mods);
@@ -120,8 +127,10 @@ CREATE TABLE objeto(id TEXT PRIMARY KEY, nombre TEXT, mod TEXT, bloque INT, peso
 CREATE VIRTUAL TABLE objeto_fts USING fts5(nombre, id, content='objeto', tokenize='trigram');
 CREATE TABLE receta(id TEXT PRIMARY KEY, tipo TEXT, titulo TEXT, maquina TEXT, mod TEXT, ancho INT, alto INT, entradas TEXT, salidas TEXT, notas TEXT, estado TEXT);
 CREATE TABLE receta_objeto(objeto TEXT, rol INT, receta TEXT, PRIMARY KEY(objeto, rol, receta)) WITHOUT ROWID;
+CREATE TABLE objeto_grupo(objeto TEXT, grupo INT, PRIMARY KEY(objeto, grupo)) WITHOUT ROWID;
+CREATE TABLE grupo_receta(grupo INT, receta TEXT, PRIMARY KEY(grupo, receta)) WITHOUT ROWID;
 CREATE TABLE capitulo(id TEXT PRIMARY KEY, grupo TEXT, orden INT, titulo TEXT, icono TEXT, total INT, imagenes TEXT);
-CREATE TABLE mision(id TEXT PRIMARY KEY, capitulo TEXT, x REAL, y REAL, tam REAL, forma TEXT, titulo TEXT, subtitulo TEXT, texto TEXT, icono TEXT, deps TEXT, tareas TEXT, premios TEXT, opcional INT, modo_deps TEXT);
+CREATE TABLE mision(id TEXT PRIMARY KEY, capitulo TEXT, x REAL, y REAL, tam REAL, forma TEXT, titulo TEXT, subtitulo TEXT, texto TEXT, icono TEXT, deps TEXT, tareas TEXT, premios TEXT, opcional INT, modo_deps TEXT, invisible INT);
 CREATE VIRTUAL TABLE mision_fts USING fts5(titulo, subtitulo, texto, content='mision', tokenize='unicode61 remove_diacritics 2');
 BEGIN;`);
 
@@ -143,8 +152,10 @@ meter('objeto_fts', 'rowid,nombre,id', objetos, (o, i) => [i + 1, o[1], o[0]]);
 meter('receta', 'id,tipo,titulo,maquina,mod,ancho,alto,entradas,salidas,notas,estado', recetas, (r) => [r.id, r.tipo, r.titulo, r.maquina || null, r.mod, r.ancho, r.alto, ...r.json, r.estado]);
 filasIndice.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1] || (a[2] < b[2] ? -1 : 1)));
 meter('receta_objeto', 'objeto,rol,receta', filasIndice);
+meter('objeto_grupo', 'objeto,grupo', [...grupos.values()].flatMap(({ n, l }) => l.map((o) => [o, n])));
+meter('grupo_receta', 'grupo,receta', filasGrupo);
 meter('capitulo', 'id,grupo,orden,titulo,icono,total,imagenes', capitulos, (c) => [c.id, c.grupo, c.orden, c.titulo, c.icono, c.total, j(c.imagenes)]);
-meter('mision', 'rowid,id,capitulo,x,y,tam,forma,titulo,subtitulo,texto,icono,deps,tareas,premios,opcional,modo_deps', misiones, (q, i) => [i + 1, q.id, q.capitulo, q.x, q.y, q.tam, q.forma, q.titulo, q.subtitulo, q.texto, q.icono, j(q.deps), j(q.tareas), j(q.premios), q.opcional, q.modo_deps]);
+meter('mision', 'rowid,id,capitulo,x,y,tam,forma,titulo,subtitulo,texto,icono,deps,tareas,premios,opcional,modo_deps,invisible', misiones, (q, i) => [i + 1, q.id, q.capitulo, q.x, q.y, q.tam, q.forma, q.titulo, q.subtitulo, q.texto, q.icono, j(q.deps), j(q.tareas), j(q.premios), q.opcional, q.modo_deps, q.invisible]);
 meter('mision_fts', 'rowid,titulo,subtitulo,texto', misiones, (q, i) => [i + 1, q.titulo, q.subtitulo, q.texto]);
 
 const totales = { mods: mods.size, categorias: categorias.length, tutoriales: tutoriales.length, objetos: objetos.length, recetas: recetas.length, recetas_completas: completas, capitulos: capitulos.length, misiones: misiones.length };

@@ -140,6 +140,9 @@
   },
   "fluidos": {
    "mekanism:hydrogen": "#ffffff",
+   "mekanism:deuterium": "#ff3232",
+   "mekanism:tritium": "#64ff70",
+   "mekanism:fusion_fuel": "#7e007d",
    "mekanism:water_vapor": "mekanism:liquid/steam",
    "mekanism:aqua": "mekanism:pigment/base#38e8d4",
    "mekanism:dark_red": "mekanism:pigment/base#a01818",

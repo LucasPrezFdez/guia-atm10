@@ -21,7 +21,8 @@
     if (hueco?.u) lineas.push(`${num(cant)} ${hueco.u}`);
     if (hueco?.p != null && hueco.p < 1) lineas.push(`Probabilidad: ${num(+(hueco.p * 100).toFixed(2))} %`);
     if (hueco?.c) lineas.push('No se gasta');
-    if (hueco?.t) lineas.push(`Vale cualquiera de #${hueco.t}`);
+    if (hueco?.t) lineas.push(`Vale cualquiera de #${hueco.t}${hueco.m ? ` (${num(hueco.m)} objetos)` : ''}`);
+    else if (hueco?.m) lineas.push(`Valen ${num(hueco.m)} objetos distintos`);
     const n = id ? tengo(id) : 0;
     if (n) lineas.push(`Llevas ${num(n)} encima`);
     return { titulo: nombre(x) || '…', lineas, mod: x.split(':')[0], pista: id ? pistaObjeto() : undefined };

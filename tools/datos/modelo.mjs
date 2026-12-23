@@ -1,14 +1,29 @@
 // Junta las fuentes, decide qué recetas carga el juego y les aplica los scripts del pack.
 import { readFileSync } from 'node:fs';
-import { INSTANCIA, leerJson, humanizar } from './comun.mjs';
+import { INSTANCIA, leerJson, humanizar, recorrer } from './comun.mjs';
 import { reunir } from './fuentes.mjs';
 import { crearEvaluador } from './condiciones.mjs';
 import { crearSimulador } from './kubejs.mjs';
 import { nombresDirectos, crearNombrador } from './objetos.mjs';
-import { leerCultivos } from './cultivos.mjs';
+import { leerCultivos, piezasCultivo } from './cultivos.mjs';
 import { idsDeSalida } from './ingredientes.mjs';
 
 const conf = (n) => leerJson(readFileSync(INSTANCIA + '/config/almostunified/' + n + '.json')) || {};
+
+// BiblioCraft y Dyenamics and Friends traen modelos de muebles para mods ajenos, pero solo los registran si ese mod está
+const MUEBLES = /^(?:bibliocraft|dyenamicsandfriends):/;
+const AJENOS = `another_furniture biomesoplenty butchercraft clayworks cobblemon deep_aether expandeddelight extradelight furnish garnished gtceu hexerei
+ mirthdew_encore mynethersdelight oreganized quark roots suppsquared thaumon tropicraft vampirism werewolves witchery wwizardry`.split(/\s+/);
+
+/** Objetos con modelo y nombre que el juego no llega a registrar. Ante la duda, no se quita nada. */
+function buscarFantasmas(f, mods, nombres) {
+  const s = new Set(['actuallyadditions:coffee_seeds']);  // solo queda su nombre: ahora se plantan los granos
+  const faltan = AJENOS.filter((x) => !mods.has(x)).map((x) => new RegExp(`[:_/]${x}[_/]`));
+  for (const id of [...f.modelos, ...nombres.keys()]) if (MUEBLES.test(id) && faltan.some((x) => x.test(id))) s.add(id);
+  // Generator Galore dice en su configuración qué generadores no tienen versión de 64
+  for (const r of recorrer(INSTANCIA + '/config/generatorgalore/generator')) if (leerJson(readFileSync(r))?.has64x === false) s.add(`generatorgalore:${r.split('/').pop().replace('.json', '')}_generator_64x`);
+  return s;
+}
 
 export async function prepararModelo({ sinSawmill = false } = {}) {
   const f = await reunir();
@@ -36,9 +51,10 @@ export async function prepararModelo({ sinSawmill = false } = {}) {
   const objetos = new Set(), citados = new Set();
   for (const l of f.etiquetas.item.values()) for (const v of l) if (v[0] !== '#') citados.add(v);
   for (const j of recetas.values()) for (const s of idsDeSalida(j)) citados.add(s);
+  const fantasmas = buscarFantasmas(f, mods, nombres);
   const deModCargado = (id) => mods.has(id.split(':')[0]);
-  for (const id of f.modelos) if (nombres.has(id) || (citados.has(id) && deModCargado(id))) objetos.add(id);
-  for (const id of nombres.keys()) if (citados.has(id) && deModCargado(id) && !id.includes('.')) objetos.add(id);
+  for (const id of f.modelos) if (!fantasmas.has(id) && (nombres.has(id) || (citados.has(id) && deModCargado(id)))) objetos.add(id);
+  for (const id of nombres.keys()) if (citados.has(id) && deModCargado(id) && !id.includes('.') && !fantasmas.has(id)) objetos.add(id);
 
   // ── Unificación: qué objeto queda de cada material ──
   const materiales = conf('unification/materials'), etiquetasExtra = conf('tags').tag_substitutions || {};
@@ -50,9 +66,11 @@ export async function prepararModelo({ sinSawmill = false } = {}) {
   const abejas = new Map();
   const cultivos = leerCultivos(f.clases, mods);
   // Los cultivos del pack registran su esencia y sus semillas al arrancar
+  const plantas = new Set();
   for (const [id, c] of cultivos) {
     if (c.apagado) continue;
-    const ns = id.startsWith('mysticalagradditions') ? 'mysticalagradditions' : 'mysticalagriculture', corto = id.split(':')[1], nombre = c.nombre || f.lang['crop.mysticalagriculture.' + corto] || humanizar(corto);
+    const { ns, corto, planta } = piezasCultivo(id), nombre = c.nombre || f.lang['crop.mysticalagriculture.' + corto] || humanizar(corto);
+    plantas.add(planta);
     for (const [q, n] of [['essence', 'Essence'], ['seeds', 'Seeds']]) {
       const x = `${ns}:${corto}_${q}`;
       objetos.add(x);
@@ -67,7 +85,7 @@ export async function prepararModelo({ sinSawmill = false } = {}) {
   const cumple = crearEvaluador({
     mods, etiquetaVacia,
     existeObjeto: (id) => objetos.has(id),
-    existeBloque: (id) => objetos.has(id) || deBloque.has(id) || f.estados.has(id),
+    existeBloque: (id) => objetos.has(id) || deBloque.has(id) || f.estados.has(id) || plantas.has(id),
     existeAbeja: (id) => abejas.has(id),
     cultivo: (id) => (cultivos.has(id) ? !cultivos.get(id).apagado : undefined),
   });
@@ -77,7 +95,7 @@ export async function prepararModelo({ sinSawmill = false } = {}) {
     return l[0] || null;
   };
 
-  const sim = crearSimulador({ recetas, etiquetas: f.etiquetas, mods, versiones, objetos, nombres, preferido, cumple, avisos });
+  const sim = crearSimulador({ recetas, etiquetas: f.etiquetas, mods, versiones, objetos, nombres, preferido, cumple, avisos, cultivos });
   miembros = sim.miembros;
   sim.iniciar();
   for (const de in etiquetasExtra) for (const a of etiquetasExtra[de]) { if (!f.etiquetas.item.has(a)) f.etiquetas.item.set(a, []); f.etiquetas.item.get(a).push('#' + de); }
@@ -110,5 +128,5 @@ export async function prepararModelo({ sinSawmill = false } = {}) {
   const fluidos = new Set([...f.etiquetas.fluid.values()].flat());
   for (const id of objetos) if (!/^[a-z0-9_.-]+:[a-z0-9_./-]*[a-z0-9]/.test(id) || (fluidos.has(id) && !f.modelos.has(id))) objetos.delete(id);
   const { nombrar, nombrarFluido } = crearNombrador(f.lang, nombres);
-  return { f, mods, versiones, modDe, recetas, objetos, nombres, deBloque, miembros, sim, cumple, abejas, cultivos, unificar, etiquetaDe, preferido, prioridad, nombrar, nombrarFluido, avisos, omitidas, deModCargado };
+  return { f, fantasmas, mods, versiones, modDe, recetas, objetos, nombres, deBloque, miembros, sim, cumple, abejas, cultivos, unificar, etiquetaDe, preferido, prioridad, nombrar, nombrarFluido, avisos, omitidas, deModCargado };
 }

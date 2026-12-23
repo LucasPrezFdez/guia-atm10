@@ -10,8 +10,8 @@ mod ventana;
 mod vigilancia;
 
 use estado::Estado;
-use guia_atm10::{datos, preparacion};
-use std::{sync::mpsc, time::Duration};
+use guia_atm10::{ajustes::Ajustes, conexion, datos, preparacion};
+use std::{path::PathBuf, sync::mpsc, time::Duration};
 use tauri::{
     http::{Request, Response},
     menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem},
@@ -22,7 +22,13 @@ use tauri::{
 /// Con este argumento el programa arranca en la bandeja, sin ventana.
 pub const ARGUMENTO_OCULTA: &str = "--oculta";
 
+/// Lo usa el desinstalador: quita el script de Minecraft y termina, sin abrir nada.
+const ARGUMENTO_QUITAR: &str = "--quitar-script";
+
 fn main() {
+    if std::env::args().any(|a| a == ARGUMENTO_QUITAR) {
+        return quitar_script();
+    }
     // Dos hilos bastan: por defecto habría uno por núcleo
     let hilos = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(2)
@@ -103,6 +109,16 @@ fn main() {
     });
 }
 
+fn quitar_script() {
+    let carpeta = |variable| std::env::var_os(variable).map(PathBuf::from).unwrap_or_default();
+    let ajustes = match std::env::var_os("GUIA_ATM10_AJUSTES") {
+        Some(ruta) => ruta.into(),
+        None => carpeta("APPDATA").join("dev.guiaatm10.app"),
+    };
+    let instancias = carpeta("USERPROFILE").join(r"curseforge\minecraft\Instances");
+    conexion::quitar_de_todas(&Ajustes::leer(&ajustes.join("ajustes.json")), &instancias);
+}
+
 fn bandeja(app: &AppHandle) -> tauri::Result<()> {
     let estado = app.state::<Estado>();
     let abrir = MenuItem::with_id(app, "abrir", "Abrir", true, None::<&str>)?;
@@ -154,14 +170,23 @@ fn icono(app: &AppHandle, peticion: &Request<Vec<u8>>) -> Response<Vec<u8>> {
     let ruta = peticion.uri().path().trim_start_matches('/');
     let clave = percent_encoding::percent_decode_str(ruta).decode_utf8_lossy();
     let estado = app.state::<Estado>();
+    // Este es el hilo de la ventana: si se están cambiando los datos no puede quedarse esperando
+    let Ok(_paso) = estado.cambio.try_read() else {
+        let mut ocupado = Response::new(Vec::new());
+        *ocupado.status_mut() = tauri::http::StatusCode::SERVICE_UNAVAILABLE;
+        ocupado.headers_mut().insert("Cache-Control", tauri::http::HeaderValue::from_static("no-store"));
+        return ocupado;
+    };
     let imagen = match clave.strip_prefix("mc/") {
         Some(ruta) => Ok(preparacion::recurso(&estado.carpeta_datos, ruta)
             .map(|(tipo, datos)| (tipo.to_string(), datos))),
-        None => estado.iconos.usar(|c| datos::icono(c, &clave)),
+        None => estado.iconos.usar_con_paso(|c| datos::icono(c, &clave)),
     };
+    // «no-cache» no quita la caché de la página abierta, pero al recargarla vuelve a pedir todo: así, tras
+    // preparar los datos de nuevo, no salen las imágenes de antes
     let (codigo, tipo, cache, cuerpo) =
         match imagen {
-            Ok(Some((tipo, imagen))) => (200, tipo, "public, max-age=31536000, immutable", imagen),
+            Ok(Some((tipo, imagen))) => (200, tipo, "no-cache", imagen),
             Ok(None) => (404, "text/plain".into(), "no-store", Vec::new()),
             Err(error) => (500, "text/plain; charset=utf-8".into(), "no-store", error.into_bytes()),
         };

@@ -26,7 +26,7 @@
   const abre = (o: EnInventario, rol: 0 | 1) => { suena('clic'); ir({ p: 'recetas', id: o.id, rol }); };
 </script>
 
-<div class="pagina">
+<div class="pagina" data-sitio>
   <div class="fondo" style:background-image={fondo('tierra')}></div>
   <div class="ancho">
     {#if !enPartida()}<div class="aviso"><Conectar /></div>{/if}

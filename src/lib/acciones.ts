@@ -5,23 +5,38 @@ import { globo, type Globo } from './estado.svelte';
 export const ayuda: Action<HTMLElement, () => Globo | null> = (nodo, dato) => {
   let f = dato, dentro = false;
   const mueve = (e: MouseEvent) => { globo.x = e.clientX; globo.y = e.clientY; };
-  const entra = (e: MouseEvent) => { dentro = true; mueve(e); globo.dato = f?.() ?? null; };
+  const entra = (e: MouseEvent) => { dentro = true; mueve(e); globo.dato = f ?? null; };
   const sale = () => { dentro = false; globo.dato = null; };
   nodo.addEventListener('mouseenter', entra);
   nodo.addEventListener('mousemove', mueve);
   nodo.addEventListener('mouseleave', sale);
   return {
-    update(nuevo) { f = nuevo; if (dentro) globo.dato = f?.() ?? null; },
+    update(nuevo) { f = nuevo; if (dentro) globo.dato = f ?? null; },
     destroy() { if (dentro) sale(); nodo.removeEventListener('mouseenter', entra); nodo.removeEventListener('mousemove', mueve); nodo.removeEventListener('mouseleave', sale); },
   };
 };
 
-/** Avisa cuando el elemento entra en pantalla, para cargar más */
-export const alVer: Action<HTMLElement, () => void> = (nodo, f) => {
+/** Pide más cuando el elemento entra en pantalla. Si tras cargar sigue a la vista, vuelve a pedir; con `false` (ya no hay más o ha fallado) para */
+export const alVer: Action<HTMLElement, () => Promise<boolean>> = (nodo, f) => {
   let g = f;
-  const o = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && g?.(), { rootMargin: '600px' });
+  const o = new IntersectionObserver(async (es) => {
+    if (es.at(-1)?.isIntersecting && (await g()) && nodo.isConnected) { o.unobserve(nodo); o.observe(nodo); }
+  }, { rootMargin: '600px' });
   o.observe(nodo);
   return { update(n) { g = n; }, destroy: () => o.disconnect() };
+};
+
+/** Ventana que se queda con el tabulador; al cerrarla, el foco vuelve a donde estaba */
+export const modal: Action<HTMLElement> = (nodo) => {
+  const antes = document.activeElement as HTMLElement | null;
+  const baja = (e: KeyboardEvent) => {
+    if (e.key !== 'Tab') return;
+    const l = [...nodo.querySelectorAll<HTMLElement>('button:not(:disabled), input')].filter((x) => x.tabIndex >= 0 && x.offsetParent), a = document.activeElement;
+    if (!l.length) return;
+    if (!nodo.contains(a) || a === l[e.shiftKey ? 0 : l.length - 1]) { e.preventDefault(); l[e.shiftKey ? l.length - 1 : 0].focus(); }
+  };
+  addEventListener('keydown', baja, true);
+  return { destroy() { removeEventListener('keydown', baja, true); if (antes?.isConnected && antes !== document.body) antes.focus(); } };
 };
 
 export const num = (n: number) => n.toLocaleString('es-ES');

@@ -15,7 +15,7 @@ export function nombresDirectos(lang) {
     // Las rutas con carpetas («a/b») se guardan con puntos, igual que las subclaves («a.tooltip»): quedan las dos como candidatas
     for (const ruta of resto.includes('.') ? [resto, resto.replace(/\./g, '/')] : [resto]) {
       const id = ns + ':' + ruta;
-      nombres.set(id, limpiar(valor));
+      nombres.set(id, limpiar(valor).replace(/^<MISSING> /, ''));
       if (vuelta === 'block') deBloque.add(id);
     }
   }

@@ -1,10 +1,17 @@
 //! Lo que comparten las órdenes, la ventana y el hilo que vigila la partida.
 
 use crate::{generador::Marcha, vigilancia::Aviso};
-use guia_atm10::{ajustes::Ajustes, conexion, datos::Base, partida::Seguimiento};
+use guia_atm10::{
+    ajustes::Ajustes,
+    conexion,
+    datos::Base,
+    partida::Seguimiento,
+    preparacion,
+};
+use rusqlite::Connection;
 use std::{
     path::{Path, PathBuf},
-    sync::{atomic::AtomicU32, mpsc::Sender, Mutex, MutexGuard, OnceLock},
+    sync::{atomic::AtomicU32, mpsc::Sender, Arc, Mutex, MutexGuard, OnceLock, RwLock},
     time::{SystemTime, UNIX_EPOCH},
 };
 use tauri::{menu::CheckMenuItem, AppHandle, Manager, Wry};
@@ -15,8 +22,10 @@ pub struct Estado {
     /// Donde están Node, los generadores y los tutoriales.
     pub generador: PathBuf,
     pub marcha: Mutex<Marcha>,
-    pub datos: Base,
-    pub iconos: Base,
+    pub datos: Fuente,
+    pub iconos: Fuente,
+    /// Cerrado para todos mientras se cambian los datos viejos por los nuevos.
+    pub cambio: Arc<RwLock<()>>,
     pub partida: Mutex<Seguimiento>,
     pub interfaz: Mutex<Interfaz>,
     /// Evita que dos avisos a la vez creen dos ventanas.
@@ -29,6 +38,29 @@ pub struct Estado {
     ruta_ajustes: PathBuf,
     instancias: PathBuf,
     encontrada: Mutex<Option<PathBuf>>,
+}
+
+/// Base de datos que nadie puede reabrir mientras se cambia su carpeta: abierta, Windows no la deja mover.
+pub struct Fuente {
+    base: Base,
+    cambio: Arc<RwLock<()>>,
+}
+
+impl Fuente {
+    /// Si se están cambiando los datos, espera. No vale para el hilo de la ventana.
+    pub fn usar<T>(&self, f: impl FnOnce(&Connection) -> rusqlite::Result<T>) -> Result<T, String> {
+        let _paso = self.cambio.read().unwrap();
+        self.base.usar(f)
+    }
+
+    /// Para quien ya tiene el paso de `Estado::cambio`.
+    pub fn usar_con_paso<T>(&self, f: impl FnOnce(&Connection) -> rusqlite::Result<T>) -> Result<T, String> {
+        self.base.usar(f)
+    }
+
+    pub fn cerrar(&self) {
+        self.base.cerrar();
+    }
 }
 
 /// Situación de la página: hasta que llama a `lista()` no puede recibir eventos.
@@ -56,12 +88,16 @@ impl Estado {
             None => app.path().app_config_dir()?,
         };
         let ruta_ajustes = carpeta_ajustes.join("ajustes.json");
+        preparacion::recuperar(&datos);
+        let cambio = Arc::new(RwLock::new(()));
+        let fuente = |nombre| Fuente { base: Base::nueva(datos.join(nombre)), cambio: cambio.clone() };
         Ok(Self {
             // Node no entiende las rutas que empiezan por «\\?\»
             generador: sin_prefijo(generador),
             marcha: Mutex::default(),
-            datos: Base::nueva(datos.join("atm10.db")),
-            iconos: Base::nueva(datos.join("iconos.db")),
+            datos: fuente("atm10.db"),
+            iconos: fuente("iconos.db"),
+            cambio,
             carpeta_datos: datos,
             partida: Mutex::new(Seguimiento::nuevo(ahora())),
             interfaz: Mutex::default(),

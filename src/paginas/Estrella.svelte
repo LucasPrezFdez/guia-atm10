@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { api } from '../lib/api';
-  import { ajustes, alternarObtenido, avisar, enPartida, ir, marcas, nombre, tengo } from '../lib/estado.svelte';
+  import { ajustes, alternarObtenido, avisar, enPartida, ir, marcas, nombre, recordar, tengo } from '../lib/estado.svelte';
   import { fondo } from '../lib/fondos';
   import { ayuda, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
@@ -10,10 +10,12 @@
   import Receta from '../componentes/Receta.svelte';
 
   const RAIZ = 'allthetweaks:atm_star';
-  type Nodo = { ruta: string; id: string; pide: number; nivel: number; hijos: Nodo[] | null; abierto: boolean; recetas: TReceta[]; total: number; ver: number; padre: Nodo | null };
+  type Nodo = { ruta: string; id: string; pide: number; nivel: number; hijos: Nodo[] | null; abierto: boolean; fallo?: boolean; recetas: TReceta[]; total: number; ver: number; padre: Nodo | null };
   const nuevo = (id: string, pide: number, padre: Nodo | null): Nodo => ({ ruta: (padre ? padre.ruta + '>' : '') + id, id, pide, nivel: padre ? padre.nivel + 1 : 0, hijos: null, abierto: false, recetas: [], total: 0, ver: 0, padre });
-  let raiz = $state<Nodo>(nuevo(RAIZ, 1, null));
-  let sel = $state('');
+  type Memoria = { raiz: Nodo; sel: string };
+  const antes: Memoria | undefined = recordar((): Memoria => ({ raiz, sel }));
+  let raiz = $state<Nodo>(antes?.raiz ?? nuevo(RAIZ, 1, null));
+  let sel = $state(antes?.sel ?? '');
   let cargando = $state(true);
 
   /** Evita recetas que dan vueltas: deshacer bloques o pedir lo mismo que se fabrica */
@@ -34,12 +36,20 @@
   async function abre(n: Nodo, abrir = !n.abierto) {
     if (!n.hijos) {
       const d = await api.recetas(n.id, 0, 0, 12).catch(() => null);
-      n.recetas = d?.filas ?? []; n.total = d?.total ?? 0; n.ver = elige(n.recetas, n);
+      n.fallo = !d;
+      if (!d) return;
+      n.recetas = d.filas; n.total = d.total; n.ver = elige(n.recetas, n);
       desglosa(n);
     }
     n.abierto = abrir && !!n.hijos?.length;
   }
-  onMount(async () => { await abre(raiz, true); cargando = false; sel = raiz.hijos?.[0]?.ruta ?? raiz.ruta; const n = busca(sel); if (n) await abre(n, false); });
+  onMount(async () => {
+    if (antes?.raiz.hijos) { cargando = false; return; }
+    await abre(raiz, true); cargando = false; sel = raiz.hijos?.[0]?.ruta ?? raiz.ruta; const n = busca(sel); if (n) await abre(n, false);
+    await tick();
+    // Se empieza con la Star a la vista, en el centro de sus piezas
+    tabla?.scrollTo(0, Math.max(0, (sitio.m.get(raiz.ruta)?.y ?? 0) - (tabla.clientHeight - 150) / 2 + 50));
+  });
 
   const lista = $derived.by(() => { const l: Nodo[] = []; const r = (n: Nodo) => { l.push(n); if (n.abierto) n.hijos?.forEach(r); }; r(raiz); return l; });
   const busca = (ruta: string) => lista.find((n) => n.ruta === ruta);
@@ -71,7 +81,7 @@
   async function pulsa(n: Nodo) {
     suena('clic');
     sel = n.ruta;
-    if (n !== raiz) await abre(n);
+    if (n !== raiz || n.fallo) await abre(n);
     await tick();
   }
   function marca(n: Nodo) {
@@ -102,7 +112,7 @@
         <button class="boton" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: 'atm-star-paso-a-paso' }); }}>Leer el tutorial</button>
       </header>
       <!-- svelte-ignore a11y_no_static_element_interactions -->
-      <div class="tabla" bind:this={tabla} onpointerdown={baja} onpointermove={mueve} onpointerup={() => (ar = null)}>
+      <div class="tabla" data-sitio bind:this={tabla} onpointerdown={baja} onpointermove={mueve} onpointerup={() => (ar = null)}>
         <div class="arbol" style:width="{sitio.ancho}px" style:height="{sitio.alto + 180}px">
           <svg width={sitio.ancho} height={sitio.alto + 20} shape-rendering="crispEdges">
             {#each lineas as l}<path d={l.d} class="fuera" />{/each}
@@ -116,7 +126,7 @@
             </button>
           {/each}
         </div>
-        {#if !cargando && !piezas.length}<p class="panel nada">No encuentro la receta de la ATM Star en los datos.</p>{/if}
+        {#if !cargando && !piezas.length}<p class="panel nada">{raiz.fallo ? 'No he podido leer las recetas. Pulsa la ATM Star para reintentarlo.' : 'No encuentro la receta de la ATM Star en los datos.'}</p>{/if}
       </div>
     </section>
     {#if nodo}
@@ -133,6 +143,8 @@
           {#if nodo.recetas.length > 1}
             <div class="otras sombra"><button class="boton" onclick={() => otra(nodo, -1)} aria-label="Receta anterior">&lt;</button><span>Receta {nodo.ver + 1} de {nodo.recetas.length}</span><button class="boton" onclick={() => otra(nodo, 1)} aria-label="Receta siguiente">&gt;</button></div>
           {/if}
+        {:else if nodo.fallo}
+          <div class="panel"><p class="suave">No he podido leer su receta. Púlsalo otra vez para reintentarlo.</p></div>
         {:else if nodo.hijos}
           <div class="panel"><p class="suave">No se fabrica: se consigue en el mundo, en una misión o derrotando a algo.</p></div>
         {/if}
@@ -172,13 +184,13 @@
   .sel .tx b { color: #ffffa0; }
   .listo .tx b { color: var(--verde); }
   .sel .marco::after { content: ''; position: absolute; inset: -4px; border: 2px solid #ffffa0; }
-  aside { width: 400px; flex: none; overflow: auto; display: grid; gap: 8px; align-content: start; padding: 8px 8px calc(var(--hud) + 8px); background: rgb(0 0 0 / .4); border-left: 2px solid #000; }
+  aside { width: 400px; flex: none; overflow: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; padding: 8px 8px calc(var(--hud) + 8px); background: rgb(0 0 0 / .4); border-left: 2px solid #000; }
   .ficha { display: flex; gap: 12px; align-items: center; }
   .ficha .hundido { flex: none; }
   h2 { font-size: 16px; line-height: 24px; color: #202020; }
   .ficha p, .suave { color: var(--panel-suave); }
   .acc { display: flex; gap: 4px; padding-top: 8px; }
-  .acc .boton { flex: 1; }
+  .acc .boton { flex: 1; min-width: 0; padding-inline: 4px; }
   .otras { display: flex; align-items: center; justify-content: space-between; }
   .nada { max-width: 460px; padding: 12px; }
   @media (max-width: 1160px) { aside { width: 340px; } }

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { api } from '../lib/api';
-  import { ajustarRuta, claveDeMod, datos, ir, tutorialDe } from '../lib/estado.svelte';
+  import { ajustarRuta, claveDeMod, datos, ir, recordar, tutorialDe } from '../lib/estado.svelte';
   import { fondo, fondoDe } from '../lib/fondos';
   import { ayuda, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
@@ -8,8 +8,10 @@
   import Icono from '../componentes/Icono.svelte';
 
   let { categoria, vista }: { categoria?: string; vista: 'tutoriales' | 'todos' } = $props();
-  let q = $state('');
-  let dif = $state('');
+  type Memoria = { q: string; dif: string };
+  const antes: Memoria | undefined = recordar((): Memoria => ({ q, dif }));
+  let q = $state(antes?.q ?? '');
+  let dif = $state(antes?.dif ?? '');
 
   const plano = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   const t = $derived(plano(q.trim()));
@@ -21,7 +23,7 @@
   const abre = (id: string) => { suena('pagina'); ir({ p: 'tutorial', id }); };
 </script>
 
-<div class="pagina">
+<div class="pagina" data-sitio>
   <div class="fondo" style:background-image={categoria ? fondoDe(categoria) : fondo('madera')}></div>
   <div class="ancho">
     <div class="pestanas" role="tablist">

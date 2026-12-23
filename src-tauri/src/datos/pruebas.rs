@@ -13,8 +13,10 @@ CREATE VIRTUAL TABLE objeto_fts USING fts5(nombre, id, tokenize='trigram');
 CREATE TABLE receta(id TEXT PRIMARY KEY, tipo TEXT, titulo TEXT, maquina TEXT, mod TEXT, ancho INT, alto INT, entradas TEXT, salidas TEXT, notas TEXT, estado TEXT);
 CREATE TABLE receta_objeto(objeto TEXT, receta TEXT, rol INT);
 CREATE INDEX receta_objeto_i ON receta_objeto(objeto, rol);
+CREATE TABLE objeto_grupo(objeto TEXT, grupo INT, PRIMARY KEY(objeto, grupo)) WITHOUT ROWID;
+CREATE TABLE grupo_receta(grupo INT, receta TEXT, PRIMARY KEY(grupo, receta)) WITHOUT ROWID;
 CREATE TABLE capitulo(id TEXT PRIMARY KEY, grupo TEXT, orden INT, titulo TEXT, icono TEXT, total INT, imagenes TEXT);
-CREATE TABLE mision(id TEXT PRIMARY KEY, capitulo TEXT, x REAL, y REAL, tam REAL, forma TEXT, titulo TEXT, subtitulo TEXT, texto TEXT, icono TEXT, deps TEXT, tareas TEXT, premios TEXT, opcional INT, modo_deps TEXT);
+CREATE TABLE mision(id TEXT PRIMARY KEY, capitulo TEXT, x REAL, y REAL, tam REAL, forma TEXT, titulo TEXT, subtitulo TEXT, texto TEXT, icono TEXT, deps TEXT, tareas TEXT, premios TEXT, opcional INT, modo_deps TEXT, invisible INT DEFAULT 0);
 CREATE VIRTUAL TABLE mision_fts USING fts5(titulo, subtitulo, texto, tokenize='unicode61 remove_diacritics 2');
 ";
 
@@ -44,11 +46,11 @@ INSERT INTO receta_objeto VALUES('powah:crystal_nitro','a:orbe',0),('powah:cryst
  ('minecraft:iron_ingot','a:orbe',1),('minecraft:iron_ingot','b:mesa',1),('minecraft:iron_ingot','b:mesa',1);
 INSERT INTO capitulo VALUES('C1','g',1,'Primer capítulo','i/x',3,'[]'),('C2','g',2,'Segundo','i/x',2,'[]');
 INSERT INTO mision VALUES
- ('M1','C1',0,0,1,'circle','Empieza aquí','','Coge madera','i/x','[]','[{"id":"T","tipo":"item","texto":"x"}]','[]',0,''),
- ('M2','C1',1,0,1.5,'','Hierro','','Funde hierro','i/x','["M1"]','[]','[]',0,''),
- ('M3','C1',2,0,1,'','Las dos','','','i/x','["M1","M2"]','[]','[]',0,''),
- ('M4','C2',0,0,1,'','Nitro','','Powah','i/x','[]','[]','[]',0,''),
- ('M5','C2',1,0,1,'','Con una basta','','','i/x','["M1","M4"]','[]','[]',1,'one_completed');
+ ('M1','C1',0,0,1,'circle','Empieza aquí','','Coge madera','i/x','[]','[{"id":"T","tipo":"item","texto":"x"}]','[]',0,'',0),
+ ('M2','C1',1,0,1.5,'','Hierro','','Funde hierro','i/x','["M1"]','[]','[]',0,'',0),
+ ('M3','C1',2,0,1,'','Las dos','','','i/x','["M1","M2"]','[]','[]',0,'',0),
+ ('M4','C2',0,0,1,'','Nitro','','Powah','i/x','[]','[]','[]',0,'',0),
+ ('M5','C2',1,0,1,'','Con una basta','','','i/x','["M1","M4"]','[]','[]',1,'one_completed',0);
 INSERT INTO mision_fts(rowid,titulo,subtitulo,texto) SELECT rowid,titulo,subtitulo,texto FROM mision;
 "#;
 
@@ -197,6 +199,70 @@ fn recetas_primero_la_mesa() {
 }
 
 #[test]
+fn usos_por_grupo() {
+    let c = base();
+    // El TNT entra en «b:mesa» por un grupo; el hierro, por el grupo y por su cuenta: no se repite
+    c.execute_batch(
+        "INSERT INTO objeto_grupo VALUES('minecraft:tnt',1),('minecraft:iron_ingot',1);
+         INSERT INTO grupo_receta VALUES(1,'b:mesa');",
+    )
+    .unwrap();
+    for (id, usos) in [("minecraft:tnt", 1), ("minecraft:iron_ingot", 2)] {
+        assert_eq!(v(objeto(&c, id).unwrap())["usos"], usos);
+        assert_eq!(v(recetas(&c, id, 1, 0, 10).unwrap())["total"], usos);
+        assert_eq!(v(recetas(&c, id, 0, 0, 10).unwrap())["total"], 0);
+    }
+}
+
+#[test]
+fn busca_en_espanol() {
+    let en = |q: &str| traducir(q);
+    assert_eq!(en("Lingotes de hierro").as_deref(), Some("iron ingot"));
+    assert_eq!(en("espada de diamante").as_deref(), Some("diamond sword"));
+    assert_eq!(en("mesa de trabajo").as_deref(), Some("crafting table"));
+    assert_eq!(en("MENA de estaño mekanism").as_deref(), Some("mekanism tin ore"));
+    assert_eq!(en("lanas rojas").as_deref(), Some("red wool"));
+    for q in ["iron ingot", "nitro", "de", "red", "energizing orb", ""] {
+        assert_eq!(en(q), None, "{q}");
+    }
+    // Todas se pueden encontrar: en minúsculas y sin tildes
+    assert!(DICCIONARIO.iter().all(|(es, _)| llano(es) == *es));
+
+    let c = base();
+    assert_eq!(ids_objetos(&c, "lingote de hierro"), ["minecraft:iron_ingot"]);
+    assert_eq!(ids_objetos(&c, "hierro"), ["minecraft:iron_ingot", "minecraft:iron_block"]);
+    assert_eq!(ids_objetos(&c, "bloque nitro"), ["powah:nitro_block"]);
+    // Lo que se llama como lo escrito va antes que lo traducido
+    c.execute_batch(
+        "INSERT INTO objeto VALUES('x:gold','Gold Ingot','x',0,999);
+         INSERT INTO objeto_fts(rowid,nombre,id) SELECT rowid,nombre,id FROM objeto WHERE mod='x';",
+    )
+    .unwrap();
+    assert_eq!(ids_objetos(&c, "oro"), ["minecraft:cien", "x:gold"]);
+    let r = v(objetos(&c, Some("oro"), Some("minecraft"), 0, 1).unwrap());
+    assert_eq!((&r["total"], &r["filas"][0]["id"]), (&json!(1), &json!("minecraft:cien")));
+    // En las misiones, lo traducido solo rellena
+    c.execute("UPDATE mision SET titulo='Iron Age' WHERE id='M4'", []).unwrap();
+    c.execute_batch("DELETE FROM mision_fts; INSERT INTO mision_fts(rowid,titulo,subtitulo,texto) SELECT rowid,titulo,subtitulo,texto FROM mision;").unwrap();
+    assert_eq!(campo(&v(buscar(&c, "hierro").unwrap())["misiones"], "id"), ["M2", "M4"]);
+}
+
+#[test]
+fn las_invisibles_no_se_proponen() {
+    let c = base();
+    c.execute("UPDATE mision SET invisible=1 WHERE id IN ('M2','M4')", []).unwrap();
+    let sig = |h: &[&str]| {
+        let h: Vec<String> = h.iter().map(|s| s.to_string()).collect();
+        campo(&v(siguientes(&c, &h, 9).unwrap()), "id")
+    };
+    assert_eq!(sig(&["M1"]), ["M5"]); // M3 sigue esperando a M2
+    assert_eq!(sig(&["M1", "M2"]), ["M3", "M5"]);
+    assert_eq!(v(buscar(&c, "nitro").unwrap())["misiones"], json!([]));
+    assert_eq!(v(misiones(&c, "C1").unwrap())[1]["invisible"], 1);
+    assert_eq!(v(resumen(&c).unwrap())["misiones"], 5);
+}
+
+#[test]
 fn misiones_y_siguientes() {
     let c = base();
     let k = v(capitulos(&c).unwrap());
@@ -209,10 +275,10 @@ fn misiones_y_siguientes() {
         let h: Vec<String> = h.iter().map(|s| s.to_string()).collect();
         campo(&v(siguientes(&c, &h, n).unwrap()), "id")
     };
-    assert_eq!(sig(&[], 10), ["M1", "M4"]);
+    assert_eq!(sig(&[], 10), ["M1"]);
     // M2 abre el paso a M3; M5 se abre con una sola de las suyas y continúa M1;
-    // M4 empieza el capítulo 2 y espera, porque en el 1 queda M2
-    assert_eq!(sig(&["M1"], 10), ["M2", "M5", "M4"]);
+    // M4 empieza el capítulo 2 y no sale, porque en el 1 queda M2
+    assert_eq!(sig(&["M1"], 10), ["M2", "M5"]);
     assert_eq!(sig(&["M1", "M2"], 1), ["M3"]);
     assert_eq!(sig(&["M4"], 10), ["M1", "M5"]); // M5 es opcional
     assert!(sig(&["M1", "M2", "M3", "M4", "M5"], 10).is_empty());
@@ -245,15 +311,16 @@ fn siguientes_lo_que_mas_ayuda_a_avanzar() {
         let h: Vec<String> = h.iter().map(|s| s.to_string()).collect();
         campo(&v(siguientes(&c, &h, n).unwrap()), "id").join(" ")
     };
-    // sin nada hecho: capítulo 1, lo demás, el capítulo 2 (aún no toca) y, al final, el tablón
-    assert_eq!(sig(&[], 9), "uno0 armas0 armas1 armas2 powah0 powah1 dos0 dos1 tablon0");
-    // con algo hecho: 4 del capítulo 1 como mucho, y Powah, que está empezado, antes que Armas
-    assert_eq!(
-        sig(&["uno0", "powah0"], 99),
-        "uno1 uno2 uno3 uno4 powah2 powah3 powah4 powah5 uno5 uno6 powah6 \
-         armas0 armas1 armas2 powah1 dos0 dos1 \
-         tablon0 tablon1 tablon2 tablon3 tablon4 tablon5 tablon6 tablon7 tablon8"
-    );
+    // sin nada hecho: solo el capítulo 1, sin mods sueltos ni tablón
+    assert_eq!(sig(&[], 9), "uno0");
+    // con algo hecho: 4 del capítulo 1 como mucho, y Powah, que está empezado
+    assert_eq!(sig(&["uno0", "powah0"], 99), "uno1 uno2 uno3 uno4 powah2 powah3 powah4 powah5 uno5 uno6 powah6");
+    // acabado el capítulo 1 entra todo: el 2, lo que más abre (powah0) y, al final, el tablón
+    let uno = ["uno0", "uno1", "uno2", "uno3", "uno4", "uno5", "uno6"];
+    assert_eq!(sig(&uno, 8), "dos0 dos1 powah0 powah1 armas0 armas1 armas2 tablon0");
+    // lo menos avanzado va antes, aunque en el mapa esté más abajo
+    c.execute_batch(r#"UPDATE mision SET deps='["uno1"]' WHERE id='uno2'; UPDATE mision SET deps='[]', y=9 WHERE id='uno6';"#).unwrap();
+    assert_eq!(sig(&["uno0", "uno1"], 2), "uno6 uno3");
     assert_eq!(sig(&[], 0), "");
 }
 
@@ -300,7 +367,7 @@ fn tiempos_con_las_bases_reales() {
         println!("{:>7.2} ms  {bytes:>8} B  {nombre}", t.elapsed().as_secs_f64() * 1e3);
     };
     let largo = |j: Json| j.get().len();
-    for q in ["a", "ir", "iron", "ingot", "nitro", "minecraft:", "block of", "estrella", "energia", "zzzz"] {
+    for q in ["a", "ir", "iron", "ingot", "nitro", "minecraft:", "block of", "estrella", "energia", "hierro", "lingote de hierro", "zzzz"] {
         mide(format!("buscar {q}"), &|c| buscar(c, q).map(largo));
         mide(format!("objetos {q}"), &|c| objetos(c, Some(q), None, 0, 60).map(largo));
     }
@@ -315,7 +382,7 @@ fn tiempos_con_las_bases_reales() {
         .unwrap();
     mide(format!("misiones de {capitulo}"), &|c| misiones(c, &capitulo).map(largo));
     mide("siguientes".into(), &|c| siguientes(c, &[], 12).map(largo));
-    for id in ["minecraft:iron_ingot", "minecraft:redstone", "powah:crystal_nitro"] {
+    for id in ["minecraft:iron_ingot", "minecraft:oak_planks", "minecraft:redstone", "powah:crystal_nitro"] {
         mide(format!("objeto {id}"), &|c| objeto(c, id).map(largo));
         mide(format!("usos de {id}"), &|c| recetas(c, id, 1, 0, 30).map(largo));
         mide(format!("recetas de {id}"), &|c| recetas(c, id, 0, 0, 30).map(largo));

@@ -1,5 +1,6 @@
 //! Encuentra la instancia de ATM10 y pone o quita el script que pasa los datos de la partida.
 
+use crate::ajustes::Ajustes;
 use serde::{Deserialize, Serialize};
 use std::{
     fs, io,
@@ -8,6 +9,8 @@ use std::{
 };
 
 pub const SCRIPT: &str = include_str!("../../puente/guia_atm10.js");
+/// Así empieza el script en todas las versiones: sirve para no borrar uno que no sea nuestro.
+const MARCA: &str = "// Puente de la app «Guía ATM10»";
 /// Número de All the Mods 10 en CurseForge.
 const PROYECTO_ATM10: u64 = 925200;
 
@@ -51,11 +54,35 @@ pub fn instalar(instancia: &Path) -> io::Result<()> {
     fs::write(script, SCRIPT)
 }
 
-/// Borra solo el script; lo demás de la carpeta del juego no se toca.
+/// Borra solo el script, y solo si es el nuestro; lo demás de la carpeta del juego no se toca.
 pub fn quitar(instancia: &Path) -> io::Result<()> {
-    match fs::remove_file(ruta_script(instancia)) {
+    let script = ruta_script(instancia);
+    match fs::read(&script) {
         Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(()),
-        r => r,
+        Err(e) => Err(e),
+        Ok(t) if !String::from_utf8_lossy(&t).trim_start_matches('\u{feff}').starts_with(MARCA) => {
+            Err(io::Error::new(io::ErrorKind::InvalidData, "guia_atm10.js no es el de la guía, así que no se borra"))
+        }
+        Ok(_) => fs::remove_file(script),
+    }
+}
+
+/// Quita el script de instancias que ya no se usan. Devuelve las que hay que volver a intentar: las
+/// que no están (un disco sin conectar) o no se dejan borrar.
+pub fn quitar_de(instancias: &[String]) -> Vec<String> {
+    let falta = |i: &&String| {
+        let ruta = Path::new(i.as_str());
+        !ruta.is_dir() || quitar(ruta).is_err_and(|e| e.kind() != io::ErrorKind::InvalidData)
+    };
+    instancias.iter().filter(falta).cloned().collect()
+}
+
+/// Al desinstalar: quita el script de la carpeta elegida, de las anteriores y de las de CurseForge.
+pub fn quitar_de_todas(ajustes: &Ajustes, instancias: &Path) {
+    let de_curseforge = fs::read_dir(instancias).into_iter().flatten().flatten().map(|e| e.path());
+    let apuntadas = ajustes.instancia.iter().chain(&ajustes.quitar_de).map(PathBuf::from);
+    for i in apuntadas.chain(de_curseforge) {
+        let _ = quitar(&i);
     }
 }
 
@@ -162,6 +189,46 @@ mod pruebas {
         quitar(&i).unwrap(); // repetirlo no es un error
         assert!(!ruta_script(&i).exists());
         assert_eq!(fs::read_to_string(&otro).unwrap(), "// del pack");
+    }
+
+    #[test]
+    fn un_script_anterior_se_detecta_y_uno_ajeno_no_se_borra() {
+        let d = tempfile::tempdir().unwrap();
+        let i = instancia(d.path(), "ATM10", "");
+        assert!(SCRIPT.starts_with(MARCA));
+        // El de la 0.6.1 empieza igual, pero no es el mismo
+        fs::write(ruta_script(&i), format!("{MARCA} con la partida.\n// 0.6.1")).unwrap();
+        let c = Conexion::nueva(Some(&i), false);
+        assert!(c.instalado && !c.al_dia);
+        quitar(&i).unwrap();
+        assert!(!ruta_script(&i).exists());
+
+        fs::write(ruta_script(&i), "// otro script").unwrap();
+        assert_eq!(quitar(&i).unwrap_err().kind(), io::ErrorKind::InvalidData);
+        assert!(ruta_script(&i).exists());
+    }
+
+    #[test]
+    fn limpia_las_instancias_anteriores() {
+        let d = tempfile::tempdir().unwrap();
+        let texto = |r: &Path| r.to_string_lossy().into_owned();
+        let (a, b, ajena) = (instancia(d.path(), "Año 🎬", ""), instancia(d.path(), "B", ""), instancia(d.path(), "C", ""));
+        for i in [&a, &b] {
+            instalar(i).unwrap();
+        }
+        fs::write(ruta_script(&ajena), "// otro").unwrap();
+        // Una carpeta que ahora no está se vuelve a intentar más adelante
+        let fuera = texto(&d.path().join("disco sin conectar"));
+        assert_eq!(quitar_de(&[texto(&a), fuera.clone(), texto(&ajena)]), [fuera]);
+        assert!(!ruta_script(&a).exists() && ruta_script(&b).exists() && ruta_script(&ajena).exists());
+
+        instalar(&a).unwrap();
+        let otra = tempfile::tempdir().unwrap();
+        let elegida = instancia(otra.path(), "elegida", "");
+        instalar(&elegida).unwrap();
+        quitar_de_todas(&Ajustes { instancia: Some(texto(&elegida)), ..Default::default() }, d.path());
+        assert!([&a, &b, &elegida].iter().all(|i| !ruta_script(i).exists()));
+        assert!(ruta_script(&ajena).exists());
     }
 
     #[test]

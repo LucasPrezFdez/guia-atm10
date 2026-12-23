@@ -164,7 +164,7 @@ export function leerMisiones(m, traductor) {
       const modo = q.min_required_dependencies > 0 && (q.dependencies?.length || 0) > q.min_required_dependencies ? 'one_completed' : q.dependency_requirement || 'all_completed';
       return {
         id: q.id, capitulo: c.id, x: q.x ?? 0, y: q.y ?? 0, tam: q.size || c.default_quest_size || 1, forma: forma === 'none' ? 'none' : forma, titulo, subtitulo: texto(`quest.${q.id}.quest_subtitle`), texto: texto(`quest.${q.id}.quest_desc`),
-        icono, deps: [...new Set(resolver((q.dependencies || []).map((d) => deTarea.get(d) || d)))].filter((d) => d !== q.id), tareas, premios, opcional: q.optional ? 1 : 0, modo_deps: modo,
+        icono, deps: [...new Set(resolver((q.dependencies || []).map((d) => deTarea.get(d) || d)))].filter((d) => d !== q.id), tareas, premios, opcional: q.optional ? 1 : 0, modo_deps: modo, invisible: q.invisible ? 1 : 0,
       };
     });
     misiones.push(...filas);

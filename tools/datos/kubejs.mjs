@@ -3,6 +3,7 @@
 import vm from 'node:vm';
 import { existsSync, readFileSync } from 'node:fs';
 import { INSTANCIA, recorrer, leerTexto, leerJson, humanizar } from './comun.mjs';
+import { piezasCultivo } from './cultivos.mjs';
 import { esLista, esRegla, partirPila, idsDeSalida, idsDeIngrediente } from './ingredientes.mjs';
 
 // Objetos del propio lenguaje que ven los scripts
@@ -70,9 +71,9 @@ class Mapa {
 /**
  * @param o.recetas Map id → JSON (se modifica)       @param o.etiquetas {item, fluid, block}: Map id → valores (se modifica)
  * @param o.objetos Set de objetos que existen        @param o.preferido etiqueta → objeto elegido por Almost Unified
- * @param o.cumple  receta → ¿se cumplen sus condiciones?
+ * @param o.cumple  receta → ¿se cumplen sus condiciones?   @param o.cultivos lo que devuelve leerCultivos
  */
-export function crearSimulador({ recetas, etiquetas, mods, versiones, objetos, nombres, preferido, cumple, avisos }) {
+export function crearSimulador({ recetas, etiquetas, mods, versiones, objetos, nombres, preferido, cumple, avisos, cultivos }) {
   const registrados = { item: new Map(), block: new Map(), fluid: new Map() };
   const manejadores = { datos: [], etiquetas: [], antes: [], recetas: [] };
   const estado = new Map(), quitadas = new Set(), extras = [];
@@ -453,6 +454,16 @@ export function crearSimulador({ recetas, etiquetas, mods, versiones, objetos, n
     },
   }, { get: (o, k) => (k in o ? o[k] : comodin()) });
 
+  // ───────────────────────── Cultivos de Mystical Agriculture ─────────────────────────
+  const bloque = (id) => ({ id, getId: () => id, getIdLocation: () => ({ getPath: () => id.split(':')[1], getNamespace: () => id.split(':')[0] }), toString: () => id });
+  const nivelesCultivo = new Map();
+  for (const c of cultivos.values()) if (c.nivel && !nivelesCultivo.has(c.nivel)) nivelesCultivo.set(c.nivel, { getValue: () => c.nivel, getFarmland: () => bloque(c.tierra), setSecondarySeedDrop() {}, setBaseSecondaryChance() {} });
+  const listaCultivos = [...cultivos].filter(([, c]) => c.nivel).map(([id, c]) => {
+    const { esencia, semillas, planta, corto } = piezasCultivo(id);
+    return { getName: () => corto, isEnabled: () => !c.apagado, getTier: () => nivelesCultivo.get(c.nivel), getEssenceItem: () => bloque(esencia), getSeedsItem: () => semillas, getCruxBlock: () => c.crux || null, getCropBlock: () => bloque(planta) };
+  });
+  const registroCultivos = { getTiers: () => new Flujo([...nivelesCultivo.values()].sort((a, b) => a.getValue() - b.getValue())), getCrops: () => new Flujo(listaCultivos), getCropByName: (n) => listaCultivos.find((c) => c.getName() === String(n)) || null };
+
   // ───────────────────────── Contexto de los scripts ─────────────────────────
   /** Objeto, bloque o fluido nuevo: solo interesan el nombre y las etiquetas. */
   const registro = (tipo) => (id) => {
@@ -487,6 +498,8 @@ export function crearSimulador({ recetas, etiquetas, mods, versiones, objetos, n
         if (n === 'java.util.stream.Collectors') return { toMap: (k, v) => (l) => { const m = new Mapa(); l.forEach((x) => m.put(k(x), v(x))); return m; } };
         if (n === 'java.util.stream.Stream') return { of: (l) => new Flujo(l) };
         if (n === 'java.util.HashSet' || n === 'java.util.ArrayList') return Conjunto;
+        if (n === 'java.util.Objects') return { equals: (a, b) => a === b || (a?.id !== undefined && a.id === b?.id) };
+        if (n === 'com.blakebr0.mysticalagriculture.registry.CropRegistry') return { getInstance: () => registroCultivos };
         return comodin(n);
       },
     },

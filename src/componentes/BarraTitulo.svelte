@@ -1,13 +1,13 @@
 <script lang="ts">
   import { api } from '../lib/api';
-  import { datos, juego, nav, volver } from '../lib/estado.svelte';
+  import { datos, hayAtras, juego, volver } from '../lib/estado.svelte';
   import { ayuda } from '../lib/acciones';
   import { suena } from '../lib/sonido';
   async function encima() { suena('clic'); juego.encima = await api.siempreEncima(!juego.encima).catch(() => juego.encima); }
 </script>
 
 <header data-tauri-drag-region>
-  <button class="b" disabled={!nav.atras.length} onclick={() => { suena('clic'); volver(); }} aria-label="Volver" use:ayuda={() => ({ titulo: 'Volver', pista: 'Retroceso' })}>
+  <button class="b" disabled={!hayAtras()} onclick={() => { suena('clic'); volver(); }} aria-label="Volver" use:ayuda={() => ({ titulo: 'Volver', pista: 'Retroceso' })}>
     <svg width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1H3zM2 1h2v1H2zM1 2h6v3H1zM0 3h1v1H0zM2 5h2v1H2zM3 6h1v1H3z" /></svg>
   </button>
   <span class="t" data-tauri-drag-region>Guía ATM10 <i>{datos.resumen?.version ?? ''}</i></span>

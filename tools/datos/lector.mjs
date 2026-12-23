@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { leerZip, leerJson } from './comun.mjs';
 
-const CLAVES = /^(item|block|fluid|fluid_type|chemical|gas|entity|enchantment|effect|biome|tag|multiblock|pentacle|ritual|spell|glyph|ars_nouveau|occultism|structure|jei|gui|container|dimension|advancements|advancement|upgrade|module|category|recipe|itemGroup|emi|filled_map|trait|book)\b|\.jei\.|jei\.|\.recipe|category|pentacle|bee|spell/i;
+const CLAVES = /^(item|block|fluid|fluid_type|chemical|conduit|gas|entity|enchantment|effect|biome|tag|multiblock|pentacle|ritual|spell|glyph|ars_nouveau|occultism|structure|jei|gui|container|dimension|advancements|advancement|upgrade|module|category|recipe|itemGroup|emi|filled_map|trait|book)\b|\.jei\.|jei\.|\.recipe|category|pentacle|bee|spell/i;
 const salida = { mods: [], lang: {}, modelos: [], estados: [], clases: [], etiquetas: [], recetas: [], extras: [], errores: [] };
 
 /** Lee los bloques [[mods]] de neoforge.mods.toml. */

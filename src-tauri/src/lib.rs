@@ -5,3 +5,4 @@ pub mod conexion;
 pub mod datos;
 pub mod partida;
 pub mod preparacion;
+pub mod vigia;

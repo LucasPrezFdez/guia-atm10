@@ -40,11 +40,33 @@ pub fn provisional(datos: &Path) -> PathBuf {
     datos.with_file_name("datos.nuevos")
 }
 
+fn anteriores(datos: &Path) -> PathBuf {
+    datos.with_file_name("datos.viejos")
+}
+
+/// Al arrancar: si el programa se cerró a mitad del cambio, lo termina o lo deshace. Lo que se quedó a
+/// medio hacer se borra.
+pub fn recuperar(datos: &Path) {
+    let (nuevos, viejos) = (provisional(datos), anteriores(datos));
+    if lista(&nuevos) {
+        let _ = estrenar(datos);
+    } else {
+        let _ = borrar(&nuevos);
+    }
+    if !datos.exists() {
+        let _ = fs::rename(&viejos, datos);
+    } else if viejos.exists() {
+        let _ = borrar(&viejos);
+    }
+}
+
 /// Pone los datos nuevos en su sitio. Windows no deja mover archivos abiertos: se insiste un momento.
+/// Si falla, los nuevos siguen en su carpeta y se puede volver a llamar.
 pub fn estrenar(datos: &Path) -> io::Result<()> {
-    let viejos = datos.with_file_name("datos.viejos");
-    borrar(&viejos)?;
+    let viejos = anteriores(datos);
+    // Si faltan los datos, los viejos son la única copia: no se tocan hasta tener los nuevos
     if datos.exists() {
+        insistir(|| borrar(&viejos))?;
         insistir(|| fs::rename(datos, &viejos))?;
     }
     if let Err(e) = insistir(|| fs::rename(provisional(datos), datos)) {
@@ -64,9 +86,10 @@ pub fn borrar(carpeta: &Path) -> io::Result<()> {
 }
 
 fn insistir(mut f: impl FnMut() -> io::Result<()>) -> io::Result<()> {
-    for _ in 0..20 {
-        if f().is_ok() {
-            return Ok(());
+    for _ in 0..40 {
+        match f() {
+            Err(e) if e.kind() != io::ErrorKind::NotFound => {}
+            r => return r,
         }
         thread::sleep(Duration::from_millis(150));
     }
@@ -132,6 +155,54 @@ mod pruebas {
         // sin datos nuevos no se pierden los que había
         assert!(estrenar(&c).is_err());
         assert_eq!(marca(), "segundos");
+    }
+
+    #[test]
+    fn termina_un_cambio_cortado() {
+        let d = tempfile::tempdir().unwrap();
+        let c = d.path().join("datos");
+        let marca = || fs::read_to_string(c.join("atm10.db")).unwrap();
+        // cortado entre los dos cambios de nombre
+        datos(&anteriores(&c), FORMATO.trim(), "viejos");
+        datos(&provisional(&c), FORMATO.trim(), "nuevos");
+        recuperar(&c);
+        assert_eq!(marca(), "nuevos");
+        assert_eq!(fs::read_dir(d.path()).unwrap().count(), 1);
+        // nuevos completos que no se pudieron estrenar
+        datos(&provisional(&c), FORMATO.trim(), "más nuevos");
+        recuperar(&c);
+        assert_eq!(marca(), "más nuevos");
+        // solo quedan los viejos, y los nuevos están a medias
+        fs::rename(&c, anteriores(&c)).unwrap();
+        fs::create_dir_all(provisional(&c)).unwrap();
+        recuperar(&c);
+        assert_eq!(marca(), "más nuevos");
+        assert_eq!(fs::read_dir(d.path()).unwrap().count(), 1);
+        // sin nada que recuperar no cambia nada
+        recuperar(&c);
+        assert_eq!(marca(), "más nuevos");
+    }
+
+    #[test]
+    fn un_archivo_abierto_no_tira_lo_preparado() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let d = tempfile::tempdir().unwrap();
+        let c = d.path().join("datos");
+        datos(&c, FORMATO.trim(), "viejos");
+        datos(&provisional(&c), FORMATO.trim(), "nuevos");
+        // Abierto sin dejar borrar ni mover, como hace SQLite
+        let abrir = || fs::OpenOptions::new().read(true).share_mode(3).open(c.join("atm10.db")).unwrap();
+        let abierto = abrir();
+        assert!(estrenar(&c).is_err());
+        assert!(lista(&c) && lista(&provisional(&c)));
+        // si se suelta mientras se insiste, sale bien
+        let suelta = thread::spawn(move || {
+            thread::sleep(Duration::from_millis(500));
+            drop(abierto);
+        });
+        estrenar(&c).unwrap();
+        suelta.join().unwrap();
+        assert_eq!(fs::read_to_string(c.join("atm10.db")).unwrap(), "nuevos");
     }
 
     #[test]

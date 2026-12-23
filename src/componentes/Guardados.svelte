@@ -3,7 +3,7 @@
   import { untrack } from 'svelte';
   import { fly } from 'svelte/transition';
   import { ajustes, estaGuardado, fichaDe, guardarAjustes, guardarMod, ir, marcas, nav, ponerEnBarra, type Ficha } from '../lib/estado.svelte';
-  import { ayuda, num } from '../lib/acciones';
+  import { ayuda, modal, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
   import BotonGuardar from './BotonGuardar.svelte';
   import Icono from './Icono.svelte';
@@ -52,7 +52,7 @@
 
 {#if nav.guardados}
   <button class="fuera" aria-label="Cerrar Guardados" tabindex="-1" onclick={cierra}></button>
-  <div class="panel cajon" role="dialog" aria-label="Guardados" transition:fly={{ x: -60, duration: 140 }}>
+  <div class="panel cajon" role="dialog" aria-label="Guardados" aria-modal="true" use:modal transition:fly={{ x: -60, duration: 140 }}>
     <header>
       <h2>Guardados</h2>
       <span class="total">{num(marcas.guardados.length)}</span>

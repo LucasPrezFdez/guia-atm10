@@ -72,7 +72,7 @@
   const salta = (s: string) => { suena('clic'); hoja?.querySelector('#' + CSS.escape(s))?.scrollIntoView({ behavior: 'smooth' }); };
 </script>
 
-<div class="pagina" bind:this={pagina}>
+<div class="pagina" data-sitio bind:this={pagina}>
   <div class="fondo" style:background-image={fondoDe(t?.categoria)}></div>
   <div class="ancho cuerpo">
     {#if t}

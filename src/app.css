@@ -4,7 +4,7 @@
 :root {
   /* Un píxel de Minecraft = 2 px en paneles y 3 px en la barra rápida. Las letras van siempre en múltiplos de 8 px */
   --e: 2px;
-  --panel: #c6c6c6; --panel-letra: #3f3f3f; --panel-suave: #5d5d5d;
+  --panel: #c6c6c6; --panel-letra: #3f3f3f; --panel-suave: #484848;
   --ranura: #8b8b8b; --ranura-sombra: #373737; --ranura-luz: #fff;
   --papel: #fdf7e6; --papel-linea: #e2d3ae; --tinta: #3a2a1a; --tinta-suave: #7d6648;
   --blanco: #fff; --gris: #a8a8a8; --oro: #ffaa00; --amarillo: #ffff55; --verde: #55ff55; --rojo: #ff5555; --aqua: #55ffff; --morado: #ff55ff; --azul: #5555ff;
@@ -21,6 +21,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 input { font: inherit; }
 h1, h2, h3, p { margin: 0; font-weight: 400; }
 :focus-visible { outline: 2px solid var(--blanco); outline-offset: 2px; }
+.panel :focus-visible { outline-color: #101010; }
 ::selection { background: #2b57c9; color: #fff; }
 
 /* Barras de desplazamiento como las del juego */

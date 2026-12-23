@@ -14,6 +14,12 @@ const escapar = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const plano = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const base = (ruta) => ruta.split('/').pop().replace(/\.md$/, '');
 
+/** Uno de los tres niveles (el primero que se nombra) y, si el texto dice algo más, ese texto. */
+function dificultad(texto) {
+  const nivel = { f: 'Fácil', m: 'Media', d: 'Difícil' }[/f[aá]cil|media|dif[ií]cil/i.exec(texto)?.[0][0].toLowerCase()] || 'Media';
+  return { nivel, matiz: texto && texto.replace(/\.$/, '') !== nivel ? texto : '' };
+}
+
 /** Lista de tutoriales con su categoría, en el orden de las carpetas. */
 function leerArchivos() {
   const lista = [], carpeta = TUTORIALES + '/Mods';
@@ -185,13 +191,16 @@ export function leerTutoriales(m, pesos, modsReales) {
     html = html.replace(/⚠\uFE0F?\s*((?:<(strong|a|em|code|kbd)\b[^>]*>(?:(?!<\/\2>)[\s\S])*<\/\2>|\([^<>()]*\)|[^<.()]|\.(?=\S))*\.?)/gu, (_, frase) => `<span class="duda">${frase.trim() || 'Sin confirmar'}</span>${/\s$/.test(frase) ? ' ' : ''}`);
     html = html.replace(/<table>/g, '<div class="tabla"><table>').replace(/<\/table>/g, '</table></div>');
 
+    const { nivel, matiz } = dificultad(campo('Dificultad').replace(/[*`]/g, '').trim());
+    if (matiz) html = `<p><strong>Dificultad:</strong> ${escapar(matiz.replace(/\.$/, ''))}.</p>\n${html}`;
+
     const frase = (original.match(/^>\s*\*\*En una frase:\*\*\s*(.+(?:\n>.*)*)$/m) || [])[1] || cuerpo.trim().split('\n\n').find((p) => /^[\p{L}*¿¡«]/u.test(p.trim())) || '';
     const limpia = plano(frase.replace(/\n>?\s*/g, ' ').replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')).replace(/^\p{L}/u, (c) => c.toUpperCase());
     const orden = puestos.get(a.categoria) || 0;
     puestos.set(a.categoria, orden + 1);
     tutoriales.push({
       id: a.id, categoria: a.categoria, nombreCategoria: a.nombreCategoria, ordenCategoria: a.orden, orden, nombre, frase: limpia,
-      dificultad: campo('Dificultad').replace(/[*`]/g, ''), version: campo('Versión').replace(/[*`]/g, ''),
+      dificultad: nivel, version: campo('Versión').replace(/[*`]/g, ''),
       html, indice, mods: lista, citas, objetos: [...citas].sort((x, y) => y[1] - x[1]).slice(0, 24).map((x) => x[0]), sinConfirmar, buscar: campo('Buscar'), texto: plano(html),
     });
   }

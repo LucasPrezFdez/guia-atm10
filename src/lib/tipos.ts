@@ -1,4 +1,4 @@
-export type Hueco = { o?: string[]; n?: number; t?: string; f?: string; u?: string; p?: number; c?: number; v?: [number, number][] } | null;
+export type Hueco = { o?: string[]; n?: number; t?: string; f?: string; u?: string; p?: number; c?: number; m?: number; v?: [number, number][] } | null;
 export type Receta = {
   id: string; tipo: string; titulo: string; maquina: string | null; mod: string;
   ancho: number; alto: number; entradas: Hueco[]; salidas: Hueco[]; notas: string[]; estado: '' | 'cambiada' | 'anadida';
@@ -15,7 +15,7 @@ export type ObjetoDetalle = Objeto & { modNombre: string; tutorial: string | nul
 export type Paso = { id: string; tipo: string; o?: string; n?: number; texto: string };
 export type Mision = {
   id: string; capitulo: string; x: number; y: number; tam: number; forma: string; titulo: string; subtitulo: string; texto: string;
-  icono: string; deps: string[]; tareas: Paso[]; premios: Paso[]; opcional: number; modo_deps: string;
+  icono: string; deps: string[]; tareas: Paso[]; premios: Paso[]; opcional: number; modo_deps: string; invisible?: number;
 };
 export type Capitulo = {
   id: string; grupo: string; orden: number; titulo: string; icono: string; total: number;

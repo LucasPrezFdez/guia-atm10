@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { api, icono } from '../lib/api';
-  import { ajustarRuta, datos, enPartida, globo, hechas, ir, juego } from '../lib/estado.svelte';
+  import { ajustarRuta, datos, enPartida, globo, hechas, ir, recordar, tutorialDe } from '../lib/estado.svelte';
   import { fondo } from '../lib/fondos';
-  import { num } from '../lib/acciones';
+  import { ayuda, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
   import type { Capitulo, Mision, Paso } from '../lib/tipos';
   import Icono from '../componentes/Icono.svelte';
@@ -10,10 +11,17 @@
 
   let { capitulo, mision }: { capitulo?: string; mision?: string } = $props();
 
-  const cap = $derived(datos.capitulos.find((c) => c.id === capitulo) ?? datos.capitulos[0]);
+  /** Capítulo principal por el que vas: el primero con menos del 80 % hecho, que siempre queda algo opcional por detrás */
+  const enCurso = $derived.by(() => {
+    const grupo = datos.capitulos.find((c) => c.grupo)?.grupo, l = datos.capitulos.filter((c) => c.grupo === grupo);
+    return untrack(() => (hechas().size ? (l.find((c) => hechasDe(c) < c.total * 0.8) ?? l.at(-1)) : l[0]));
+  });
+  const cap = $derived(datos.capitulos.find((c) => c.id === capitulo) ?? enCurso ?? datos.capitulos[0]);
   let filas = $state.raw<Mision[]>([]);
   let cargado = $state('');
   const porId = $derived(new Map(filas.map((m) => [m.id, m])));
+  /** El juego esconde algunas: cuentan para el total, pero no salen en el mapa */
+  const visibles = $derived(filas.filter((m) => !m.invisible));
   const elegida = $derived(mision ? (porId.get(mision) ?? null) : null);
   const grupos = $derived.by(() => {
     const g: { nombre: string; caps: Capitulo[] }[] = [];
@@ -25,7 +33,7 @@
   $effect(() => {
     const c = cap?.id;
     if (!c || c === cargado) return;
-    api.misiones(c).then((m) => { if (cap?.id !== c) return; filas = m; cargado = c; encaja(); }).catch(() => {});
+    api.misiones(c).then((m) => { if (cap?.id !== c) return; filas = m; cargado = c; colocado = false; }).catch(() => {});
   });
 
   // ---------- Mapa ----------
@@ -33,6 +41,8 @@
   let lienzo = $state<HTMLCanvasElement>();
   let an = $state(0), al = $state(0);
   let ox = 0, oy = 0, esc = 1;
+  const antes = recordar(() => ({ cap: cargado, ox, oy, esc, an, al }));
+  let colocado = false, anAntes = 0, alAntes = 0;
   let sobre: Mision | null = null;
   const imagenes = new Map<string, HTMLImageElement>();
   let pedido = 0;
@@ -57,8 +67,28 @@
     else { ox = an / 2 - ((x0 + x1) / 2) * U * esc; oy = medio - ((y0 + y1) / 2) * U * esc; }
     repinta();
   }
-  $effect(() => { an; al; if (cargado) encaja(); });
-  $effect(() => { juego.partida?.misiones; elegida; repinta(); });
+  /** Mueve lo justo para que una misión se vea entera */
+  function asegura(m: Mision) {
+    const x = ox + m.x * U * esc, y = oy + m.y * U * esc, r = Math.max(48, (m.tam || 1) * U * esc);
+    ox += Math.max(0, r - x) - Math.max(0, x - (an - r));
+    oy += Math.max(0, ARRIBA + r - y) - Math.max(0, y - (al - ABAJO - r));
+    repinta();
+  }
+  // El mapa solo se encaja al abrir un capítulo; después manda el jugador. Si cambia el hueco (la ficha, la ventana) se conserva el centro
+  $effect(() => {
+    const a = an, b = al, c = cargado;
+    if (!c || !a) return;
+    untrack(() => {
+      if (!colocado) {
+        if (antes?.cap === c && !anAntes) { ({ ox, oy, esc } = antes); ox += (a - antes.an) / 2; oy += (b - antes.al) / 2; repinta(); }
+        else encaja();
+        colocado = true;
+      } else { ox += (a - anAntes) / 2; oy += (b - alAntes) / 2; if (elegida) asegura(elegida); repinta(); }
+      anAntes = a; alAntes = b;
+    });
+  });
+  $effect(() => { const m = elegida; untrack(() => { if (m && colocado) asegura(m); }); });
+  $effect(() => { hechas(); enPartida(); elegida; repinta(); });
 
   type Estado = 'hecha' | 'abierta' | 'cerrada';
   function estado(m: Mision): Estado {
@@ -109,11 +139,11 @@
       c.stroke();
     };
     const g = Math.max(2, 4 * esc);
-    for (const m of filas) linea(m, '#000', g + 3);
-    for (const m of filas) linea(m, estado(m) === 'hecha' ? '#5fd046' : '#7b808c', g);
+    for (const m of visibles) linea(m, '#000', g + 3);
+    for (const m of visibles) linea(m, estado(m) === 'hecha' ? '#5fd046' : '#7b808c', g);
     const foco = sobre ?? elegida;
     if (foco) linea(foco, '#ffff55', g);
-    for (const m of filas) {
+    for (const m of visibles) {
       const x = X(m.x), y = Y(m.y), r = ((m.tam || 1) * k) / 2 * 0.92;
       if (x < -r * 2 || y < -r * 2 || x > an + r * 2 || y > al + r * 2) continue;
       const e = estado(m), [relleno, borde] = COLOR[e];
@@ -135,7 +165,7 @@
 
   function en(e: MouseEvent): Mision | null {
     const b = lienzo!.getBoundingClientRect(), x = (e.clientX - b.left - ox) / (U * esc), y = (e.clientY - b.top - oy) / (U * esc);
-    for (let i = filas.length - 1; i >= 0; i--) { const m = filas[i], r = (m.tam || 1) / 2; if (Math.abs(m.x - x) <= r && Math.abs(m.y - y) <= r) return m; }
+    for (let i = visibles.length - 1; i >= 0; i--) { const m = visibles[i], r = (m.tam || 1) / 2; if (Math.abs(m.x - x) <= r && Math.abs(m.y - y) <= r) return m; }
     return null;
   }
   let arrastre: { x: number; y: number; ox: number; oy: number; movido: boolean } | null = null;
@@ -168,17 +198,44 @@
     ox = x - ((x - ox) * n) / esc; oy = y - ((y - oy) * n) / esc; esc = n;
     repinta();
   }
+  /** Con el foco en el mapa: flechas para ir a la misión más cercana en esa dirección, + y - para el zoom */
+  function teclas(e: KeyboardEvent) {
+    if (e.key === '+' || e.key === '-') {
+      const n = Math.max(0.25, Math.min(3, esc * (e.key === '+' ? 1.25 : 0.8))), x = an / 2, y = al / 2;
+      ox = x - ((x - ox) * n) / esc; oy = y - ((y - oy) * n) / esc; esc = n; repinta();
+      return;
+    }
+    const d = ({ ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] } as Record<string, [number, number]>)[e.key];
+    if (!d || !visibles.length) return;
+    e.preventDefault();
+    let mejor: Mision | undefined, menos = Infinity;
+    if (!elegida) mejor = visibles.find((m) => estado(m) === 'abierta') ?? visibles[0];
+    else for (const m of visibles) {
+      const x = m.x - elegida.x, y = m.y - elegida.y, avance = x * d[0] + y * d[1], lado = Math.abs(x * d[1]) + Math.abs(y * d[0]);
+      if (avance > 0.01 && lado <= avance * 2 && avance + lado * 2 < menos) { menos = avance + lado * 2; mejor = m; }
+    }
+    if (mejor) { suena('clic'); ajustarRuta({ p: 'misiones', capitulo: cap.id, mision: mejor.id }); }
+  }
   // El navegador trata la rueda como pasiva si no se registra así
   const conRueda = (n: HTMLCanvasElement) => { n.addEventListener('wheel', rueda, { passive: false }); return { destroy: () => n.removeEventListener('wheel', rueda) }; };
   const cambia = (id: string) => { suena('clic'); ajustarRuta({ p: 'misiones', capitulo: id }); };
 
   const anteriores = $derived((elegida?.deps ?? []).map((d) => porId.get(d)).filter((m) => !!m));
+  // Tutorial del mod del que va la misión: el de lo que pide o, si no, el de su dibujo
+  const tutorial = $derived.by(() => {
+    for (const o of [...(elegida?.tareas ?? []).map((t) => t.o), elegida?.icono.replace(/^i\//, '')]) {
+      const m = o?.split(':')[0], t = m && m !== 'minecraft' ? tutorialDe(datos.mods.find((x) => x.id === m)?.tutorial ?? '') : undefined;
+      if (t) return t;
+    }
+  });
   let fuera = $state<Mision[]>([]);
+  let turnoFuera = 0;
   $effect(() => {
+    const mio = ++turnoFuera;
     // Dependencias que están en otro capítulo
     const ids = (elegida?.deps ?? []).filter((d) => !porId.has(d));
     fuera = [];
-    if (ids.length) Promise.all(ids.slice(0, 6).map((i) => api.mision(i).catch(() => null))).then((l) => (fuera = l.filter((m) => !!m)));
+    if (ids.length) Promise.all(ids.slice(0, 6).map((i) => api.mision(i).catch(() => null))).then((l) => { if (mio === turnoFuera) fuera = l.filter((m) => !!m); });
   });
 </script>
 
@@ -198,7 +255,7 @@
       {#each grupos as g (g.nombre + g.caps[0].id)}
         {#if g.nombre}<h2>{g.nombre}</h2>{/if}
         {#each g.caps as c (c.id)}
-          <button class="cap" class:on={cap?.id === c.id} onclick={() => cambia(c.id)}>
+          <button class="cap" class:on={cap?.id === c.id} onclick={() => cambia(c.id)} use:ayuda={() => ({ titulo: c.titulo, lineas: [enPartida() ? `${num(hechasDe(c))} de ${num(c.total)} completadas` : `${num(c.total)} misiones`] })}>
             <Icono clave={c.icono} tam={32} />
             <span class="n"><span>{c.titulo}</span>
               {#if enPartida()}<span class="barrita"><i style:width="{c.total ? (hechasDe(c) / c.total) * 100 : 0}%"></i></span>{/if}
@@ -209,7 +266,8 @@
       {/each}
     </nav>
     <div class="mapa" bind:clientWidth={an} bind:clientHeight={al}>
-      <canvas bind:this={lienzo} use:conRueda onpointerdown={baja} onpointermove={mueve} onpointerup={sube} onpointerleave={() => { if (!arrastre) { sobre = null; globo.dato = null; repinta(); } }}></canvas>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions, a11y_no_interactive_element_to_noninteractive_role -->
+      <canvas bind:this={lienzo} use:conRueda tabindex="0" role="application" aria-label="Mapa de {cap?.titulo ?? 'misiones'}. Flechas: pasar de misión. Más y menos: zoom. Escape: cerrar la ficha." onkeydown={teclas} onpointerdown={baja} onpointermove={mueve} onpointerup={sube} onpointerleave={() => { if (!arrastre) { sobre = null; globo.dato = null; repinta(); } }}></canvas>
       {#if cap}<div class="rotulo sombra"><b>{cap.titulo}</b>{#if enPartida()}<span>{num(hechasDe(cap))} de {num(cap.total)}</span>{/if}</div>{/if}
       <button class="boton centrar" onclick={() => { suena('clic'); encaja(true); }}>Ver entero</button>
     </div>
@@ -220,6 +278,7 @@
           {#if hechas().has(elegida.id)}<p class="ok">Completada</p>{/if}
           {#if elegida.texto}<p class="texto">{elegida.texto}</p>{/if}
           {@render pasos('Qué hay que hacer', elegida.tareas)}
+          {#if tutorial}<button class="boton tuto" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: tutorial.id }); }}>Tutorial: {tutorial.nombre}</button>{/if}
           {@render pasos('Premio', elegida.premios)}
           {#if anteriores.length || fuera.length}
             <h3>Antes de esta</h3>
@@ -250,9 +309,11 @@
   .mapa { position: relative; flex: 1; min-width: 0; overflow: hidden; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
   canvas:active { cursor: grabbing; }
-  .rotulo { position: absolute; inset: 0 0 auto; height: 64px; padding: 0 160px 0 20px; pointer-events: none; display: flex; align-items: center; gap: 16px; background: rgb(0 0 0 / .62); border-bottom: 2px solid #000; white-space: nowrap; }
+  .rotulo { position: absolute; inset: 0 0 auto; height: 64px; padding: 0 190px 0 20px; pointer-events: none; display: flex; align-items: center; gap: 16px; background: rgb(0 0 0 / .62); border-bottom: 2px solid #000; white-space: nowrap; }
   .rotulo b { font-size: 24px; line-height: 32px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
-  .rotulo span { color: var(--verde); }
+  .rotulo b { min-width: 0; }
+  .rotulo span { color: var(--verde); flex: none; }
+  canvas:focus-visible { outline-offset: -4px; }
   .centrar { position: absolute; right: 12px; top: 11px; }
   aside { width: 372px; flex: none; overflow: auto; margin: 8px 8px calc(var(--hud) - 4px) 0; padding: 4px 8px 8px; user-select: text; }
   header { display: flex; gap: 12px; align-items: center; }
@@ -266,6 +327,7 @@
   .punto { width: 8px; height: 8px; background: #6d6d6d; flex: none; margin: 0 14px; }
   .previa { display: flex; gap: 10px; align-items: center; width: 100%; padding: 4px; }
   .previa:hover { background: #ffffff70; }
+  .tuto { width: 100%; margin-top: 10px; white-space: normal; }
   .hecha { color: #1d6b1d; }
   @media (max-width: 1160px) { .caps { width: 232px; } aside { width: 320px; } .q { display: none; } }
 </style>

@@ -157,7 +157,14 @@ function paso() {
 
 estado.t = Date.now()
 estado.jugando = true
-escribir()
+if (opciones['una-vez']) escribir()
+else {
+  // Como el juego al entrar: las misiones tardan un momento en llegar del servidor
+  const { misiones } = estado
+  estado.misiones = null
+  escribir()
+  estado.misiones = misiones
+}
 console.log('Escribiendo en ' + path.resolve(archivo))
 
 if (!opciones['una-vez']) {
