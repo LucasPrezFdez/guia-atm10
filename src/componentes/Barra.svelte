@@ -46,9 +46,9 @@
         {#each comida as c}<span class="pic" style:background-image="{c ? `url(http://icono.localhost/mc/gui/hud/food_${c}.png), ` : ''}url(http://icono.localhost/mc/gui/hud/food_empty.png)"></span>{/each}
       </div>
     </div>
-    <button class="xp" onclick={() => ir({ p: 'misiones' })} aria-label="Misiones completadas" use:ayuda={() => ({ titulo: 'Misiones', color: 'var(--verde)', lineas: sabe ? [`${num(hechas().size)} de ${num(total)} completadas`, 'No es tu nivel de experiencia'] : ['Esperando a que lleguen del servidor'] })} transition:fly={{ y: 20, duration: 200 }}>
+    <button class="xp" onclick={() => ir({ p: 'misiones' })} aria-label="Misiones completadas" use:ayuda={() => ({ titulo: 'Misiones', color: 'var(--verde)', lineas: sabe ? [`${num(hechas().size)} de ${num(total)} completadas`] : ['Esperando a que lleguen del servidor'] })} transition:fly={{ y: 20, duration: 200 }}>
       <span class="relleno" style:width="{Math.max(parte * 100, hechas().size ? 1 : 0)}%"></span>
-      {#if sabe}<b>{num(hechas().size)}</b>{/if}
+      {#if sabe}<b>{num(hechas().size)} {hechas().size === 1 ? 'misión' : 'misiones'}</b>{/if}
     </button>
   {/if}
   <div class="tiras">
@@ -72,14 +72,14 @@
   .velo { position: fixed; inset: auto 14px 0 0; height: 132px; background: linear-gradient(transparent, rgb(0 0 0 / .86) 62%); pointer-events: none; z-index: 9; }
   .alto { height: 196px; background: linear-gradient(transparent, rgb(0 0 0 / .9) 46%); }
   .hud { position: fixed; left: 50%; bottom: 6px; translate: calc(-50% - 43px) 0; z-index: 10; display: grid; justify-items: end; }
-  .vida { width: 546px; display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .vida { width: 546px; display: flex; justify-content: space-between; margin-bottom: 17px; }
   .fila { display: flex; }
   .der { flex-direction: row-reverse; }
   .pic { width: 27px; height: 27px; margin-right: -3px; background-size: 27px; image-rendering: pixelated; }
   .der .pic { margin: 0 0 0 -3px; }
   .xp { position: relative; width: 546px; height: 15px; margin-bottom: 6px; background: url('http://icono.localhost/mc/gui/hud/experience_bar_background.png') 0 0 / 546px 15px; image-rendering: pixelated; }
   .relleno { position: absolute; inset: 0 auto 0 0; background: url('http://icono.localhost/mc/gui/hud/experience_bar_progress.png') 0 0 / 546px 15px; transition: width .4s steps(8); }
-  .xp b { position: absolute; left: 50%; top: -15px; translate: -50% 0; font-weight: 400; font-size: 24px; line-height: 24px; color: #80ff20; text-shadow: 3px 0 #000, -3px 0 #000, 0 3px #000, 0 -3px #000; }
+  .xp b { position: absolute; left: 50%; top: -9px; translate: -50% 0; font-weight: 400; font-size: 16px; line-height: 16px; white-space: nowrap; color: #80ff20; text-shadow: 3px 0 #000, -3px 0 #000, 0 3px #000, 0 -3px #000; }
   .tiras { display: flex; align-items: end; }
   .mano { width: 87px; height: 72px; margin-bottom: -3px; padding: 12px 0 0 9px; background: url('http://icono.localhost/mc/gui/hud/hotbar_offhand_left.png') 0 0 / 87px 72px; image-rendering: pixelated; }
   .barra { width: 546px; height: 66px; display: flex; padding: 3px; background: url('http://icono.localhost/mc/gui/hud/hotbar.png') 0 0 / 546px 66px; image-rendering: pixelated; }

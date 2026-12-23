@@ -69,7 +69,7 @@ const TABLA = {
   allthearcanistgear: [[/^(\w+)_spell_book$/, 'ars_nouveau:spellbook_closed', 'item/$1_spell_book']],
   not_enough_glyphs: [[/^spell_binder$/, 'spell_binder_closed', 'item/spell_binder_purple']],
   theurgy: [[/^incubator_(\w+)_vessel$/, 'incubator_vessel', 'block/incubator_vessel_$1']],
-  starbunclemania: [[/^star_wand$/, 'ars_nouveau:wand', 'ars_nouveau:item/wand'], [/^star_sword$/, 'ars_nouveau:sword', 'ars_nouveau:item/enchanters_sword'], [/^(fluid_sourcelink|source_condenser|star_balloon)$/, 'ars_nouveau:$1', 'block/$1']],
+  starbunclemania: [[/^star_wand$/, 'ars_nouveau:wand', 'ars_nouveau:item/wand'], [/^star_sword$/, 'ars_nouveau:sword', 'ars_nouveau:item/enchanters_sword'], [/^(fluid_sourcelink|source_condenser)$/, 'ars_nouveau:$1', 'block/$1'], [/^star_balloon$/, 'ars_nouveau:star_balloon', 'entity/star_balloon']],
   ars_additions: [[/^enchanting_wixie_cauldron$/, 'none', 'none']],
 };
 

@@ -3,6 +3,10 @@ import { humanizar, sinColores } from './comun.mjs';
 
 const limpiar = (s) => sinColores(s).replace(/§./g, '').replace(/\s+/g, ' ').trim();
 
+// Eternal Starlight cambió nombres y convierte los antiguos al cargar (su ESRegistryRemapper), pero los scripts del pack aún los usan
+const RENOMBRADOS = [['swamp_silver_ore', 'nightfall_mud_deepsilver_ore'], ['swamp_silver', 'deepsilver'], ['trapped_soul', 'soul_dew'], ['starlight_mangrove', 'banyin'], ['atalphaite', 'starcore']];
+export const alDia = (texto) => texto.replace(/\beternal_starlight:[a-z0-9_]+/g, (id) => RENOMBRADOS.reduce((x, [de, a]) => x.replace(de, a), id));
+
 /** Nombres que salen directamente de las claves «item.mod.objeto» y «block.mod.bloque». */
 export function nombresDirectos(lang) {
   const nombres = new Map(), deBloque = new Set();

@@ -1,5 +1,7 @@
 {
  "nota": "Objetos sin dibujo propio: otro objeto al que se parecen, o una lista de texturas «mod:ruta» (con «#color» para teñirlas). «azufre:mod:objeto» lo mete en el tarro de Theurgy.",
+ "ae2:facade": "ae2:cable_anchor",
+ "evilcraft:excrement_pile": "minecraft:brown_carpet",
  "ae2:memory_card": [
   "ae2:item/memory_card_base",
   "ae2:item/memory_card_led#9d7cff"

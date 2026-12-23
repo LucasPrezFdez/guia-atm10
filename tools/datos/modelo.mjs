@@ -4,7 +4,7 @@ import { INSTANCIA, leerJson, humanizar, recorrer } from './comun.mjs';
 import { reunir } from './fuentes.mjs';
 import { crearEvaluador } from './condiciones.mjs';
 import { crearSimulador } from './kubejs.mjs';
-import { nombresDirectos, crearNombrador } from './objetos.mjs';
+import { alDia, nombresDirectos, crearNombrador } from './objetos.mjs';
 import { leerCultivos, piezasCultivo } from './cultivos.mjs';
 import { idsDeSalida } from './ingredientes.mjs';
 
@@ -13,11 +13,16 @@ const conf = (n) => leerJson(readFileSync(INSTANCIA + '/config/almostunified/' +
 // BiblioCraft y Dyenamics and Friends traen modelos de muebles para mods ajenos, pero solo los registran si ese mod está
 const MUEBLES = /^(?:bibliocraft|dyenamicsandfriends):/;
 const AJENOS = `another_furniture biomesoplenty butchercraft clayworks cobblemon deep_aether expandeddelight extradelight furnish garnished gtceu hexerei
- mirthdew_encore mynethersdelight oreganized quark roots suppsquared thaumon tropicraft vampirism werewolves witchery wwizardry`.split(/\s+/);
+ chalk mirthdew_encore mynethersdelight oreganized quark roots sleep_tight suppsquared thaumon tropicraft vampirism werewolves witchery wwizardry`.split(/\s+/);
+
+// Objetos que nadie puede tener en la mano (piezas internas, luces, pruebas) o que su mod abandonó: no tienen receta ni dibujo
+const INTERNOS = `ad_astra_giselle_addon:lander_icon ae2:cable_bus ae2:matrix_frame ae2:paint ae2:wrapped_generic_stack ars_nouveau:light_block draconicevolution:placed_item
+ envirocore:module envirocore:ram integrateddynamics:invisible_light minecraft:air mininggadgets:minerslight occultism:jei_dummy/none oritech:still_molten_fluxite pamhc2trees:appleitem
+ quarryplus:breakerplus quarryplus:laser_plus quarryplus:magicmirror quarryplus:quarrydebug quarryplus:refineryplus quarryplus:remote_controller`.split(/\s+/);
 
 /** Objetos con modelo y nombre que el juego no llega a registrar. Ante la duda, no se quita nada. */
 function buscarFantasmas(f, mods, nombres) {
-  const s = new Set(['actuallyadditions:coffee_seeds']);  // solo queda su nombre: ahora se plantan los granos
+  const s = new Set([...INTERNOS, 'actuallyadditions:coffee_seeds']);  // del café solo queda el nombre: ahora se plantan los granos
   const faltan = AJENOS.filter((x) => !mods.has(x)).map((x) => new RegExp(`[:_/]${x}[_/]`));
   for (const id of [...f.modelos, ...nombres.keys()]) if (MUEBLES.test(id) && faltan.some((x) => x.test(id))) s.add(id);
   // Generator Galore dice en su configuración qué generadores no tienen versión de 64
@@ -40,7 +45,7 @@ export async function prepararModelo({ sinSawmill = false } = {}) {
   const recetas = new Map();
   for (const [id, texto] of f.recetas) {
     if (sinSawmill && id.startsWith('sawmill:') && !/sawmill:sawmill/.test(id)) continue;
-    const j = leerJson(texto);
+    const j = leerJson(alDia(String(texto)));
     if (!j?.type) continue;
     if (!j.type.includes(':')) j.type = 'minecraft:' + j.type;
     recetas.set(id, j);

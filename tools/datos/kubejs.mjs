@@ -1,5 +1,6 @@
 // Ejecuta los scripts de KubeJS del pack en un contexto aislado y aplica sobre las recetas lo mismo que haría el juego:
 // quitar, sustituir, cambiar y añadir. Solo se imita la parte de la API que usan los scripts; lo demás se ignora.
+import { alDia } from './objetos.mjs';
 import vm from 'node:vm';
 import { existsSync, readFileSync } from 'node:fs';
 import { INSTANCIA, recorrer, leerTexto, leerJson, humanizar } from './comun.mjs';
@@ -518,7 +519,7 @@ export function crearSimulador({ recetas, etiquetas, mods, versiones, objetos, n
   function ejecutar(carpeta) {
     const raiz = INSTANCIA + '/kubejs/' + carpeta;
     const lista = recorrer(raiz).filter((f) => f.endsWith('.js')).map((ruta) => {
-      const texto = leerTexto(ruta);
+      const texto = alDia(leerTexto(ruta));
       return { ruta, texto, prioridad: +(texto.match(/^\/\/\s*priority:?\s*(\d+)/m) || [])[1] || 0 };
     }).sort((a, b) => b.prioridad - a.prioridad || (a.ruta < b.ruta ? -1 : 1));
     for (const { ruta, texto } of lista) {

@@ -89,6 +89,8 @@ export function crearCompuestos(I) {
     if (/^chaos_shard$|_chaos_frag$/.test(r)) return objeto3d(`${D}item/chaos_shard.obj`, 'draconicevolution:block/chaos_crystal', [10, 30, 20], [255, 150, 200]);
     q = /^reactor_(core|stabilizer|injector)$/.exec(r);
     if (q) return objeto3d(`${D}block/reactor/reactor_${q[1] === 'core' ? 'core_model' : q[1]}.obj`, `${B}reactor/reactor_${q[1] === 'core' ? 'core_texture' : q[1]}`, [30, 225, 0], q[1] === 'core' ? [255, 120, 40] : null, q[1] === 'core' ? { brilla: true } : {});
+    const pieza = { stab_frame: /^frame/, in_rotor: /^inner_rotor/, out_rotor: /^outer_rotor/, rotor_full: /_rotor_/, focus_ring: /^(?:ring|focus)_/ }[r.replace('reactor_prt_', '')];
+    if (pieza) return objeto3d(`${D}block/reactor/reactor_stabilizer.obj`, `${B}reactor/reactor_stabilizer`, [30, 225, 0], null, {}, pieza);
     return null;
   }
 
