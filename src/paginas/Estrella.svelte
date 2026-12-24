@@ -5,8 +5,9 @@
   import { fondo } from '../lib/fondos';
   import { ayuda, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
-  import type { Receta as TReceta } from '../lib/tipos';
+  import type { Receta as TReceta, Sitio } from '../lib/tipos';
   import Icono from '../componentes/Icono.svelte';
+  import Origen from '../componentes/Origen.svelte';
   import Receta from '../componentes/Receta.svelte';
 
   const RAIZ = 'allthetweaks:atm_star';
@@ -54,6 +55,15 @@
   const lista = $derived.by(() => { const l: Nodo[] = []; const r = (n: Nodo) => { l.push(n); if (n.abierto) n.hijos?.forEach(r); }; r(raiz); return l; });
   const busca = (ruta: string) => lista.find((n) => n.ruta === ruta);
   const nodo = $derived(busca(sel));
+  // Lo que no se fabrica enseña de dónde sale
+  let sitios = $state.raw<Sitio[]>([]);
+  $effect(() => {
+    const id = nodo?.id;
+    let vale = true;
+    sitios = [];
+    if (id) api.origen(id).then((o) => { if (vale) sitios = o?.lista ?? []; }).catch(() => {});
+    return () => { vale = false; };
+  });
   const listo = (n: Nodo) => marcas.obtenidos.includes(n.id) || tengo(n.id) >= n.pide;
 
   // ---------- Dibujo del árbol: cada hoja ocupa una fila y el padre se centra ----------
@@ -138,6 +148,7 @@
             <button class="boton" onclick={() => { suena('clic'); ir({ p: 'recetas', id: nodo.id, rol: 0 }); }}>Ver recetas</button>
           </div>
         </div>
+        {#if sitios.length}<div class="panel"><h2>{nodo.recetas.length ? 'También se consigue así' : 'Se consigue así'}</h2><Origen lista={sitios} maximo={nodo.recetas.length ? 2 : 6} /></div>{/if}
         {#if nodo.recetas[nodo.ver]}
           <Receta r={nodo.recetas[nodo.ver]} />
           {#if nodo.recetas.length > 1}
@@ -145,7 +156,7 @@
           {/if}
         {:else if nodo.fallo}
           <div class="panel"><p class="suave">No he podido leer su receta. Púlsalo otra vez para reintentarlo.</p></div>
-        {:else if nodo.hijos}
+        {:else if nodo.hijos && !sitios.length}
           <div class="panel"><p class="suave">No se fabrica: se consigue en el mundo, en una misión o derrotando a algo.</p></div>
         {/if}
       </aside>

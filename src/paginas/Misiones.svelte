@@ -7,6 +7,7 @@
   import { suena } from '../lib/sonido';
   import type { Capitulo, Mision, Paso } from '../lib/tipos';
   import Icono from '../componentes/Icono.svelte';
+  import Texto from '../componentes/Texto.svelte';
   import Ranura from '../componentes/Ranura.svelte';
 
   let { capitulo, mision }: { capitulo?: string; mision?: string } = $props();
@@ -243,7 +244,7 @@
   {#if lista.length}
     <h3>{titulo}</h3>
     {#each lista as t (t.id)}
-      <div class="pasoo">{#if t.o}<Ranura hueco={{ o: [t.o], n: t.n }} tam={32} />{:else}<span class="punto"></span>{/if}<span>{t.texto}</span></div>
+      <div class="pasoo">{#if t.o}<Ranura hueco={{ o: [t.o], n: t.n }} tam={32} />{:else}<span class="punto"></span>{/if}<span><Texto t={t.texto} objetos={false} /></span></div>
     {/each}
   {/if}
 {/snippet}
@@ -274,9 +275,9 @@
     {#if elegida}
       {#key elegida.id}
         <aside class="panel entra">
-          <header><div class="hundido"><Icono clave={elegida.icono} tam={48} /></div><div><h1>{elegida.titulo}</h1>{#if elegida.subtitulo}<p class="suave">{elegida.subtitulo}</p>{/if}</div></header>
+          <header><div class="hundido"><Icono clave={elegida.icono} tam={48} /></div><div><h1>{elegida.titulo}</h1>{#if elegida.subtitulo}<p class="suave"><Texto t={elegida.subtitulo} /></p>{/if}</div></header>
           {#if hechas().has(elegida.id)}<p class="ok">Completada</p>{/if}
-          {#if elegida.texto}<p class="texto">{elegida.texto}</p>{/if}
+          {#if elegida.texto}<p class="texto"><Texto t={elegida.texto} /></p>{/if}
           {@render pasos('Qué hay que hacer', elegida.tareas)}
           {#if tutorial}<button class="boton tuto" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: tutorial.id }); }}>Tutorial: {tutorial.nombre}</button>{/if}
           {@render pasos('Premio', elegida.premios)}

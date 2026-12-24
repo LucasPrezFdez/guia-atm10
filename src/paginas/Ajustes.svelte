@@ -108,7 +108,7 @@
       <section class="panel">
         <h2>Ver el crafteo</h2>
         <div class="op fija">
-          <span><b>Tecla para ver cómo se hace un objeto</b><i>Con el ratón encima de él. Mantenla para echar un vistazo o dale un toque para dejarlo abierto</i></span>
+          <span><b>Tecla para ver cómo se hace un objeto</b><i>Con el ratón encima. También enseña la ficha de un boss. Mantenla para echar un vistazo o dale un toque para dejarlo abierto</i></span>
           <button class="boton" class:activo={eligiendo} onclick={() => { suena('clic'); eligiendo = !eligiendo; noVale = ''; }} onblur={() => { eligiendo = false; noVale = ''; }}>{eligiendo ? 'Pulsa la tecla…' : ajustes.teclaNombre}</button>
         </div>
         {#if noVale}<p class="error" role="alert">{noVale}</p>{/if}

@@ -33,7 +33,7 @@ function leerArchivos() {
 }
 
 /** `modsReales`: los que tienen fila en la tabla mod. `pesos`: cuántas recetas citan cada objeto. */
-export function leerTutoriales(m, pesos, modsReales) {
+export function leerTutoriales(m, pesos, modsReales, hechos) {
   const { objetos, nombrar, unificar } = m;
 
   // ───────────────────────── Nombres de objetos ─────────────────────────
@@ -71,14 +71,17 @@ export function leerTutoriales(m, pesos, modsReales) {
   const mejor = (l) => [...l].sort((a, b) => (pesos.get(b) || 0) - (pesos.get(a) || 0) || a.length - b.length)[0];
   /** Palabras corrientes que también son objetos del juego: casi nunca se refieren a él. */
   const CORRIENTES = /^(light|fire|air|item|items|block|blocks|water|lava|logic|upgrade|upgrades|ghost|meat|structure|jigsaw)$/;
-  function buscarObjeto(texto, propios, citado) {
+  /** El acero de cualquier mod es el mismo: se enlaza el que se puede hacer en ATM10, no uno que ya no tiene receta. */
+  const vigente = (id) => { const o = unificar.get(id); return id && o && !hechos.has(id) && hechos.has(o) ? o : id; };
+  const buscarObjeto = (...x) => vigente(buscarNombre(...x));
+  function buscarNombre(texto, propios, citado) {
     if (!/[A-Za-z]{3}/.test(texto) || texto.length > 60) return '';
     const formas = variantes(texto);
     if (CORRIENTES.test(formas[0])) return '';
     const palabra = !formas[0].includes(' ');
     for (const v of formas) {
-      const l = porNombre.get(v);
-      if (!l) continue;
+      const l = porNombre.get(v)?.filter((id) => !id.includes(':fake_')); // los bloques falsos de Twilight Forest se llaman igual
+      if (!l?.length) continue;
       const suyos = l.filter((id) => propios.has(id.split(':')[0]));
       if (suyos.length) return mejor(suyos);
       const juego = l.filter((id) => id.startsWith('minecraft:'));

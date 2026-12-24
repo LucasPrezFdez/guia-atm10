@@ -29,7 +29,7 @@ export async function reunir() {
   const partes = await Promise.all(repartir([JAR_JUEGO, ...neoforge, ...jars]).map(trabajar));
 
   const f = {
-    mods: [], lang: {}, modelos: new Set(), estados: new Set(), clases: [], recetas: new Map(), extras: new Map(),
+    mods: [], lang: {}, modelos: new Set(), estados: new Set(), clases: [], recetas: new Map(), extras: new Map(), botines: new Map(),
     etiquetas: { item: new Map(), fluid: new Map(), block: new Map() }, errores: [],
   };
   const etiquetar = ([tipo, id, valores, reemplaza]) => {
@@ -48,6 +48,10 @@ export async function reunir() {
   deEtiquetas.filter((e) => e[3]).forEach(etiquetar);
   for (const p of partes) for (const [id, texto] of p.recetas) f.recetas.set(id, texto);
   for (const p of partes) for (const [tipo, id, texto] of p.extras) f.extras.set(tipo + '|' + id, texto);
+  for (const p of partes) for (const [carpeta, id, texto] of p.botines) {
+    // Las etiquetas de varios mods se suman; lo demás se sustituye
+    if (carpeta.startsWith('tags/')) { const k = carpeta + '|' + id; f.botines.set(k, [...(f.botines.get(k) || []), texto]); } else f.botines.set(carpeta + '|' + id, texto);
+  }
 
   // Paquetes sueltos, en el orden en que los carga el juego: los de KubeJS mandan sobre todos
   const suelto = (nombre, abrir) => {
@@ -57,6 +61,7 @@ export async function reunir() {
       const j = leerJson(abrir());
       if (j) etiquetar([m[2], m[1] + ':' + m[3], j.values || [], !!j.replace]);
     } else if ((m = nombre.match(/(?:^|\/)data\/([^/]+)\/(forbidden_arcanus\/hephaestus_forge\/ritual|chiseling_recipes|data_models|productivebees)\/(.+)\.json$/))) f.extras.set(m[2] + '|' + m[1] + ':' + m[3], abrir().toString('utf8'));
+    else if ((m = nombre.match(/(?:^|\/)data\/([^/]+)\/(loot_table|loot_modifiers)\/(.+)\.json$/)) && !/^botany(pots|trees)$/.test(m[1])) f.botines.set(m[2] + '|' + m[1] + ':' + m[3], abrir().toString('utf8'));
   };
   const paquete = (ruta) => {
     if (!existsSync(ruta)) return;

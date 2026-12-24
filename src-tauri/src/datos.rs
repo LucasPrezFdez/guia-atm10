@@ -66,8 +66,8 @@ fn crudo(texto: String) -> Json {
 }
 
 /// Columnas que en la base son texto JSON y en la interfaz son listas.
-const LISTAS: [&str; 11] = [
-    "indice", "mods", "objetos", "entradas", "salidas", "notas", "imagenes", "misiones", "deps",
+const LISTAS: [&str; 12] = [
+    "indice", "mods", "objetos", "entradas", "salidas", "notas", "imagenes", "misiones", "deps", "lista",
     "tareas", "premios",
 ];
 
@@ -554,12 +554,36 @@ pub fn objeto(c: &Connection, id: &str) -> Consulta<Json> {
     )
 }
 
+/// De dónde sale un objeto además de sus recetas: el resumen y todos los sitios.
+pub fn origen(c: &Connection, id: &str) -> Consulta<Json> {
+    una(c, "SELECT corto, lista FROM origen WHERE objeto = ?1", [id])
+}
+
+/// El resumen de cómo se consigue cada objeto. Solo salen los que lo tienen.
+pub fn consigue(c: &Connection, ids: &[String]) -> Consulta<HashMap<String, String>> {
+    pares(c, "SELECT corto FROM origen WHERE objeto = ?1 AND corto <> ''", ids)
+}
+
+/// El objeto que se llama así, sin mirar las mayúsculas. Si hay varios, el de Minecraft o, si no, el más usado.
+pub fn llamados(c: &Connection, nombres: &[String]) -> Consulta<HashMap<String, String>> {
+    pares(
+        c,
+        "SELECT id FROM objeto WHERE nombre = ?1 COLLATE NOCASE ORDER BY mod <> 'minecraft', peso DESC LIMIT 1",
+        nombres,
+    )
+}
+
 pub fn nombres(c: &Connection, ids: &[String]) -> Consulta<HashMap<String, String>> {
-    let mut st = c.prepare_cached("SELECT nombre FROM objeto WHERE id = ?1")?;
-    let mut mapa = HashMap::with_capacity(ids.len());
-    for id in ids {
-        if let Some(nombre) = st.query_row([id], |f| f.get(0)).optional()? {
-            mapa.insert(id.clone(), nombre);
+    pares(c, "SELECT nombre FROM objeto WHERE id = ?1", ids)
+}
+
+/// Lo que da la consulta para cada clave, sin las que no dan nada.
+fn pares(c: &Connection, sql: &str, claves: &[String]) -> Consulta<HashMap<String, String>> {
+    let mut st = c.prepare_cached(sql)?;
+    let mut mapa = HashMap::with_capacity(claves.len());
+    for clave in claves {
+        if let Some(valor) = st.query_row([clave], |f| f.get(0)).optional()? {
+            mapa.insert(clave.clone(), valor);
         }
     }
     Ok(mapa)

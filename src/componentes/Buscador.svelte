@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { api } from '../lib/api';
   import { buscarEncantamientos } from '../lib/encantamientos';
+  import { CONCEPTOS, danoDe, JEFES, vidaDe } from '../lib/fichas.svelte';
   import { ir, nav, nombreMod, type Ruta } from '../lib/estado.svelte';
   import { modal } from '../lib/acciones';
   import { suena } from '../lib/sonido';
@@ -28,21 +29,27 @@
     return () => clearTimeout(id);
   });
 
-  type Fila = { clave: string; nombre: string; sub: string; icono: string; ruta: Ruta; obj?: string };
+  type Fila = { clave: string; nombre: string; sub: string; icono: string; ruta?: Ruta; obj?: string; ficha?: string };
   const tut = $derived<Fila[]>((r?.tutoriales ?? []).map((t) => ({ clave: 't' + t.id, nombre: t.nombre, sub: t.frase, icono: 't/' + t.id, ruta: { p: 'tutorial', id: t.id } })));
   const obj = $derived<Fila[]>((r?.objetos ?? []).map((o) => ({ clave: 'o' + o.id, nombre: o.nombre, sub: nombreMod(o.mod), icono: 'i/' + o.id, ruta: { p: 'recetas', id: o.id, rol: 0 }, obj: o.id })));
   const mis = $derived<Fila[]>((r?.misiones ?? []).map((m) => ({ clave: 'm' + m.id, nombre: m.titulo, sub: 'Misión', icono: m.icono, ruta: { p: 'misiones', capitulo: m.capitulo, mision: m.id } })));
   const enc = $derived<Fila[]>(!r || !q.trim() ? [] : buscarEncantamientos(q, true).slice(0, 6).map((x) => ({ clave: 'e' + x.id, nombre: x.nombre, sub: x.texto, icono: 'i/minecraft:enchanted_book', ruta: { p: 'encantamientos', busca: x.nombre } })));
   // Los tutoriales que llevan la búsqueda en el nombre van primero; los que solo la citan, al final
   const plano = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const casa = (x: { nombre: string; alias: string[] }) => { const b = plano(q.trim()); return b.length > 1 && [x.nombre, ...x.alias].some((n) => plano(n).includes(b)); };
+  const pideJefes = $derived(/^(boss(es)?|jefes?)$/i.test(q.trim()));
+  const jef = $derived<Fila[]>(!r ? [] : pideJefes ? [{ clave: 'bosses', nombre: 'Bosses', sub: 'Todos, con su vida, su daño y sus ataques', icono: 'i/minecraft:wither_skeleton_skull', ruta: { p: 'bosses' } }]
+    : JEFES.filter(casa).slice(0, 6).map((j) => ({ clave: 'b' + j.id, nombre: j.nombre, sub: [vidaDe(j) && 'Vida: ' + vidaDe(j), danoDe(j) && 'Daño: ' + danoDe(j)].filter(Boolean).join(' · '), icono: 'i/' + j.icono, ruta: { p: 'bosses', id: j.id } })));
+  const con = $derived<Fila[]>(!r ? [] : CONCEPTOS.filter(casa).slice(0, 6).map((c) => ({ clave: 'c' + c.id, nombre: c.nombre, sub: c.que, icono: 'i/' + c.icono, ficha: 'c/' + c.id })));
   const grupos = $derived.by(() => {
     const b = plano(q.trim()), directos = tut.filter((t) => plano(t.nombre).includes(b)), citan = tut.filter((t) => !directos.includes(t));
     let ini = 0;
-    return [{ t: 'Tutoriales', l: directos }, { t: 'Encantamientos', l: enc }, { t: 'Objetos', l: obj }, { t: 'Misiones', l: mis }, { t: 'También sale en', l: citan }].map((g) => { const x = { ...g, ini }; ini += g.l.length; return x; });
+    return [{ t: 'Bosses', l: jef }, { t: 'Tutoriales', l: directos }, { t: 'Cómo se hace', l: con }, { t: 'Encantamientos', l: enc }, { t: 'Objetos', l: obj }, { t: 'Misiones', l: mis }, { t: 'También sale en', l: citan }].map((g) => { const x = { ...g, ini }; ini += g.l.length; return x; });
   });
   const todas = $derived(grupos.flatMap((g) => g.l));
 
-  function abre(f: Fila) { suena('clic'); ir(f.ruta); }
+  // Las fichas las abre la ventana rápida al pulsarlas
+  function abre(f: Fila) { if (f.ruta) { suena('clic'); ir(f.ruta); } else lista?.querySelector<HTMLElement>(`[data-ficha="${f.ficha}"]`)?.click(); }
   function tecla(e: KeyboardEvent) {
     const n = todas.length;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -68,7 +75,7 @@
             <h3>{g.t}</h3>
             <div class:rejilla={g.t === 'Objetos'}>
               {#each g.l as f, i (f.clave)}
-                <button class="fila" class:sel={sel === g.ini + i} data-obj={f.obj} onclick={() => abre(f)} onmousemove={() => (sel = g.ini + i)}>
+                <button class="fila" class:sel={sel === g.ini + i} data-obj={f.obj} data-ficha={f.ficha} onclick={() => abre(f)} onmousemove={() => (sel = g.ini + i)}>
                   <Icono clave={f.icono} tam={32} /><span><b>{f.nombre}</b><i>{f.sub}</i></span>
                 </button>
               {/each}

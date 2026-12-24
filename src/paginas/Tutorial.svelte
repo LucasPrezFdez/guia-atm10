@@ -1,7 +1,8 @@
 <script lang="ts">
   import { mount, unmount, untrack } from 'svelte';
   import { api, icono } from '../lib/api';
-  import { ajustes, datos, globo, ir, marcarVisto, nombre, pistaObjeto, tutorialDe } from '../lib/estado.svelte';
+  import { ajustes, datos, globo, globoObjeto, ir, marcarVisto, tutorialDe } from '../lib/estado.svelte';
+  import { enlazaHoja, globoFicha } from '../lib/fichas.svelte';
   import { fondoDe } from '../lib/fondos';
   import { ayuda } from '../lib/acciones';
   import { suena } from '../lib/sonido';
@@ -29,6 +30,7 @@
   $effect(() => {
     if (!t || !hoja) return;
     const h = hoja;
+    untrack(() => enlazaHoja(h, id));
     const laminas = untrack(() => [...h.querySelectorAll<HTMLElement>('[data-lamina]')].map((target) => mount(Lamina, { target, props: { cual: target.dataset.lamina! } })));
     for (const a of hoja.querySelectorAll<HTMLElement>('a.obj')) {
       const im = new Image();
@@ -52,19 +54,24 @@
     return () => { p.removeEventListener('scroll', baja); cancelAnimationFrame(pedido); for (const x of laminas) unmount(x); };
   });
 
-  const enlace = (e: Event) => (e.target as HTMLElement).closest<HTMLElement>('a.obj, a.tut');
+  const enlace = (e: Event) => (e.target as HTMLElement).closest<HTMLElement>('a.obj, a.tut, a.ficha, a.enc');
   function abre(e: Event, rol: 0 | 1 = 0) {
     const a = enlace(e);
     if (!a) return;
     e.preventDefault();
+    // Las fichas las abre la ventana rápida con cualquier clic
+    if (a.dataset.ficha) { if (e.type === 'keydown') a.click(); return; }
     globo.dato = null;
-    if (a.dataset.obj) { suena('clic'); ir({ p: 'recetas', id: a.dataset.obj, rol }); }
-    else if (a.dataset.tut) { suena('pagina'); ir({ p: 'tutorial', id: a.dataset.tut }); }
+    if (a.dataset.enc) { suena('pagina'); ir({ p: 'encantamientos', busca: a.dataset.enc }); }
+    else if (a.dataset.obj) { suena('clic'); ir({ p: 'recetas', id: a.dataset.obj, rol }); }
+    else if (a.dataset.tut) { suena('pagina'); ir({ p: 'tutorial', id: a.dataset.tut, seccion: a.dataset.seccion }); }
   }
   function encima(e: MouseEvent) {
     const a = enlace(e);
     globo.x = e.clientX; globo.y = e.clientY;
-    if (a?.dataset.obj) globo.dato = { titulo: nombre(a.dataset.obj) || a.textContent || '', mod: a.dataset.obj.split(':')[0], pista: pistaObjeto() };
+    if (a?.dataset.obj) { const o = a.dataset.obj; globo.dato = () => globoObjeto(o); }
+    else if (a?.dataset.enc) globo.dato = { titulo: a.dataset.enc, color: 'var(--morado)', lineas: ['Encantamiento'], pista: 'Clic: cuánto da cada nivel y dónde ponerlo' };
+    else if (a?.dataset.ficha) globo.dato = globoFicha(a.dataset.ficha, ajustes.teclaNombre);
     else if (a?.dataset.tut) globo.dato = { titulo: tutorialDe(a.dataset.tut)?.nombre ?? '', lineas: ['Abrir tutorial'] };
     else if ((e.target as HTMLElement).closest('.duda')) globo.dato = { titulo: 'Sin confirmar', color: 'var(--oro)', lineas: ['No aparecía en los archivos del pack'] };
     else if (globo.dato) globo.dato = null;
@@ -154,21 +161,29 @@
   .texto :global(li) { margin: 4px 0; }
   .texto :global(li::marker) { color: #a3702f; }
   .texto :global(strong) { font-weight: 400; color: #7a3d00; }
+  .texto { overflow-wrap: anywhere; }
   .texto :global(table) { border-collapse: collapse; width: 100%; margin: 12px 0; }
   .texto :global(th) { text-align: left; font-weight: 400; background: #e9dab4; color: #5b3a12; }
   .texto :global(th), .texto :global(td) { padding: 6px 10px; border: 2px solid var(--papel-linea); vertical-align: top; }
   .texto :global(tr:nth-child(even) td) { background: #f7edd2; }
   .texto :global(a.obj) { color: #0b5f8a; cursor: pointer; text-decoration: none; border-bottom: 2px solid #0b5f8a40; }
   .texto :global(a.obj:hover) { color: #000; background: #ffe9a3; border-color: #000; }
+  .texto :global(a.enc) { color: #7a1fa8; cursor: pointer; border-bottom: 2px solid #7a1fa850; }
+  .texto :global(a.enc:hover) { color: #000; background: #ffe9a3; }
+  .texto :global(a.ficha) { color: #5a2470; cursor: pointer; border-bottom: 2px dotted #5a2470; }
+  .texto :global(a.ficha.jefe) { color: #9b1c1c; border-bottom: 2px solid #9b1c1c70; }
+  .texto :global(a.ficha:hover) { color: #000; background: #ffe9a3; border-color: #000; }
   .texto :global(a.obj img) { display: inline-block; width: 24px; height: 24px; vertical-align: -6px; margin-right: 4px; image-rendering: auto; }
   .texto :global(a.obj img.plano) { width: 16px; height: 16px; vertical-align: -2px; image-rendering: pixelated; }
   .texto :global(a.tut) { color: #7b2d8b; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  .texto :global(code) { font-family: inherit; background: #eadfc2; padding: 0 5px; }
+  .texto :global(code) { font-family: inherit; background: #eadfc2; padding: 0 5px; overflow-wrap: anywhere; }
   .texto :global(pre) { background: #2d2418; color: #f4e7c6; padding: 10px 14px; overflow: auto; }
   .texto :global(pre code) { background: none; padding: 0; }
   .texto :global(kbd) { font-family: inherit; display: inline-block; min-width: 26px; text-align: center; padding: 0 7px; color: #fff; background: #6f6f6f; box-shadow: inset 2px 2px 0 #a8a8a8, inset -2px -2px 0 #454545, 0 0 0 2px #000; margin: 0 3px; text-shadow: var(--sombra); line-height: 22px; }
   .texto :global(blockquote) { margin: 12px 0; padding: 4px 14px; border-left: 4px solid #c99b4a; background: #f7edd2; }
   .texto :global(.duda) { color: #9c4a00; background: #ffe6b0; cursor: help; }
   .clara .texto, .clara .frase { font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; }
-  @media (max-width: 1240px) { .cuerpo { grid-template-columns: 244px minmax(0, 1fr); } .indice { display: none; } }
+  @media (max-width: 1340px) { .cuerpo { grid-template-columns: 244px minmax(0, 1fr); } .indice { display: none; } }
+  /* En ventanas estrechas, las tablas anchas se desplazan dentro del libro */
+  @media (max-width: 1200px) { .texto :global(table) { display: block; overflow-x: auto; } }
 </style>

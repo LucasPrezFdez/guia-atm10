@@ -22,6 +22,8 @@ export type Ruta =
   | { p: 'estrella' }
   | { p: 'ruta'; etapa?: string }
   | { p: 'encantamientos'; grupo?: Grupo; busca?: string }
+  | { p: 'bosses'; id?: string }
+  | { p: 'glosario' }
   | { p: 'jugador' }
   | { p: 'ajustes' };
 
@@ -95,7 +97,7 @@ const nombresMod = $derived(new Map(datos.mods.map((m) => [m.id, m.nombre])));
 /** Nombre legible del mod de un objeto (`powah:…`) o de un id de mod */
 export function nombreMod(id: string) {
   const m = id.split(':')[0];
-  return m === 'minecraft' ? 'Minecraft' : nombresMod.get(m) ?? legible(m);
+  return m === 'minecraft' ? 'Minecraft' : nombresMod.get(m)?.replace(/ 1\.\d+(\.\d+)?$/, '') ?? legible(m);
 }
 export const tutorialDe = (id: string) => datos.tutoriales.find((t) => t.id === id);
 
@@ -200,10 +202,30 @@ export const globo = $state<{ dato: Globo | (() => Globo | null) | null; x: numb
 export const pistaObjeto = () => `${ajustes.teclaNombre}: ver el crafteo · Clic: recetas · Clic derecho: para qué sirve`;
 /** Ventana de crafteo. Con ella abierta, el globo solo sale para lo que tiene dentro */
 export const crafteo = $state({ abierto: false, dentro: false });
+/** Globo de cualquier objeto: con su nombre y, si no basta con una receta, cómo se consigue */
+export function globoObjeto(id: string, titulo = '', lineas: string[] = []): Globo {
+  const c = consigue(id);
+  return { titulo: titulo || nombre(id) || '…', lineas: c ? [...lineas, c] : lineas, mod: id.split(':')[0], pista: pistaObjeto() };
+}
 
 // ---------- Nombres de objetos, pedidos en grupo ----------
 const nombresCache = $state<Record<string, string>>({});
-let pendientes = new Set<string>();
+const comoCache = $state<Record<string, string>>({});
+let pendientes = new Set<string>(), sinSaber = new Set<string>();
+/** Cómo se consigue un objeto en una línea; vacío si basta con mirar su receta */
+export function consigue(id: string): string {
+  const c = comoCache[id];
+  if (c !== undefined) return c;
+  if (!sinSaber.size) setTimeout(pedirComo, 12);
+  sinSaber.add(id);
+  return '';
+}
+async function pedirComo() {
+  const ids = [...sinSaber];
+  sinSaber = new Set();
+  const r = await api.consigue(ids).catch(() => ({}) as Record<string, string>);
+  for (const id of ids) comoCache[id] = r[id] ?? '';
+}
 export function nombre(id: string): string {
   const n = nombresCache[id];
   if (n !== undefined) return n;

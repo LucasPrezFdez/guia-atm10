@@ -1,11 +1,12 @@
 <script lang="ts">
   import { api } from '../lib/api';
-  import { ajustarRuta, enPartida, ir, juego, legible, pistaObjeto, recordar, tengo, tutorialDe } from '../lib/estado.svelte';
+  import { ajustarRuta, enPartida, globoObjeto, ir, juego, legible, nombreMod, recordar, tengo, tutorialDe } from '../lib/estado.svelte';
   import { fondo } from '../lib/fondos';
   import { alVer, ayuda, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
-  import type { Objeto, ObjetoDetalle, Receta as TReceta } from '../lib/tipos';
+  import type { Objeto, ObjetoDetalle, Receta as TReceta, Sitio } from '../lib/tipos';
   import Icono from '../componentes/Icono.svelte';
+  import Origen from '../componentes/Origen.svelte';
   import Receta from '../componentes/Receta.svelte';
 
   let { id, rol }: { id?: string; rol: 0 | 1 } = $props();
@@ -14,6 +15,7 @@
   const TANDA = 16;
   let obj = $state.raw<ObjetoDetalle | null>(null);
   let recetas = $state.raw<TReceta[]>([]);
+  let sitios = $state.raw<Sitio[]>([]);
   let total = $state(0);
   let cargando = $state(false);
   let fallo = $state(false), desconocido = $state(false), intento = $state(0);
@@ -22,9 +24,10 @@
   $effect(() => {
     const x = id, r = rol, mio = ++turno;
     intento;
-    recetas = []; total = 0; cargando = true; fallo = desconocido = false;
+    recetas = []; sitios = []; total = 0; cargando = true; fallo = desconocido = false;
     if (!x) { obj = null; cargando = false; return; }
     api.objeto(x).then((o) => { if (mio === turno) { obj = o; desconocido = !o; } }).catch(() => { if (mio === turno) { obj = null; fallo = true; } });
+    if (r === 0) api.origen(x).then((o) => { if (mio === turno) sitios = o?.lista ?? []; }).catch(() => {});
     api.recetas(x, r, 0, TANDA).then((d) => { if (mio !== turno) return; recetas = d.filas; total = d.total; cargando = false; panel?.scrollTo(0, 0); }).catch(() => { if (mio === turno) { cargando = false; fallo = true; } });
   });
   async function mas() {
@@ -87,7 +90,7 @@
           <div class="hundido" data-obj={id}><Icono clave={'i/' + id} tam={64} /></div>
           <div class="nom">
             <h1>{obj.nombre}</h1>
-            <p>{obj.modNombre}{#if tengo(id)} · <span class="tengo">llevas {num(tengo(id))}</span>{/if}</p>
+            <p>{nombreMod(obj.mod)}{#if tengo(id)} · <span class="tengo">llevas {num(tengo(id))}</span>{/if}</p>
           </div>
           {#if tutorial}
             <button class="boton" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: tutorial.id }); }}><Icono clave={'t/' + tutorial.id} tam={24} />Tutorial</button>
@@ -97,16 +100,19 @@
           <button class="boton" class:activo={rol === 0} onclick={() => { suena('clic'); ajustarRuta({ p: 'recetas', id, rol: 0 }); }}>Cómo se hace ({num(obj.hace)})</button>
           <button class="boton" class:activo={rol === 1} onclick={() => { suena('clic'); ajustarRuta({ p: 'recetas', id, rol: 1 }); }}>Para qué sirve ({num(obj.usos)})</button>
         </div>
+        {#if rol === 0 && sitios.length && !cargando}
+          <section class="panel sale"><h2>{total ? 'También se consigue así' : 'No se fabrica. Se consigue así'}</h2><Origen lista={sitios} maximo={total ? 3 : 12} /></section>
+        {/if}
         <div class="recetas">
           {#each recetas as r (r.id)}<Receta {r} />{/each}
         </div>
         {#if recetas.length < total}<div class="fin" use:alVer={mas}></div>{/if}
         {#if fallo}
           {@render nose()}
-        {:else if !total && !cargando}
+        {:else if !total && !cargando && !sitios.length}
           <div class="panel vacio">
             <p>{rol === 0 ? 'No se fabrica.' : 'No se usa en ninguna receta.'}</p>
-            <p class="suave">{rol === 0 ? 'Suele salir de un cofre, de un bicho, de picar un bloque o de una misión.' : 'Es un producto final o se usa de otra forma.'}{#if tutorial}{' '}Mira el tutorial para saberlo.{/if}</p>
+            <p class="suave">{rol === 0 ? 'No sale en ningún botín, mena ni misión del modpack: puede que no se consiga jugando.' : 'Es un producto final o se usa de otra forma.'}{#if tutorial}{' '}Mira el tutorial para saberlo.{/if}</p>
           </div>
         {/if}
       {:else if id && fallo}
@@ -128,7 +134,7 @@
           <h2 class="sombra">Lo que llevas encima</h2>
           <div class="panel bolsa">
             {#each encima as o (o.id)}
-              <button class="obj" data-obj={o.id} onclick={() => abre(o.id, 0)} oncontextmenu={(e) => { e.preventDefault(); abre(o.id, 1); }} use:ayuda={() => ({ titulo: o.nombre, mod: o.id.split(':')[0], pista: pistaObjeto() })}><Icono clave={'i/' + o.id} tam={48} /></button>
+              <button class="obj" data-obj={o.id} onclick={() => abre(o.id, 0)} oncontextmenu={(e) => { e.preventDefault(); abre(o.id, 1); }} use:ayuda={() => globoObjeto(o.id, o.nombre)}><Icono clave={'i/' + o.id} tam={48} /></button>
             {/each}
           </div>
         {/if}
@@ -142,7 +148,7 @@
       </div>
       <div class="rej" role="list" data-sitio>
         {#each objetos as o (o.id)}
-          <button class="obj" class:sel={o.id === id} data-obj={o.id} aria-label={o.nombre} onclick={() => abre(o.id, 0)} oncontextmenu={(e) => { e.preventDefault(); abre(o.id, 1); }} use:ayuda={() => ({ titulo: o.nombre, mod: o.mod, pista: pistaObjeto() })}>
+          <button class="obj" class:sel={o.id === id} data-obj={o.id} aria-label={o.nombre} onclick={() => abre(o.id, 0)} oncontextmenu={(e) => { e.preventDefault(); abre(o.id, 1); }} use:ayuda={() => globoObjeto(o.id, o.nombre)}>
             <Icono clave={'i/' + o.id} tam={32} />
           </button>
         {/each}
@@ -163,6 +169,8 @@
   h2 { font-size: 16px; padding: 20px 0 6px; }
   .nom p { color: #2f3fb0; }
   .tengo { color: #1d6b1d; }
+  .sale { margin-bottom: 8px; padding-bottom: 8px; }
+  .sale h2 { padding: 4px 0 6px; color: #202020; }
   .roles { display: flex; gap: 4px; padding: 8px 0; flex-wrap: wrap; }
   .recetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(390px, 100%), 1fr)); gap: 8px; align-items: start; }
   .fin { height: 1px; grid-column: 1 / -1; }

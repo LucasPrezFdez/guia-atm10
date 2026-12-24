@@ -15,6 +15,7 @@ CREATE TABLE receta_objeto(objeto TEXT, receta TEXT, rol INT);
 CREATE INDEX receta_objeto_i ON receta_objeto(objeto, rol);
 CREATE TABLE objeto_grupo(objeto TEXT, grupo INT, PRIMARY KEY(objeto, grupo)) WITHOUT ROWID;
 CREATE TABLE grupo_receta(grupo INT, receta TEXT, PRIMARY KEY(grupo, receta)) WITHOUT ROWID;
+CREATE TABLE origen(objeto TEXT PRIMARY KEY, corto TEXT, lista TEXT) WITHOUT ROWID;
 CREATE TABLE capitulo(id TEXT PRIMARY KEY, grupo TEXT, orden INT, titulo TEXT, icono TEXT, total INT, imagenes TEXT);
 CREATE TABLE mision(id TEXT PRIMARY KEY, capitulo TEXT, x REAL, y REAL, tam REAL, forma TEXT, titulo TEXT, subtitulo TEXT, texto TEXT, icono TEXT, deps TEXT, tareas TEXT, premios TEXT, opcional INT, modo_deps TEXT, invisible INT DEFAULT 0);
 CREATE VIRTUAL TABLE mision_fts USING fts5(titulo, subtitulo, texto, tokenize='unicode61 remove_diacritics 2');
@@ -44,6 +45,8 @@ INSERT INTO receta VALUES
  ('b:mesa','minecraft:crafting_shaped','Crafting','minecraft:crafting_table','minecraft',3,3,'[null,{"o":["minecraft:iron_ingot"],"n":1}]','[{"o":["powah:crystal_nitro"],"n":1}]','[]','anadida');
 INSERT INTO receta_objeto VALUES('powah:crystal_nitro','a:orbe',0),('powah:crystal_nitro','b:mesa',0),
  ('minecraft:iron_ingot','a:orbe',1),('minecraft:iron_ingot','b:mesa',1),('minecraft:iron_ingot','b:mesa',1);
+INSERT INTO origen VALUES('minecraft:ender_pearl','Lo suelta Enderman (50 %)','[{"t":"bicho","x":"Lo suelta Enderman","d":"50 %","e":"minecraft:enderman"}]'),
+ ('minecraft:iron_ingot','','[{"t":"cofre","x":"En cofres: Mina","d":"40 %"}]');
 INSERT INTO capitulo VALUES('C1','g',1,'Primer capítulo','i/x',3,'[]'),('C2','g',2,'Segundo','i/x',2,'[]');
 INSERT INTO mision VALUES
  ('M1','C1',0,0,1,'circle','Empieza aquí','','Coge madera','i/x','[]','[{"id":"T","tipo":"item","texto":"x"}]','[]',0,'',0),
@@ -184,6 +187,20 @@ fn fichas() {
     assert_eq!(v(objeto(&c, "x:y").unwrap()), Value::Null);
     let n = nombres(&c, &["minecraft:tnt".into(), "x:y".into()]).unwrap();
     assert_eq!(n, HashMap::from([("minecraft:tnt".to_string(), "TNT".to_string())]));
+}
+
+#[test]
+fn de_donde_sale() {
+    let c = base();
+    let o = v(origen(&c, "minecraft:ender_pearl").unwrap());
+    assert_eq!((&o["corto"], &o["lista"][0]["e"]), (&json!("Lo suelta Enderman (50 %)"), &json!("minecraft:enderman")));
+    assert_eq!(v(origen(&c, "x:y").unwrap()), Value::Null);
+    // Sin resumen no se anuncia, aunque tenga sitios
+    let ids = ["minecraft:ender_pearl", "minecraft:iron_ingot", "x:y"].map(String::from);
+    assert_eq!(consigue(&c, &ids).unwrap().into_keys().collect::<Vec<_>>(), ["minecraft:ender_pearl"]);
+    c.execute("INSERT INTO objeto VALUES('otro:iron','Iron Ingot','otro',0,999)", []).unwrap();
+    let n = llamados(&c, &["Iron Ingot".into(), "Iron".into()]).unwrap();
+    assert_eq!(n, HashMap::from([("Iron Ingot".to_string(), "minecraft:iron_ingot".to_string())]));
 }
 
 #[test]

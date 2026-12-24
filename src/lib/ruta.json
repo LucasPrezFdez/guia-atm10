@@ -10,7 +10,7 @@
     {"id": "mochila", "texto": "Haz una Backpack", "porque": "Solo cuesta 4 String, 4 Leather y un Chest, y luego se amplía por niveles.", "objeto": "sophisticatedbackpacks:backpack", "misiones": ["6A2B2C5E2ADCE366"], "tutorial": "sophisticated-backpacks"},
     {"id": "mesa-portatil", "texto": "Haz el Crafting Table de Crafting on a Stick", "porque": "Con una mesa normal y un Stick llevas la mesa siempre encima.", "objeto": "crafting_on_a_stick:crafting_table", "misiones": ["378BF828DC931F0C"], "tutorial": "crafting-on-a-stick"},
     {"id": "casa", "texto": "Guarda tu base con /sethome", "porque": "Vuelves con /home desde cualquier sitio. La configuración del pack da una sola casa.", "tutorial": "ftb-essentials"},
-    {"id": "reclamar", "texto": "Reclama los chunks de tu base en el mapa", "porque": "En terreno reclamado las explosiones vienen desactivadas de serie.", "tutorial": "ftb-chunks"},
+    {"id": "reclamar", "texto": "Reclama los chunks de tu base en el mapa", "porque": "Pulsa M, entra en Claimed Chunks y arrastra con clic izquierdo. En terreno reclamado las explosiones vienen desactivadas de serie.", "tutorial": "ftb-chunks"},
     {"id": "pan", "texto": "Haz 3 Bread", "porque": "FTB Ultimine gasta mucha hambre y conviene llevar comida desde el principio.", "objeto": "minecraft:bread", "misiones": ["659A903F97F93BE2"], "tutorial": "spice-of-life-carrot"}
    ],
    "consejos": [
@@ -76,11 +76,11 @@
    "objetivos": [
     {"id": "pico-obsidiana", "texto": "Haz un Refined Obsidian Pickaxe", "porque": "Por su nivel debería picar Allthemodium sin pasar por Netherite. Pruébalo con un bloque: si no lo suelta, usa uno de Netherite.", "objeto": "mekanismtools:refined_obsidian_pickaxe", "misiones": ["512396B331108BAF"], "tutorial": "mekanism-tools"},
     {"id": "armadura-obsidiana", "texto": "Haz la armadura de Refined Obsidian completa", "porque": "Suma 31 puntos de armadura, frente a los 21 de la de osmio.", "objeto": "mekanismtools:refined_obsidian_chestplate", "misiones": ["7FABB77A60E7962C"], "tutorial": "que-armas-y-armaduras-hacerse-progresion-de-equipo"},
-    {"id": "nether", "texto": "Reúne 10 Obsidian y entra en el Nether", "porque": "Ahí están el Netherite, los cráneos del Wither y los Blaze.", "objeto": "minecraft:obsidian", "misiones": ["0F3D51FFD2FE8DCB"], "tutorial": "dimensiones-por-orden-de-dificultad"},
-    {"id": "twilight", "texto": "Abre el portal al Twilight Forest", "porque": "Al final del camino está la Snow Queen, y su trofeo es parte de la Star.", "objeto": "twilightforest:twilight_portal_miniature_structure", "misiones": ["4193303999597249"], "tutorial": "twilight-forest"},
-    {"id": "frontier", "texto": "Sube el World Tier a Frontier", "porque": "Mejora el botín de Apotheosis, a cambio de enemigos más duros.", "objeto": "apotheosis:gem", "misiones": ["2A032EC573B5316C", "37E556B4A730E5AA"], "tutorial": "apotheosis"},
+    {"id": "nether", "texto": "Reúne 10 Obsidian y entra en el Nether", "porque": "Haz un marco de 4x5 sin esquinas y enciéndelo con Flint and Steel. Ahí están el Netherite, los cráneos del Wither y los Blaze.", "objeto": "minecraft:obsidian", "misiones": ["0F3D51FFD2FE8DCB"], "tutorial": "dimensiones-por-orden-de-dificultad"},
+    {"id": "twilight", "texto": "Abre el portal al Twilight Forest", "porque": "Es un charco de 2x2 rodeado de flores al que tiras un Diamond. Al final del camino está la Snow Queen, y su trofeo es parte de la Star.", "objeto": "twilightforest:twilight_portal_miniature_structure", "misiones": ["4193303999597249"], "tutorial": "twilight-forest"},
+    {"id": "frontier", "texto": "Sube el World Tier a Frontier", "porque": "Se elige con Ctrl + T. Mejora el botín de Apotheosis, a cambio de enemigos más duros.", "objeto": "apotheosis:gem", "misiones": ["2A032EC573B5316C", "37E556B4A730E5AA"], "tutorial": "apotheosis"},
     {"id": "wither", "texto": "Derrota al Wither", "porque": "Da tu primera Nether Star, y cada muerte sube su Data Model, la vía cómoda para sacar miles.", "objeto": "minecraft:nether_star", "misiones": ["69A517AB8A801939"], "tutorial": "progresion-de-atm10-que-hago-ahora"},
-    {"id": "dragon", "texto": "Consigue el Dragon Egg", "porque": "La Dimensional Seed acabará pidiendo 4. Además, el Gatekeeper de Eternal Starlight exige haber matado al dragón.", "objeto": "minecraft:dragon_egg", "misiones": ["6EE5BE5693E8ACE4"], "tutorial": "dimensiones-por-orden-de-dificultad"}
+    {"id": "dragon", "texto": "Consigue el Dragon Egg", "porque": "Al End se llega siguiendo Eye of Ender hasta la fortaleza. Sale un huevo cada vez que matas al dragón, y la Dimensional Seed acabará pidiendo 4. Además, el Gatekeeper de Eternal Starlight exige haber matado al dragón.", "objeto": "minecraft:dragon_egg", "misiones": ["6EE5BE5693E8ACE4"], "tutorial": "dimensiones-por-orden-de-dificultad"}
    ],
    "consejos": [
     "Para Frontier necesitas 4 piezas de armadura y un arma con afijos, todo a la vez.",
@@ -119,7 +119,7 @@
    "resumen": "Sirve para abrir el tramo final: sin Allthemodium no hay Mining Dimension, The Other ni Vibranium.",
    "objetivos": [
     {"id": "deep-dark", "texto": "Entra en el Deep Dark", "porque": "Es el único bioma del Overworld donde sale Allthemodium.", "objeto": "minecraft:sculk", "misiones": ["6EDAB29FBD3C60A3"], "tutorial": "allthemodium"},
-    {"id": "ciudad-antigua", "texto": "Encuentra una Ancient City", "porque": "Cepillando su Suspicious Clay sale la plantilla de mejora.", "objeto": "allthemodium:suspicious_clay", "misiones": ["111E4ACF7D570EE8", "0B11EAB8D76529E0"], "tutorial": "allthemodium"},
+    {"id": "ciudad-antigua", "texto": "Encuentra una Ancient City", "porque": "Cepillando con un Brush la Suspicious Clay del suelo sale la plantilla de mejora.", "objeto": "allthemodium:suspicious_clay", "misiones": ["111E4ACF7D570EE8", "0B11EAB8D76529E0"], "tutorial": "allthemodium"},
     {"id": "lingote-atm", "texto": "Consigue un Allthemodium Ingot", "porque": "Con sus pepitas haces los Teleport Pad.", "objeto": "allthemodium:allthemodium_ingot", "misiones": ["201EE3566D4D3123", "7154D73516548149", "5E7CCDE9229A646A"], "tutorial": "allthemodium"},
     {"id": "teleport-pad", "texto": "Haz un Teleport Pad", "porque": "Solo cuesta 4 Allthemodium Nugget y un Ender Pearl.", "objeto": "allthemodium:teleport_pad", "misiones": ["07FDA46D83F8360D"], "tutorial": "allthemodium"},
     {"id": "mining", "texto": "Visita la Mining Dimension", "porque": "Tiene Allthemodium y casi todos los minerales, sin monstruos.", "objeto": "allthemodium:allthemodium_slate_ore", "misiones": ["6D738730B371B152"], "tutorial": "dimensiones-por-orden-de-dificultad"},
@@ -145,7 +145,7 @@
    "objetivos": [
     {"id": "the-other", "texto": "Viaja a The Other con un Teleport Pad en el Nether", "porque": "Es donde abunda el Vibranium.", "objeto": "allthemodium:teleport_pad", "misiones": ["15FEA03A2CDBA33B"], "tutorial": "dimensiones-por-orden-de-dificultad"},
     {"id": "vibranium", "texto": "Consigue un Vibranium Ingot", "porque": "Lo necesitas para el pico que pica Unobtainium.", "objeto": "allthemodium:vibranium_ingot", "misiones": ["144BB025516E0994", "5A9C646718EE92C2"], "tutorial": "allthemodium"},
-    {"id": "plantilla-vib", "texto": "Consigue el Vibranium Smithing Template", "porque": "Sale en la Suspicious Soul Sand de los Bastion.", "objeto": "allthemodium:vibranium_upgrade_smithing_template", "misiones": ["226B8B60AF864FEF"], "tutorial": "allthemodium"},
+    {"id": "plantilla-vib", "texto": "Consigue el Vibranium Smithing Template", "porque": "Sale cepillando con un Brush la Suspicious Soul Sand de los Bastion del Nether.", "objeto": "allthemodium:vibranium_upgrade_smithing_template", "misiones": ["226B8B60AF864FEF"], "tutorial": "allthemodium"},
     {"id": "herramienta-vib", "texto": "Sube una herramienta a Vibranium, empezando por el pico", "porque": "El Unobtainium no se puede picar con Allthemodium.", "objeto": "allthemodium:vibranium_pickaxe", "misiones": ["5AAF6CA41209B365"], "tutorial": "allthemodium"},
     {"id": "unobtainium", "texto": "Consigue un Unobtainium Ingot", "porque": "Es la base de la carcasa de la Star.", "objeto": "allthemodium:unobtainium_ingot", "misiones": ["4A079D40C0AF6BC3", "7279700A93E8630B"], "tutorial": "allthemodium"},
     {"id": "corazon", "texto": "Consigue un Piglich Heart", "porque": "Cada lingote de aleación gasta 2, y el Dragon Soul pide otros 9.", "objeto": "allthemodium:piglich_heart", "misiones": ["5BA986D7928BF09F"], "tutorial": "allthemodium"}
@@ -167,7 +167,7 @@
    "resumen": "Sirve para que las Nether Star, los Piglich Heart y la energía lleguen solos. A mano, las cantidades de la Star no salen.",
    "objetivos": [
     {"id": "simulacion", "texto": "Haz una Simulation Chamber y su Prediction Matrix", "porque": "Simula muertes con energía, sin volver a pelear.", "objeto": "hostilenetworks:sim_chamber", "misiones": ["104EBBC08B4733F5"], "tutorial": "hostile-neural-networks"},
-    {"id": "prediccion-wither", "texto": "Consigue una predicción del Wither", "porque": "Cada una se convierte en una Nether Star en el Loot Fabricator.", "objeto": "hostilenetworks:prediction", "misiones": ["1D4D3CC361892A9E"], "tutorial": "hostile-neural-networks"},
+    {"id": "prediccion-wither", "texto": "Consigue una predicción del Wither", "porque": "Sale de la Simulation Chamber con el Data Model del Wither dentro. Cada una se convierte en una Nether Star en el Loot Fabricator.", "objeto": "hostilenetworks:prediction", "misiones": ["1D4D3CC361892A9E"], "tutorial": "hostile-neural-networks"},
     {"id": "prediccion-piglich", "texto": "Consigue una predicción del Piglich", "porque": "Cada una da 4 Piglich Heart. Una Star pide 549 si haces las aleaciones con corazones.", "objeto": "allthemodium:piglich_heart", "misiones": ["5905241071D1960A"], "tutorial": "hostile-neural-networks"},
     {"id": "reactor", "texto": "Reúne los 36 bloques del Reactor (Starter) de Powah", "porque": "Es energía estable y se mejora nivel a nivel hasta el Nitro.", "objeto": "powah:reactor_starter", "misiones": ["1B0087400B0B8B49"], "tutorial": "powah"},
     {"id": "aleacion-vib-atm", "texto": "Haz un Vibranium - Allthemodium Alloy Ingot", "porque": "Es la aleación del Energizing Orb de Powah, y te obliga a tener energía de verdad.", "objeto": "allthemodium:vibranium_allthemodium_alloy_ingot", "misiones": ["66039B738CF0718A"], "tutorial": "powah"},
@@ -196,7 +196,7 @@
     {"id": "esencia-creativa", "texto": "Haz la Creative Essence", "porque": "Es la meta de Mystical Agriculture: 4 bloques de Insanium, 4 de su gema y un Master Infusion Crystal.", "objeto": "mysticalagradditions:creative_essence", "misiones": ["0C7D96DB3573EF9C"], "tutorial": "mystical-agriculture"},
     {"id": "brujula-wither", "texto": "Haz el Wither's Compass", "porque": "Son nueve objetos sueltos, entre ellos el Heart of the Deep, que suelta el Warden.", "objeto": "allthetweaks:withers_compass", "misiones": ["39B4F361EF611927"], "tutorial": "atm-star-paso-a-paso"},
     {"id": "nexium", "texto": "Haz el Nexium Emitter", "porque": "Es la pieza de AE2, Powah y Mekanism avanzados.", "objeto": "allthetweaks:nexium_emitter", "misiones": ["6CAD67D21E1EA861"], "tutorial": "atm-star-paso-a-paso"},
-    {"id": "combustible", "texto": "Haz el Philosopher's Fuel", "porque": "Junta combustibles de varios mods, entre ellos un Magmatic Generator 64x.", "objeto": "allthetweaks:philosophers_fuel", "misiones": ["2188C52C1F384DE4"], "tutorial": "atm-star-paso-a-paso"},
+    {"id": "combustible", "texto": "Haz el Philosopher's Fuel", "porque": "Junta combustibles de varios mods, entre ellos un 64x Magmatic Generator.", "objeto": "allthetweaks:philosophers_fuel", "misiones": ["2188C52C1F384DE4"], "tutorial": "atm-star-paso-a-paso"},
     {"id": "agujero-negro", "texto": "Haz el Pulsating Black Hole", "porque": "Son nueve objetos de nueve mods distintos: cada uno es un miniproyecto.", "objeto": "allthetweaks:pulsating_black_hole", "misiones": ["1CE7B24E7E62C25B"], "tutorial": "atm-star-paso-a-paso"}
    ],
    "consejos": [
@@ -261,7 +261,7 @@
   {"texto": "Busca End Highlands: es el único bioma con Unobtainium. Lleva un pico de Vibranium.", "cuando": {"dimension": "minecraft:the_end"}, "tutorial": "allthemodium"},
   {"texto": "No uses /rtp en el End: el pack lo tiene bloqueado.", "cuando": {"dimension": "minecraft:the_end"}, "tutorial": "ftb-essentials"},
   {"texto": "Sigue el orden Naga, Lich, Alpha Yeti y Snow Queen. Su trofeo es parte de la ATM Star.", "cuando": {"dimension": "twilightforest:twilight_forest"}, "tutorial": "twilight-forest"},
-  {"texto": "Vigila las barras rojas sobre el hambre: es la infección de Utherium. Con las 10 llenas te hace daño. Come Rogdorium para bajarla.", "cuando": {"dimension": "undergarden:undergarden"}, "tutorial": "the-undergarden"},
+  {"texto": "Vigila las barras rojas sobre el hambre: es la infección de Utherium. Con las 10 llenas te hace daño. Come Rogdorium para bajarla: sale fundiendo Dreadrock Rogdorium Ore, por debajo de Y 0 y con un pico de Forgotten o de Allthemodium.", "cuando": {"dimension": "undergarden:undergarden"}, "tutorial": "the-undergarden"},
   {"texto": "No cojas miel a la ligera: las abejas te ven a través de las paredes y el enfado dura 84 segundos.", "cuando": {"dimension": "the_bumblezone:the_bumblezone"}, "tutorial": "the-bumblezone"}
  ]
 }

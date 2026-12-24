@@ -74,6 +74,21 @@ pub fn nombres(e: State<'_, Estado>, ids: Vec<String>) -> Respuesta<HashMap<Stri
 }
 
 #[tauri::command(async)]
+pub fn origen(e: State<'_, Estado>, id: String) -> Respuesta<Json> {
+    e.datos.usar(|c| datos::origen(c, &id))
+}
+
+#[tauri::command(async)]
+pub fn consigue(e: State<'_, Estado>, ids: Vec<String>) -> Respuesta<HashMap<String, String>> {
+    e.datos.usar(|c| datos::consigue(c, &ids))
+}
+
+#[tauri::command(async)]
+pub fn llamados(e: State<'_, Estado>, nombres: Vec<String>) -> Respuesta<HashMap<String, String>> {
+    e.datos.usar(|c| datos::llamados(c, &nombres))
+}
+
+#[tauri::command(async)]
 pub fn recetas(
     e: State<'_, Estado>,
     id: String,

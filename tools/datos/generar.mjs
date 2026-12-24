@@ -9,6 +9,7 @@ import { crearTraductor } from './recetas.mjs';
 import { recetasExtra, CINCELES } from './extras.mjs';
 import { leerMisiones } from './misiones.mjs';
 import { leerTutoriales } from './tutoriales.mjs';
+import { leerOrigenes, leerPropios } from './origenes.mjs';
 
 const inicio = Date.now();
 const paso = (t) => console.log(`${((Date.now() - inicio) / 1000).toFixed(1).padStart(5)} s  ${t}`);
@@ -97,7 +98,8 @@ for (const r of recetas) {
 paso(`${cifra(filasIndice.length)} enlaces entre recetas y objetos, y ${cifra(filasGrupo.length)} con ${grupos.size} grupos grandes`);
 
 // ───────────────────────── Tutoriales y misiones ─────────────────────────
-const { tutoriales, categorias, tutorialDeMod } = leerTutoriales(m, pesos, mods);
+const hechos = new Set(filasIndice.filter((x) => x[1] === 0).map((x) => x[0]));
+const { tutoriales, categorias, tutorialDeMod } = leerTutoriales(m, pesos, mods, hechos);
 for (const t of tutoriales) for (const id of t.citas.keys()) pesos.set(id, (pesos.get(id) || 0) + 10);
 paso(`${tutoriales.length} tutoriales`);
 const { capitulos, misiones, ocultas } = leerMisiones(m, traductor);
@@ -110,6 +112,11 @@ const objetos = [...ids].sort().map((id) => {
   if (x) x.objetos++;
   return [id, m.nombrar(id), mod, m.deBloque.has(id) || m.f.estados.has(id) ? 1 : 0, pesos.get(id) || 0];
 });
+
+// ───────────────────────── De dónde sale cada cosa ─────────────────────────
+const origenes = leerOrigenes({ ...m, objetos: new Set(objetos.map((o) => o[0])) }, { hechos, mods, misiones, propios: leerPropios() });
+const conOrigen = new Set(origenes.map((o) => o[0]));
+paso(`${cifra(origenes.length)} objetos con su origen; sin receta ni origen quedan ${cifra(objetos.filter((o) => !hechos.has(o[0]) && !conOrigen.has(o[0])).length)}`);
 
 // ───────────────────────── Escritura ─────────────────────────
 mkdirSync(dirname(BASE), { recursive: true });
@@ -129,6 +136,7 @@ CREATE TABLE receta(id TEXT PRIMARY KEY, tipo TEXT, titulo TEXT, maquina TEXT, m
 CREATE TABLE receta_objeto(objeto TEXT, rol INT, receta TEXT, PRIMARY KEY(objeto, rol, receta)) WITHOUT ROWID;
 CREATE TABLE objeto_grupo(objeto TEXT, grupo INT, PRIMARY KEY(objeto, grupo)) WITHOUT ROWID;
 CREATE TABLE grupo_receta(grupo INT, receta TEXT, PRIMARY KEY(grupo, receta)) WITHOUT ROWID;
+CREATE TABLE origen(objeto TEXT PRIMARY KEY, corto TEXT, lista TEXT) WITHOUT ROWID;
 CREATE TABLE capitulo(id TEXT PRIMARY KEY, grupo TEXT, orden INT, titulo TEXT, icono TEXT, total INT, imagenes TEXT);
 CREATE TABLE mision(id TEXT PRIMARY KEY, capitulo TEXT, x REAL, y REAL, tam REAL, forma TEXT, titulo TEXT, subtitulo TEXT, texto TEXT, icono TEXT, deps TEXT, tareas TEXT, premios TEXT, opcional INT, modo_deps TEXT, invisible INT);
 CREATE VIRTUAL TABLE mision_fts USING fts5(titulo, subtitulo, texto, content='mision', tokenize='unicode61 remove_diacritics 2');
@@ -154,6 +162,7 @@ filasIndice.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1] || 
 meter('receta_objeto', 'objeto,rol,receta', filasIndice);
 meter('objeto_grupo', 'objeto,grupo', [...grupos.values()].flatMap(({ n, l }) => l.map((o) => [o, n])));
 meter('grupo_receta', 'grupo,receta', filasGrupo);
+meter('origen', 'objeto,corto,lista', origenes);
 meter('capitulo', 'id,grupo,orden,titulo,icono,total,imagenes', capitulos, (c) => [c.id, c.grupo, c.orden, c.titulo, c.icono, c.total, j(c.imagenes)]);
 meter('mision', 'rowid,id,capitulo,x,y,tam,forma,titulo,subtitulo,texto,icono,deps,tareas,premios,opcional,modo_deps,invisible', misiones, (q, i) => [i + 1, q.id, q.capitulo, q.x, q.y, q.tam, q.forma, q.titulo, q.subtitulo, q.texto, q.icono, j(q.deps), j(q.tareas), j(q.premios), q.opcional, q.modo_deps, q.invisible]);
 meter('mision_fts', 'rowid,titulo,subtitulo,texto', misiones, (q, i) => [i + 1, q.titulo, q.subtitulo, q.texto]);
@@ -165,6 +174,7 @@ for (const r of recetas) for (const h of [...r.entradas, ...r.salidas]) if (h?.f
 meter('meta', 'clave,valor', Object.entries({ version_pack: version, fecha: new Date().toISOString().slice(0, 10), ...totales, fluidos: j(fluidos) }), ([k, v]) => [k, String(v)]);
 db.exec(`COMMIT;
 CREATE INDEX objeto_mod ON objeto(mod, peso DESC);
+CREATE INDEX objeto_nombre ON objeto(nombre COLLATE NOCASE, peso DESC);
 CREATE INDEX mision_capitulo ON mision(capitulo);
 CREATE INDEX tutorial_categoria ON tutorial(categoria, orden);
 INSERT INTO objeto_fts(objeto_fts) VALUES('optimize');

@@ -17,6 +17,8 @@
   import Recetas from './paginas/Recetas.svelte';
   import Misiones from './paginas/Misiones.svelte';
   import Encantamientos from './paginas/Encantamientos.svelte';
+  import Bosses from './paginas/Bosses.svelte';
+  import Glosario from './paginas/Glosario.svelte';
   import Estrella from './paginas/Estrella.svelte';
   import Ruta from './paginas/Ruta.svelte';
   import Jugador from './paginas/Jugador.svelte';
@@ -119,6 +121,8 @@
     {:else if nav.ruta.p === 'estrella'}<Estrella />
     {:else if nav.ruta.p === 'ruta'}<Ruta etapa={nav.ruta.etapa} />
     {:else if nav.ruta.p === 'encantamientos'}<Encantamientos grupo={nav.ruta.grupo} busca={nav.ruta.busca} />
+    {:else if nav.ruta.p === 'bosses'}<Bosses id={nav.ruta.id} />
+    {:else if nav.ruta.p === 'glosario'}<Glosario />
     {:else if nav.ruta.p === 'jugador'}<Jugador />
     {:else}<Ajustes />{/if}
   </main>

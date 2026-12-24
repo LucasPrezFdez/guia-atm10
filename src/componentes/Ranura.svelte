@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Hueco } from '../lib/tipos';
-  import { ir, nombre, pistaObjeto, tengo } from '../lib/estado.svelte';
+  import { globoObjeto, ir, nombre, tengo } from '../lib/estado.svelte';
   import { ayuda, corto, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
   import { giro } from '../lib/giro.svelte';
@@ -25,7 +25,7 @@
     else if (hueco?.m) lineas.push(`Valen ${num(hueco.m)} objetos distintos`);
     const n = id ? tengo(id) : 0;
     if (n) lineas.push(`Llevas ${num(n)} encima`);
-    return { titulo: nombre(x) || '…', lineas, mod: x.split(':')[0], pista: id ? pistaObjeto() : undefined };
+    return id ? globoObjeto(id, '', lineas) : { titulo: nombre(x) || '…', lineas, mod: x.split(':')[0] };
   };
   function pulsa(rol: 0 | 1) {
     if (!id) return;

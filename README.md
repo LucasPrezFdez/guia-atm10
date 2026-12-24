@@ -32,6 +32,10 @@ Cerrar la ventana no cierra el programa: se queda en la bandeja esperando. Para 
 
 **Ver el crafteo:** pon el ratón sobre cualquier objeto y pulsa Shift. Sale la mesa de crafteo, o la pantalla de la máquina del mod, con cada cosa en su casilla. Mantén la tecla para echar un vistazo, o dale un toque para dejarlo abierto y seguir con los ingredientes. La rueda del ratón pasa de una receta a otra.
 
+**Bosses:** desde el inicio. Vida, daño, armadura, ataques, fases, botín y cómo ganar a cada jefe. En los tutoriales, las misiones y la ruta sus nombres salen en rojo: pasa el ratón para ver las cifras y pulsa para abrir la ficha.
+
+**¿Cómo se hace?:** desde el inicio. Lo que no tiene receta: máquinas que se montan, rituales, dimensiones, estructuras y unidades. En los tutoriales sale subrayado con puntos y se abre con un clic. Y cada objeto dice también qué bicho lo suelta, en qué cofres sale o a qué altura está su mena.
+
 **Encantamientos:** desde el inicio. Elige qué quieres encantar (espada, pico, casco…) y pulsa los niveles de cada uno para ver cuánto da. El botón **Mesa al 100** enseña en una maqueta dónde va cada estantería.
 
 **Cuando actualices ATM10**, entra en Ajustes y pulsa «Preparar otra vez».
@@ -67,7 +71,7 @@ Los generadores buscan ATM10 donde lo instala CurseForge. Si lo tienes en otro s
 | `ATM10_TUTORIALES` | Carpeta de los tutoriales |
 | `ATM10_SALIDA` | Dónde dejar los datos generados |
 
-Para repetir solo una parte: `npm run datos`, `npm run iconos` o `npm run interfaz`. `node tools/datos/comprobar.mjs` avisa si falta algo y `node tools/datos/comprobar-ruta.mjs`, si la ruta cita algo que ya no existe. Si un cambio necesita que todo el mundo prepare los datos de nuevo, sube el número de `tools/formato.txt`.
+Para repetir solo una parte: `npm run datos`, `npm run iconos` o `npm run interfaz`. `node tools/datos/comprobar.mjs` avisa si falta algo y `node tools/datos/comprobar-ruta.mjs` y `node tools/datos/comprobar-fichas.mjs`, si la ruta o las fichas citan algo que ya no existe. Si un cambio necesita que todo el mundo prepare los datos de nuevo, sube el número de `tools/formato.txt`.
 
 | Carpeta | Contenido |
 |---|---|

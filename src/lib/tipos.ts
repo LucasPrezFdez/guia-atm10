@@ -1,4 +1,10 @@
 export type Hueco = { o?: string[]; n?: number; t?: string; f?: string; u?: string; p?: number; c?: number; m?: number; v?: [number, number][] } | null;
+/** Un sitio de donde sale un objeto. `d`: detalle; `e`: entidad que lo suelta; `q` y `c`: misión y capítulo; `mas`: cuántos parecidos no se enseñan. */
+export type Sitio = {
+  t: 'propio' | 'igual' | 'mundo' | 'bicho' | 'picar' | 'cofre' | 'cepillar' | 'trueque' | 'pesca' | 'esquilar' | 'sniffer' | 'regalo' | 'gato' | 'mision' | 'nota';
+  x: string; d?: string; o?: string; e?: string; q?: string; c?: string; mas?: number;
+};
+export type Origen = { corto: string; lista: Sitio[] };
 export type Receta = {
   id: string; tipo: string; titulo: string; maquina: string | null; mod: string;
   ancho: number; alto: number; entradas: Hueco[]; salidas: Hueco[]; notas: string[]; estado: '' | 'cambiada' | 'anadida';

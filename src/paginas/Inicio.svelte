@@ -8,6 +8,8 @@
   import type { Mision } from '../lib/tipos';
   import Icono from '../componentes/Icono.svelte';
   import Conectar from '../componentes/Conectar.svelte';
+  import Texto from '../componentes/Texto.svelte';
+  import { CONCEPTOS, JEFES } from '../lib/fichas.svelte';
   import Consejo from '../componentes/Consejo.svelte';
   import { cuantos, cumplido, ETAPAS, etapaActual, rutaAcabada } from '../lib/ruta.svelte';
 
@@ -47,7 +49,7 @@
       <span class="hundido"><Icono clave={'i/' + (objetivo?.objeto ?? etapa.icono)} tam={64} /></span>
       <div class="que">
         <p class="et">Etapa {etapaActual() + 1} de {ETAPAS.length}: {etapa.nombre} · {cuantos(etapa)} de {etapa.objetivos.length}</p>
-        {#if objetivo}<h2>{objetivo.texto}</h2><p>{objetivo.porque}</p>
+        {#if objetivo}<h2><Texto t={objetivo.texto} /></h2><p><Texto t={objetivo.porque} /></p>
         {:else if rutaAcabada()}<h2>¡Ruta terminada!</h2><p>{etapa.lista}</p>{/if}
       </div>
       <div class="bot">
@@ -86,10 +88,21 @@
       </section>
     </div>
 
+    <button class="tema libro" style:--f={fondo('cat-dimensiones')} onclick={() => { suena('pagina'); ir({ p: 'bosses' }); }}>
+      <Icono clave="i/minecraft:wither_skeleton_skull" tam={64} />
+      <span><b>Bosses</b><i>{JEFES.length} fichas: su vida, su daño, sus ataques, qué sueltan y cómo ganarles</i></span>
+      <span class="muestra">{#each JEFES.filter((j) => j.tipo === 'jefe').slice(0, 5) as j (j.id)}<Icono clave={'i/' + j.icono} tam={48} />{/each}</span>
+    </button>
     <button class="tema libro" style:--f={fondo('cat-rituales')} onclick={() => { suena('pagina'); ir({ p: 'encantamientos' }); }}>
       <Icono clave="i/minecraft:enchanting_table" tam={64} />
       <span><b>Encantamientos</b><i>Elige espada, pico, casco… y mira qué puedes ponerle y cuánto da cada nivel</i></span>
       <span class="muestra">{#each ['diamond_sword', 'bow', 'diamond_pickaxe', 'diamond_chestplate', 'shield'] as o (o)}<Icono clave={'i/minecraft:' + o} tam={48} />{/each}</span>
+    </button>
+
+    <button class="tema libro" style:--f={fondo('madera')} onclick={() => { suena('pagina'); ir({ p: 'glosario' }); }}>
+      <Icono clave="i/minecraft:knowledge_book" tam={64} />
+      <span><b>¿Cómo se hace?</b><i>{CONCEPTOS.length} cosas que no tienen receta: máquinas que se montan, rituales, dimensiones, estructuras y unidades</i></span>
+      <span class="muestra">{#each CONCEPTOS.filter((_, i) => i % Math.ceil(CONCEPTOS.length / 5) === 0) as c (c.id)}<Icono clave={'i/' + c.icono} tam={48} />{/each}</span>
     </button>
 
     <h2 class="sombra cab">Elige un tema</h2>

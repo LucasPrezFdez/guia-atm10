@@ -17,6 +17,14 @@ Orígenes, **solo lectura** (`<CurseForge>` es la carpeta `curseforge/minecraft`
 - Juego base: `<CurseForge>/Install/versions/1.21.1/1.21.1.jar`
 - Tutoriales: la carpeta de `ATM10_TUTORIALES`, o `tutoriales/` si no se indica (carpeta `Mods` y los `.md` de la raíz)
 
+## Fichas
+
+`src/lib/bosses.json` (jefes) y `src/lib/conceptos.json` (lo que no es un objeto pero hay que saber hacer) están escritos a mano y van dentro de la app. Las cifras de los jefes salen del código, la configuración y los botines de ATM10 8.7: hay que repasarlas al actualizar el modpack. `node tools/datos/comprobar-fichas.mjs` avisa si citan algo que ya no existe o si dos fichas usan el mismo nombre.
+
+- Claves: `b/<jefe>`, `c/<concepto>`, `o/<objeto>`, `t/<tutorial>[#sección]`. Cualquier elemento con `data-ficha` abre la ventana rápida con un clic o con la tecla de crafteo; con `data-obj`, solo con la tecla.
+- `alias` vale en todos los tutoriales y `porTutorial` solo en el suyo; los dos mandan sobre el enlace que sale solo del nombre.
+- En los tutoriales enlaza `enlazaHoja` al pintarlos (`src/lib/fichas.svelte.ts`); en el resto de textos, el componente `Texto`.
+
 ## Preparación
 
 Ni el repositorio ni el instalador llevan material de Minecraft. `tools/preparar.mjs` lanza todos los generadores y, al acabar, escribe `datos/listo.json` con el número de `tools/formato.txt`; sin ese archivo, o con otro número, la app vuelve a preparar los datos.
@@ -57,6 +65,10 @@ receta(id TEXT PRIMARY KEY, tipo TEXT, titulo TEXT, maquina TEXT, mod TEXT, anch
   -- estado: '' | 'cambiada' | 'anadida' (por ATM10)
 receta_objeto(objeto TEXT, receta TEXT, rol INT)   -- rol 0 = sale de la receta, 1 = se gasta en ella. Índice (objeto, rol)
   -- los huecos con más de 64 objetos solo guardan aquí los 12 visibles; el resto, por grupo
+origen(objeto TEXT PRIMARY KEY, corto TEXT, lista TEXT)   -- de dónde sale además de sus recetas. corto: una línea; vacío si se fabrica y nada es más claro que la receta
+  -- lista = JSON [{t:clase, x:texto, d?:detalle, o?:objeto, e?:entidad, q?:misión, c?:capítulo, mas?:cuántos parecidos no se enseñan}]
+  -- t: propio | igual | mundo | bicho | picar | cofre | cepillar | trueque | pesca | esquilar | sniffer | regalo | gato | mision | nota
+  -- los textos a mano («propio») están en tools/datos/origenes.json: {objeto: texto}
 objeto_grupo(objeto TEXT, grupo INT)   -- miembros de cada grupo grande (tablones, lana…)
 grupo_receta(grupo INT, receta TEXT)   -- recetas que lo gastan. Usos = receta_objeto (rol 1) UNION grupos
 capitulo(id TEXT PRIMARY KEY, grupo TEXT, orden INT, titulo TEXT, icono TEXT, total INT, imagenes TEXT)  -- imagenes = JSON [{i,x,y,w,h,r}]
@@ -103,6 +115,9 @@ En la interfaz, cualquier elemento con `data-obj="mod:objeto"` responde a la tec
 | `objetos({q, modId, desde, cuantos})` | `{total, filas:[{id,nombre,mod}]}`; `q` y `modId` opcionales. Si `modId` no es un id exacto, vale cualquier mod que lo lleve en el id o en el nombre (`@mek`). Sin `q`, primero los de más `peso` |
 | `objeto({id})` | `{id,nombre,mod,modNombre,tutorial,hace:nº,usos:nº}` o `null` |
 | `nombres({ids})` | `{id: nombre}` |
+| `origen({id})` | `{corto, lista}` o `null`: de dónde sale además de sus recetas |
+| `consigue({ids})` | `{id: corto}`, solo los que tienen resumen |
+| `llamados({nombres})` | `{nombre: id}` del objeto que se llama así, sin mirar mayúsculas |
 | `recetas({id, rol, desde, cuantos})` | `{total, filas:[receta con las listas convertidas]}` |
 | `capitulos()` | filas de `capitulo`, con la lista `misiones:[id]` |
 | `misiones({capitulo})` | filas de `mision` con las listas convertidas |

@@ -1360,7 +1360,7 @@ dependencies = [
 
 [[package]]
 name = "guia-atm10"
-version = "0.7.4"
+version = "0.8.0"
 dependencies = [
  "notify",
  "percent-encoding",

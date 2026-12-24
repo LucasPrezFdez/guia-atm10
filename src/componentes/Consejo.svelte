@@ -3,6 +3,7 @@
   import { consejosAhora } from '../lib/ruta.svelte';
   import { suena } from '../lib/sonido';
   import Icono from './Icono.svelte';
+  import Texto from './Texto.svelte';
 
   let paso = $state(0);
   const lista = $derived(consejosAhora());
@@ -16,7 +17,7 @@
 {#if c}
   <section class="consejo panel-negro" class:urge aria-label="Consejo">
     <Icono clave={urge ? 'i/minecraft:golden_apple' : 'i/minecraft:writable_book'} tam={32} />
-    <p>{c.texto}</p>
+    <p><Texto t={c.texto} negro /></p>
     {#if c.tutorial && tutorialDe(c.tutorial)}<button class="boton" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: c.tutorial! }); }}>Tutorial</button>{/if}
     <button class="boton" onclick={() => { suena('clic'); paso++; }}>Otro consejo</button>
   </section>

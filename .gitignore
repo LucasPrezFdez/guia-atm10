@@ -1,6 +1,9 @@
 node_modules/
 /dist/
 /datos/
+/datos.nuevos/
+/datos.viejos/
+/preparacion.log
 src-tauri/target/
 src-tauri/gen/
 .prueba/
