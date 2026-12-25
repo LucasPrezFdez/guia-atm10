@@ -4,7 +4,7 @@ import { readFileSync, renameSync, rmSync, mkdirSync, statSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { BASE, INSTANCIA, cifra, humanizar, leerJson, sinColores } from './comun.mjs';
-import { prepararModelo } from './modelo.mjs';
+import { HEREDADOS, prepararModelo } from './modelo.mjs';
 import { crearTraductor } from './recetas.mjs';
 import { recetasExtra, CINCELES } from './extras.mjs';
 import { leerMisiones } from './misiones.mjs';
@@ -59,6 +59,7 @@ for (const jar of m.f.mods) for (const x of jar.mods) if (!mods.has(x.id)) {
   modPrincipal.set(x.id, padre?.mods[0]?.id && mods.has(padre.mods[0].id) ? padre.mods[0].id : x.id);
 }
 modPrincipal.set('irons_patreon_lib', 'irons_lib');
+for (const [ns, mod] of HEREDADOS) if (mods.has(mod)) modPrincipal.set(ns, mod);
 const modDe = (id) => { const ns = id.split(':')[0]; return mods.has(ns) ? ns : modPrincipal.get(ns) || ns; };
 
 // ───────────────────────── Índice receta ↔ objeto ─────────────────────────

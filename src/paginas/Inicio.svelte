@@ -10,6 +10,7 @@
   import Conectar from '../componentes/Conectar.svelte';
   import Texto from '../componentes/Texto.svelte';
   import { CONCEPTOS, JEFES } from '../lib/fichas.svelte';
+  import { GLIFOS, HECHIZOS } from '../lib/ars/ars.svelte';
   import Consejo from '../componentes/Consejo.svelte';
   import { cuantos, cumplido, ETAPAS, etapaActual, rutaAcabada } from '../lib/ruta.svelte';
 
@@ -93,6 +94,11 @@
       <span><b>Bosses</b><i>{JEFES.length} fichas: su vida, su daño, sus ataques, qué sueltan y cómo ganarles</i></span>
       <span class="muestra">{#each JEFES.filter((j) => j.tipo === 'jefe').slice(0, 5) as j (j.id)}<Icono clave={'i/' + j.icono} tam={48} />{/each}</span>
     </button>
+    <button class="tema libro" style:--f={fondo('cat-magia')} onclick={() => { suena('pagina'); ir({ p: 'hechizos' }); }}>
+      <Icono clave="i/ars_nouveau:archmage_spell_book" tam={64} />
+      <span><b>Hechizos de Ars Nouveau</b><i>{HECHIZOS.length} hechizos y {GLIFOS.length} glifos: qué hacen, su maná, su daño y dónde equiparlos</i></span>
+      <span class="muestra">{#each ['spell_bow', 'wand', 'enchanters_sword', 'enchanters_mirror', 'spell_turret'] as o (o)}<Icono clave={'i/ars_nouveau:' + o} tam={48} />{/each}</span>
+    </button>
     <button class="tema libro" style:--f={fondo('cat-rituales')} onclick={() => { suena('pagina'); ir({ p: 'encantamientos' }); }}>
       <Icono clave="i/minecraft:enchanting_table" tam={64} />
       <span><b>Encantamientos</b><i>Elige espada, pico, casco… y mira qué puedes ponerle y cuánto da cada nivel</i></span>
@@ -156,7 +162,7 @@
   .tema:hover b { color: #ffffa0; }
   .libro { width: 100%; margin-top: 12px; box-shadow: inset 4px 4px 0 #c77dff90, inset -4px -4px 0 #3c0a5cc0; }
   .libro b { font-size: 24px; line-height: 32px; color: #e3b3ff; }
-  .tema .muestra { display: flex; gap: 12px; margin-left: auto; }
+  .tema .muestra { display: flex; gap: 12px; margin-left: auto; flex: none; }
   .pie { padding-top: 20px; color: #8f8f8f; text-align: center; }
   @media (max-width: 1060px) { .tema .muestra { display: none; } .pasos { grid-template-columns: 1fr; } .paso:nth-child(n + 4) { display: none; } h1 { font-size: 72px; } }
 </style>

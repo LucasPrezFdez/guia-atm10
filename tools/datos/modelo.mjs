@@ -17,8 +17,11 @@ const AJENOS = `another_furniture biomesoplenty butchercraft clayworks cobblemon
 
 // Objetos que nadie puede tener en la mano (piezas internas, luces, pruebas) o que su mod abandonó: no tienen receta ni dibujo
 const INTERNOS = `ad_astra_giselle_addon:lander_icon ae2:cable_bus ae2:matrix_frame ae2:paint ae2:wrapped_generic_stack ars_nouveau:light_block draconicevolution:placed_item
- envirocore:module envirocore:ram integrateddynamics:invisible_light minecraft:air mininggadgets:minerslight occultism:jei_dummy/none oritech:still_molten_fluxite pamhc2trees:appleitem
+ envirocore:module envirocore:ram integrateddynamics:invisible_light minecraft:air mininggadgets:minerslight not_enough_glyphs:glyph_propagate_orbit sauce:glyph_test occultism:jei_dummy/none oritech:still_molten_fluxite pamhc2trees:appleitem
  quarryplus:breakerplus quarryplus:laser_plus quarryplus:magicmirror quarryplus:quarrydebug quarryplus:refineryplus quarryplus:remote_controller`.split(/\s+/);
+
+// Not Enough Glyphs heredó los glifos de estos mods, que ya no existen, y los registra con el nombre de antes («toomanyglyphs:glyph_ray»)
+export const HEREDADOS = new Map(['toomanyglyphs', 'arsomega', 'ars_trinkets', 'ars_scalaes'].map((x) => [x, 'not_enough_glyphs']));
 
 /** Objetos con modelo y nombre que el juego no llega a registrar. Ante la duda, no se quita nada. */
 function buscarFantasmas(f, mods, nombres) {
@@ -57,7 +60,9 @@ export async function prepararModelo({ sinSawmill = false } = {}) {
   for (const l of f.etiquetas.item.values()) for (const v of l) if (v[0] !== '#') citados.add(v);
   for (const j of recetas.values()) for (const s of idsDeSalida(j)) citados.add(s);
   const fantasmas = buscarFantasmas(f, mods, nombres);
-  const deModCargado = (id) => mods.has(id.split(':')[0]);
+  const deModCargado = (id) => { const ns = id.split(':')[0]; return mods.has(ns) || mods.has(HEREDADOS.get(ns)); };
+  // Los glifos sin receta también son objetos, aunque nada los cite
+  for (const id of f.modelos) if (/:glyph_\w+$/.test(id) && deModCargado(id)) citados.add(id);
   for (const id of f.modelos) if (!fantasmas.has(id) && (nombres.has(id) || (citados.has(id) && deModCargado(id)))) objetos.add(id);
   for (const id of nombres.keys()) if (citados.has(id) && deModCargado(id) && !id.includes('.') && !fantasmas.has(id)) objetos.add(id);
 

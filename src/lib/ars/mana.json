@@ -1,0 +1,527 @@
+{
+ "resetLimits": [
+  "ars_nouveau:glyph_burst",
+  "ars_nouveau:glyph_linger",
+  "ars_nouveau:glyph_wall",
+  "ars_elemental:glyph_propagator_arc",
+  "ars_elemental:glyph_propagator_homing",
+  "not_enough_glyphs:glyph_propagate_plane",
+  "toomanyglyphs:glyph_chaining"
+ ],
+ "reglas": [
+  "Un hechizo empieza por una forma, y solo lleva una.",
+  "Cada aumento cambia el glifo que tiene a su izquierda, y solo si ese glifo lo admite.",
+  "Burst, Linger, Wall, Chaining y Propagate Plane se excluyen entre sí y solo caben una vez, salvo que pongas Reset en medio.",
+  "El nivel del libro limita los glifos que puedes escribir. Lanzar o copiar un hechizo ya escrito no lo comprueba: un Novice Spell Book puede lanzar uno de nivel III copiado de un pergamino.",
+  "En un libro normal caben 10 glifos. En los de Allthemodium, Vibranium y Unobtainium, 12, 15 y 20."
+ ],
+ "focos": [
+  {
+   "id": "ars_elemental:lesser_fire_focus",
+   "nombre": "Lesser Focus of Fire",
+   "escuelas": [
+    "fire"
+   ],
+   "amp": 1,
+   "otras": -1,
+   "descuento": 0.15,
+   "notas": []
+  },
+  {
+   "id": "ars_elemental:lesser_water_focus",
+   "nombre": "Lesser Focus of Water",
+   "escuelas": [
+    "water"
+   ],
+   "amp": 1,
+   "otras": -1,
+   "descuento": 0.15,
+   "notas": []
+  },
+  {
+   "id": "ars_elemental:lesser_air_focus",
+   "nombre": "Lesser Focus of Air",
+   "escuelas": [
+    "air"
+   ],
+   "amp": 1,
+   "otras": -1,
+   "descuento": 0.15,
+   "notas": []
+  },
+  {
+   "id": "ars_elemental:lesser_earth_focus",
+   "nombre": "Lesser Focus of Earth",
+   "escuelas": [
+    "earth"
+   ],
+   "amp": 1,
+   "otras": -1,
+   "descuento": 0.15,
+   "notas": []
+  },
+  {
+   "id": "ars_elemental:fire_focus",
+   "nombre": "Focus of Fire",
+   "escuelas": [
+    "fire"
+   ],
+   "amp": 2,
+   "otras": 0,
+   "descuento": 0.25,
+   "notas": [
+    "Si ardes o tocas lava ganas Spell Damage II 10 segundos.",
+    "Tu fuego daña a las criaturas inmunes al fuego."
+   ]
+  },
+  {
+   "id": "ars_elemental:water_focus",
+   "nombre": "Focus of Water",
+   "escuelas": [
+    "water"
+   ],
+   "amp": 2,
+   "otras": 0,
+   "descuento": 0.25,
+   "notas": [
+    "Si estás mojado, Mana Regeneration I. Nadando, nivel II y Dolphin's Grace."
+   ]
+  },
+  {
+   "id": "ars_elemental:air_focus",
+   "nombre": "Focus of Air",
+   "escuelas": [
+    "air"
+   ],
+   "amp": 2,
+   "otras": 0,
+   "descuento": 0.25,
+   "notas": [
+    "Con Shocked encima, Mana Regeneration II y Spell Damage II 3 segundos. Por encima de la altura 200, Mana Regeneration I.",
+    "Tu daño de caída afecta a las criaturas inmunes a las caídas."
+   ]
+  },
+  {
+   "id": "ars_elemental:earth_focus",
+   "nombre": "Focus of Earth",
+   "escuelas": [
+    "earth"
+   ],
+   "amp": 2,
+   "otras": 0,
+   "descuento": 0.25,
+   "notas": [
+    "Por debajo de la altura 0, Mana Regeneration I.",
+    "+0,2 de resistencia a los empujones y te curas un 50 % más."
+   ]
+  },
+  {
+   "id": "ars_elemancy:tempest_focus",
+   "nombre": "Focus of Tempest",
+   "escuelas": [
+    "air",
+    "water"
+   ],
+   "amp": 2,
+   "otras": 0,
+   "descuento": 0.25,
+   "notas": [
+    "Junta los efectos pasivos de sus elementos."
+   ]
+  },
+  {
+   "id": "ars_elemancy:cinder_focus",
+   "nombre": "Focus of Cinder",
+   "escuelas": [
+    "air",
+    "fire"
+   ],
+   "amp": 2,
+   "otras": 0,
+   "descuento": 0.25,
+   "notas": [
+    "Junta los efectos pasivos de sus elementos."
+   ]
+  },
+  {
+   "id": "ars_elemancy:silt_focus",
+   "nombre": "Focus of Silt",
+   "escuelas": [
+    "air",
+    "earth"
+   ],
+   "amp": 2,
+   "otras": 0,
+   "descuento": 0.25,
+   "notas": [
+    "Junta los efectos pasivos de sus elementos."
+   ]
+  },
+  {
+   "id": "ars_elemancy:mire_focus",
+   "nombre": "Focus of Mire",
+   "escuelas": [
+    "earth",
+    "water"
+   ],
+   "amp": 2,
+   "otras": 0,
+   "descuento": 0.25,
+   "notas": [
+    "Junta los efectos pasivos de sus elementos."
+   ]
+  },
+  {
+   "id": "ars_elemancy:vapor_focus",
+   "nombre": "Focus of Vapor",
+   "escuelas": [
+    "fire",
+    "water"
+   ],
+   "amp": 2,
+   "otras": 0,
+   "descuento": 0.25,
+   "notas": [
+    "Junta los efectos pasivos de sus elementos."
+   ]
+  },
+  {
+   "id": "ars_elemancy:lava_focus",
+   "nombre": "Focus of Lava",
+   "escuelas": [
+    "fire",
+    "earth"
+   ],
+   "amp": 2,
+   "otras": 0,
+   "descuento": 0.25,
+   "notas": [
+    "Junta los efectos pasivos de sus elementos."
+   ]
+  },
+  {
+   "id": "ars_elemancy:elemancer_focus",
+   "nombre": "Focus of Elemancy",
+   "escuelas": [
+    "fire",
+    "water",
+    "earth",
+    "air"
+   ],
+   "amp": 2,
+   "otras": 0,
+   "descuento": 0.25,
+   "notas": [
+    "Junta los efectos pasivos de sus elementos."
+   ]
+  },
+  {
+   "id": "ars_elemental:necrotic_focus",
+   "nombre": "Focus of Necromancy",
+   "escuelas": [
+    "necromancy"
+   ],
+   "amp": 0,
+   "otras": 0,
+   "descuento": 0.25,
+   "dano": 1,
+   "glifos": {
+    "ars_nouveau:glyph_heal": 2,
+    "ars_elemental:glyph_phantom_grasp": 2,
+    "ars_nouveau:glyph_summon_undead": 2
+   },
+   "notas": [
+    "Heal, Phantom Grasp y Summon Undead cuentan como si llevaran 2 Amplify más.",
+    "Los efectos de Nigromancia duran como si llevaran 2 Extend Time más.",
+    "Tus no muertos te curan 2 al matar y repiten tus proyectiles teledirigidos."
+   ]
+  },
+  {
+   "id": "ars_nouveau:summon_focus",
+   "nombre": "Focus of Summoning",
+   "escuelas": [],
+   "amp": 0,
+   "otras": 0,
+   "descuento": 0,
+   "dano": 1,
+   "notas": [
+    "Las invocaciones duran el doble (Vex no) y nacen con Strength III y Speed II durante 25 segundos.",
+    "Lo que lances sobre ti con Self lo repiten tus invocaciones a menos de 30 bloques.",
+    "Quien mate a una invocación tuya recibe 5 de daño."
+   ]
+  },
+  {
+   "id": "ars_nouveau:shapers_focus",
+   "nombre": "Focus of Block Shaping",
+   "escuelas": [],
+   "amp": 0,
+   "otras": 0,
+   "descuento": 0,
+   "dano": 1,
+   "notas": [
+    "Los bloques que mueves o lanzas con magia llevan consigo el resto del hechizo y lo aplican donde caen."
+   ]
+  },
+  {
+   "id": "ars_technica:transmutation_focus",
+   "nombre": "Focus of Transmutation",
+   "escuelas": [],
+   "amp": 0,
+   "otras": 0,
+   "descuento": 0,
+   "notas": [
+    "Añade un Luck gratis a cada glifo y mejora los glifos de Ars Technica: más objetos, más rápido y con más productos extra."
+   ]
+  }
+ ],
+ "apartados": [
+  {
+   "titulo": "Maná máximo y regeneración",
+   "icono": "i/ars_nouveau:source_gem",
+   "texto": [
+    "El máximo es 100, más 15 por cada glifo aprendido, más 50 por el nivel de tu mejor libro, más el equipo. Por segundo recuperas 5, más 0,33 por glifo, más 1 por nivel de libro, más el equipo.",
+    "Aprende glifos aunque no los uses: diez dan +150 de maná y +3,3 por segundo para siempre. Los cinco que se saben desde el principio no cuentan.",
+    "Cuenta el mejor libro que hayas usado alguna vez, no el que llevas en la mano: haz clic derecho con él una vez y ya suma (abrirlo con la tecla no basta). Los libros creativos y el Spell Binder no cambian nada.",
+    "Con todo al máximo se llega a unos 9120 de maná y 177 por segundo."
+   ],
+   "datos": [
+    {
+     "que": "Novice Spell Book (nivel 1)",
+     "valor": "+50 y +1/s"
+    },
+    {
+     "que": "Mage's Spell Book (nivel 2)",
+     "valor": "+100 y +2/s"
+    },
+    {
+     "que": "Archmage Spell Book (nivel 3)",
+     "valor": "+150 y +3/s"
+    },
+    {
+     "que": "Allthemodium Spell Book (nivel 4)",
+     "valor": "+200 y +4/s"
+    },
+    {
+     "que": "Vibranium Spell Book (nivel 5)",
+     "valor": "+250 y +5/s"
+    },
+    {
+     "que": "Unobtainium Spell Book (nivel 6)",
+     "valor": "+300 y +6/s"
+    }
+   ]
+  },
+  {
+   "titulo": "Equipo que da maná",
+   "icono": "i/allthearcanistgear:unobtainium_robes",
+   "texto": [
+    "La armadura de Ars Nouveau sube de nivel: cada pieza da 30, 60 o 90 de maná.",
+    "Mana Boost y Mana Regen suman en cada pieza y en ATM10 llegan al nivel VII.",
+    "Un mismo hilo en dos piezas no se suma: pon cada uno en tu hueco de mayor nivel.",
+    "Un familiar fuera reserva el 15 % de tu maná. Guárdalo si vas justo."
+   ],
+   "datos": [
+    {
+     "que": "Sorceror, Arcanist o Battlemage, 4 piezas de nivel 3",
+     "valor": "+360 y +12/s"
+    },
+    {
+     "que": "Elemental, Ars Elemancy o Ars Technica, 4 piezas",
+     "valor": "+400 y +16/s"
+    },
+    {
+     "que": "Allthemodium Arcanist, 4 piezas",
+     "valor": "+800, +24/s y +24 de Spell Power"
+    },
+    {
+     "que": "Vibranium Arcanist, 4 piezas",
+     "valor": "+1300, +36/s y +36 de Spell Power"
+    },
+    {
+     "que": "Unobtainium Arcanist, 4 piezas",
+     "valor": "+1800, +48/s y +48 de Spell Power"
+    },
+    {
+     "que": "Mana Boost, por nivel y pieza",
+     "valor": "+25 (VII en las 4: +700)"
+    },
+    {
+     "que": "Mana Regen, por nivel y pieza",
+     "valor": "+2/s (VII en las 4: +56/s)"
+    },
+    {
+     "que": "Hilo Magic Capacity",
+     "valor": "+10 % por nivel del hueco"
+    },
+    {
+     "que": "Amulet of Mana Boost",
+     "valor": "+50"
+    },
+    {
+     "que": "Amulet of Mana Regen",
+     "valor": "+3/s"
+    },
+    {
+     "que": "Mana Regeneration (poción)",
+     "valor": "+10/s por nivel"
+    }
+   ]
+  },
+  {
+   "titulo": "Gastar menos",
+   "icono": "i/ars_nouveau:ring_of_greater_discount",
+   "texto": [
+    "Todas las rebajas se calculan sobre el precio original y se suman entre sí. El hechizo nunca baja de 0.",
+    "Un foco rebaja el hechizo entero con que lleve un solo glifo de su escuela.",
+    "Un hechizo de 500 se queda en 375 con un foco mayor, en 335 si añades dos Ring of Greater Discount y en 210 si además lo lanzas con el Enchanter's Gauntlet."
+   ],
+   "datos": [
+    {
+     "que": "Ring of Lesser Discount",
+     "valor": "−10 cada uno"
+    },
+    {
+     "que": "Ring of Greater Discount",
+     "valor": "−20 cada uno"
+    },
+    {
+     "que": "Lesser Focus de la escuela",
+     "valor": "−15 %"
+    },
+    {
+     "que": "Focus mayor de la escuela",
+     "valor": "−25 %"
+    },
+    {
+     "que": "Enchanter's Gauntlet y Mirror",
+     "valor": "−25 %"
+    },
+    {
+     "que": "Enchanter's Bow y Crossbow",
+     "valor": "−10 (Projectile gratis)"
+    },
+    {
+     "que": "Caster Tome",
+     "valor": "−50 %"
+    },
+    {
+     "que": "Armadura elemental, por pieza",
+     "valor": "−15 % en sus glifos"
+    },
+    {
+     "que": "Ars Elemancy, por pieza",
+     "valor": "−20 % en sus glifos"
+    },
+    {
+     "que": "Ars Technica, por pieza",
+     "valor": "−20 % en Manipulación"
+    },
+    {
+     "que": "Hilo Cheap Damage del Spell Binder",
+     "valor": "−50 por nivel, y −3 de Spell Power"
+    },
+    {
+     "que": "Familiar Flarecannon",
+     "valor": "−50 % si empieza por Projectile, Arc o Homing"
+    }
+   ]
+  },
+  {
+   "titulo": "Pegar más fuerte",
+   "icono": "i/ars_nouveau:glyph_amplify",
+   "texto": [
+    "El Spell Power se suma entero a cada golpe, cueste lo que cueste el glifo. Con la armadura Unobtainium Arcanist completa, un Harm de 15 de maná pasa de 5 a 53 de daño.",
+    "No aprovechan el Spell Power: Explosion, Lightning, Fangs, Firework, los fragmentos de Cold Snap ni las brasas de Flare.",
+    "Los libros de All The Arcanist Gear solo multiplican el daño contra Piglich. Contra los demás, lo que ganas es sitio para más glifos."
+   ],
+   "datos": [
+    {
+     "que": "Hilo Spell Power",
+     "valor": "+2 por nivel del hueco"
+    },
+    {
+     "que": "Enchanter's Sword en la mano",
+     "valor": "+4"
+    },
+    {
+     "que": "Spell Damage (poción)",
+     "valor": "+1 por nivel"
+    },
+    {
+     "que": "Enchanter's Shield al bloquear",
+     "valor": "+2 durante 10 s"
+    },
+    {
+     "que": "Bangle de su escuela",
+     "valor": "+2"
+    },
+    {
+     "que": "Familiar de su escuela",
+     "valor": "+4"
+    },
+    {
+     "que": "Armadura elemental ligera, 4 piezas",
+     "valor": "+8 y 2 Amplify en su escuela"
+    },
+    {
+     "que": "Crítico de hechizo",
+     "valor": "5 % de ×1,5"
+    }
+   ]
+  },
+  {
+   "titulo": "Por qué dos golpes seguidos no suman",
+   "icono": "i/ars_nouveau:glyph_delay",
+   "texto": [
+    "Tras un golpe, el enemigo queda medio segundo protegido: solo entra lo que supere al golpe anterior. Harm y Flare seguidos hacen 7, no 12.",
+    "Pon un Delay en medio (1 segundo) y el segundo golpe entra entero. Precise Delay con 4 Extend Time (0,8 segundos) también vale. Los dos son gratis.",
+    "No quites tiempo a Delay con Reduce Time: medio segundo queda justo en el límite y el golpe se puede perder.",
+    "Lo que no es un golpe (Ignite, Freeze, Snare, empujones…) funciona siempre.",
+    "El glifo que quitaba esta protección, Nullify Defense, está desactivado en ATM10."
+   ],
+   "datos": [
+    {
+     "que": "Harm + Harm",
+     "valor": "5 de daño"
+    },
+    {
+     "que": "Harm + Delay + Harm",
+     "valor": "10 de daño"
+    },
+    {
+     "que": "Harm + Flare, si arde",
+     "valor": "7 de daño"
+    },
+    {
+     "que": "Harm + Delay + Flare, si arde",
+     "valor": "12 de daño"
+    }
+   ]
+  },
+  {
+   "titulo": "Armadura e inmunidades",
+   "icono": "i/minecraft:diamond_chestplate",
+   "texto": [
+    "En ATM10 la armadura quita mucho a los golpes pequeños: con 20 puntos de armadura entra un tercio de un golpe de menos de 20.",
+    "La atraviesan Crush, Wind Shear, Water Jet, la púa de Spike, Poison Spores, Envenom, Fangs, Phantom Grasp, Heal contra no muertos, Watery Grave y Obliterate.",
+    "Los inmunes al fuego no notan Flare, Cauterize ni Conflagrate, salvo que lleves un foco mayor de Fuego.",
+    "Wind Shear y Spike no dañan a quien es inmune a las caídas, salvo con un foco mayor de Aire.",
+    "Las brujas solo reciben el 15 % de Heal, Phantom Grasp, Fangs y Poison Spores."
+   ],
+   "datos": [
+    {
+     "que": "Golpe de 10 contra 10 de armadura",
+     "valor": "entran 5"
+    },
+    {
+     "que": "Golpe de 10 contra 20 de armadura",
+     "valor": "entran 3,3"
+    },
+    {
+     "que": "Golpe de 60 contra 20 de armadura",
+     "valor": "entran 36"
+    }
+   ]
+  }
+ ]
+}

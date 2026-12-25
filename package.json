@@ -1,7 +1,7 @@
 {
   "name": "guia-atm10",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,6 +13,7 @@
     "iconos": "node tools/iconos/generar.mjs",
     "interfaz": "node tools/interfaz/generar.mjs",
     "empaquetar": "node tools/empaquetar.mjs",
+    "comprobar-ars": "node tools/datos/comprobar-ars.mjs",
     "instalador": "node tools/instalador.mjs"
   },
   "dependencies": {

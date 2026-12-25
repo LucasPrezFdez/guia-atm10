@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { api } from '../lib/api';
   import { buscarEncantamientos } from '../lib/encantamientos';
+  import { buscarGlifos, buscarHechizos, TIPOS } from '../lib/ars/ars.svelte';
   import { CONCEPTOS, danoDe, JEFES, vidaDe } from '../lib/fichas.svelte';
   import { ir, nav, nombreMod, type Ruta } from '../lib/estado.svelte';
   import { modal } from '../lib/acciones';
@@ -34,6 +35,10 @@
   const obj = $derived<Fila[]>((r?.objetos ?? []).map((o) => ({ clave: 'o' + o.id, nombre: o.nombre, sub: nombreMod(o.mod), icono: 'i/' + o.id, ruta: { p: 'recetas', id: o.id, rol: 0 }, obj: o.id })));
   const mis = $derived<Fila[]>((r?.misiones ?? []).map((m) => ({ clave: 'm' + m.id, nombre: m.titulo, sub: 'Misión', icono: m.icono, ruta: { p: 'misiones', capitulo: m.capitulo, mision: m.id } })));
   const enc = $derived<Fila[]>(!r || !q.trim() ? [] : buscarEncantamientos(q, true).slice(0, 6).map((x) => ({ clave: 'e' + x.id, nombre: x.nombre, sub: x.texto, icono: 'i/minecraft:enchanted_book', ruta: { p: 'encantamientos', busca: x.nombre } })));
+  const hec = $derived<Fila[]>(!r || !q.trim() ? [] : [
+    ...buscarHechizos(q, true).slice(0, 5).map((h) => ({ clave: 'h' + h.id, nombre: h.nombre, sub: h.que, icono: 'i/ars_nouveau:spell_parchment', ruta: { p: 'hechizos', vista: 'hechizos', tema: h.tema, id: h.id } as Ruta })),
+    ...(q.trim().length > 2 ? buscarGlifos(q, true).slice(0, 5) : []).map((g) => ({ clave: 'g' + g.id, nombre: g.nombre, sub: `${TIPOS.find((t) => t.id === g.tipo)!.uno}: ${g.resumen}`, icono: 'i/' + g.id, ruta: { p: 'hechizos', vista: 'glifos', id: g.id } as Ruta })),
+  ]);
   // Los tutoriales que llevan la búsqueda en el nombre van primero; los que solo la citan, al final
   const plano = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const casa = (x: { nombre: string; alias: string[] }) => { const b = plano(q.trim()); return b.length > 1 && [x.nombre, ...x.alias].some((n) => plano(n).includes(b)); };
@@ -44,7 +49,7 @@
   const grupos = $derived.by(() => {
     const b = plano(q.trim()), directos = tut.filter((t) => plano(t.nombre).includes(b)), citan = tut.filter((t) => !directos.includes(t));
     let ini = 0;
-    return [{ t: 'Bosses', l: jef }, { t: 'Tutoriales', l: directos }, { t: 'Cómo se hace', l: con }, { t: 'Encantamientos', l: enc }, { t: 'Objetos', l: obj }, { t: 'Misiones', l: mis }, { t: 'También sale en', l: citan }].map((g) => { const x = { ...g, ini }; ini += g.l.length; return x; });
+    return [{ t: 'Bosses', l: jef }, { t: 'Tutoriales', l: directos }, { t: 'Cómo se hace', l: con }, { t: 'Encantamientos', l: enc }, { t: 'Hechizos y glifos de Ars', l: hec }, { t: 'Objetos', l: obj }, { t: 'Misiones', l: mis }, { t: 'También sale en', l: citan }].map((g) => { const x = { ...g, ini }; ini += g.l.length; return x; });
   });
   const todas = $derived(grupos.flatMap((g) => g.l));
 
