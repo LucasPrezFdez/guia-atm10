@@ -8,25 +8,31 @@
   import Ranura from './Ranura.svelte';
   import Texto from './Texto.svelte';
 
-  // `tecnica`: solo cifras, defensa, ataques y botín; lo demás ya lo cuenta su guía de caza
-  let { j, corta = false, tecnica = false }: { j: Jefe; corta?: boolean; tecnica?: boolean } = $props();
+  // `tecnica`: sin lo que ya cuenta su guía de caza. `parte`: un solo trozo, para ponerlo dentro de esa guía
+  let { j, corta = false, parte, tecnica = !!parte }: { j: Jefe; corta?: boolean; tecnica?: boolean; parte?: 'cifras' | 'ataques' | 'botin' } = $props();
   const pic = (x: string) => `url(http://icono.localhost/mc/gui/hud/${x}.png)`;
   const tutorial = $derived(tutorialDe(j.tutorial ?? ''));
   // Cuántos golpes sin armadura aguanta el jugador, con su vida de verdad si está jugando
   const vida = $derived((enPartida() && juego.partida?.vidaMax) || 20);
   const unidades = (n: string) => (/[a-z]/i.test(n) ? n : n + ' unidades');
+  // En la casilla solo va la cifra; si el texto dice más («5 al salir del suelo; 20 el mordisco»), entero en una línea debajo
+  const cifra = (t: string, n: number | null | undefined) => (/^[\d.,]+$/.test(t) ? t : t.match(/^\d[\d.]*(?:,\d+)?(?:-\d[\d.]*(?:,\d+)?)?(?=$|[\s;,(+])/)?.[0] ?? (/^\d/.test(t) && n ? num(n) : 'Varía'));
+  const cVida = $derived(cifra(vidaDe(j), j.vida)), cDano = $derived(cifra(danoDe(j), j.dano));
   const golpes = $derived(j.dano ? Math.ceil(vida / j.dano) : 0);
 </script>
 
+{#if !parte || parte === 'cifras'}
 <div class="cifras">
-  {#if vidaDe(j)}<div class="cifra vida" use:ayuda={() => ({ titulo: 'Vida', lineas: ['2 puntos son un corazón', 'Tú empiezas con 20'] })}><span class="pic" style:background-image="{pic('heart/full')}, {pic('heart/container')}"></span><b>{vidaDe(j)}</b><i>Vida</i></div>{/if}
-  {#if danoDe(j)}<div class="cifra" use:ayuda={() => ({ titulo: 'Daño de su golpe normal', lineas: ['Sin contar tu armadura, en dificultad normal', ...(golpes ? [golpes === 1 ? `Con ${num(vida)} de vida y sin armadura te mata de un golpe` : `Con ${num(vida)} de vida y sin armadura aguantas ${num(golpes - 1)} ${golpes === 2 ? 'golpe' : 'golpes'}`] : [])] })}><Icono clave="i/minecraft:iron_sword" tam={24} /><b>{danoDe(j)}</b><i>Daño</i></div>{/if}
-  <div class="cifra" use:ayuda={() => ({ titulo: 'Armadura', lineas: ['Quita parte del daño que le haces', ...(j.dureza ? [`Dureza: ${j.dureza}`] : [])] })}><span class="pic" style:background-image={pic('armor_full')}></span><b>{j.armadura ?? 0}{j.dureza ? ` + ${j.dureza}` : ''}</b><i>Armadura</i></div>
+  {#if vidaDe(j)}<div class="cifra vida" use:ayuda={() => ({ titulo: 'Vida', lineas: ['2 puntos son un corazón', 'Tú empiezas con 20'] })}><span class="pic" style:background-image="{pic('heart/full')}, {pic('heart/container')}"></span><b>{cVida}</b><i>Vida</i></div>{/if}
+  {#if danoDe(j)}<div class="cifra" use:ayuda={() => ({ titulo: 'Daño de su golpe normal', lineas: ['Sin contar tu armadura, en dificultad normal', ...(golpes ? [golpes === 1 ? `Con ${num(vida)} de vida y sin armadura te mata de un golpe` : `Con ${num(vida)} de vida y sin armadura aguantas ${num(golpes - 1)} ${golpes === 2 ? 'golpe' : 'golpes'}`] : [])] })}><Icono clave="i/minecraft:iron_sword" tam={24} /><b>{cDano}</b><i>Daño</i></div>{/if}
+  {#if j.armadura != null}<div class="cifra" use:ayuda={() => ({ titulo: 'Armadura', lineas: ['Quita parte del daño que le haces', ...(j.dureza ? [`Dureza: ${j.dureza}`] : [])] })}><span class="pic" style:background-image={pic('armor_full')}></span><b>{j.armadura}{j.dureza ? ` + ${j.dureza}` : ''}</b><i>Armadura{j.dureza ? ' + dureza' : ''}</i></div>{/if}
   {#if j.topeGolpe}<div class="cifra" use:ayuda={() => ({ titulo: 'Lo máximo que le quita un golpe', lineas: ['Aunque tu arma haga más daño'] })}><Icono clave="i/minecraft:shield" tam={24} /><b>{num(j.topeGolpe)}</b><i>Tope por golpe</i></div>{/if}
   {#if j.exp && !corta}<div class="cifra"><Icono clave="i/minecraft:experience_bottle" tam={24} /><b>{num(j.exp)}</b><i>Experiencia</i></div>{/if}
 </div>
 
 <dl>
+  {#if vidaDe(j) && cVida !== vidaDe(j)}<div><dt>Vida</dt><dd>{vidaDe(j)}</dd></div>{/if}
+  {#if danoDe(j) && cDano !== danoDe(j)}<div><dt>Daño</dt><dd><Texto t={danoDe(j)} /></dd></div>{/if}
   {#if !tecnica}<div><dt>Dónde está</dt><dd><Texto t={j.donde} /></dd></div>{/if}
   {#if j.invocar && !tecnica}<div><dt>Cómo aparece</dt><dd><Texto t={j.invocar} /></dd></div>{/if}
   {#if !corta && !tecnica && j.repetir}<div><dt>Repetirlo</dt><dd><Texto t={j.repetir} /></dd></div>{/if}
@@ -35,29 +41,30 @@
   {#if j.inmune?.length}<div><dt>Le da igual</dt><dd><Texto t={j.inmune.join(' · ')} /></dd></div>{/if}
   {#if j.debil?.length}<div><dt>Punto débil</dt><dd class="bien"><Texto t={j.debil.join(' · ')} /></dd></div>{/if}
 </dl>
+{/if}
 
-{#if j.ataques.length}
-  <h3>Ataques</h3>
+{#if j.ataques.length && (!parte || parte === 'ataques')}
+  {#if !parte}<h3>Ataques</h3>{/if}
   <table><tbody>
     {#each j.ataques as a}<tr><th>{a.nombre}{#if a.dano}<b>{a.dano}</b>{/if}</th><td><Texto t={a.que} objetos={false} /></td></tr>{/each}
   </tbody></table>
 {/if}
-{#if j.fases?.length}<h3>Fases</h3><ul>{#each j.fases as x}<li><Texto t={x} /></li>{/each}</ul>{/if}
+{#if j.fases?.length && (!parte || parte === 'ataques')}<h3>Fases</h3><ul>{#each j.fases as x}<li><Texto t={x} /></li>{/each}</ul>{/if}
 {#if j.consejos.length && !tecnica}<h3>Cómo ganarle</h3><ul>{#each corta ? j.consejos.slice(0, 3) : j.consejos as x}<li><Texto t={x} /></li>{/each}</ul>{/if}
-{#if j.suelta.length}
-  <h3>Suelta</h3>
+{#if j.suelta.length && (!parte || parte === 'botin')}
+  {#if !parte}<h3>Suelta</h3>{/if}
   <div class="botin">
     {#each j.suelta as b}<div>{#if b.o}<Ranura hueco={{ o: [b.o] }} tam={32} />{/if}<span>{#if b.o}{nombre(b.o)}{/if}{#if b.n && b.n !== '1'}<i>{unidades(b.n)}</i>{/if}{#if b.p != null && b.p < 1}<i>{num(+(b.p * 100).toFixed(1))} % de las veces</i>{/if}</span></div>{/each}
   </div>
 {/if}
-{#if tutorial && !corta}
+{#if tutorial && !corta && (!parte || parte === 'botin')}
   <button class="boton" onclick={() => { suena('pagina'); ir({ p: 'tutorial', id: tutorial.id, seccion: j.seccion }); }}><Icono clave={'t/' + tutorial.id} tam={24} />Tutorial: {tutorial.nombre}</button>
 {/if}
 {#if corta}<p class="de">{tipoJefe(j)} de {nombreMod(j.mod)}</p>{/if}
 
 <style>
   .cifras { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 0; }
-  .cifra { flex: 1 1 110px; display: grid; grid-template-columns: 24px 1fr; column-gap: 8px; align-items: center; padding: 6px 10px; background: #2b2b2b; color: #fff; text-shadow: var(--sombra); box-shadow: inset 2px 2px 0 #101010, inset -2px -2px 0 #5a5a5a; }
+  .cifra { flex: 1 1 100px; display: grid; grid-template-columns: 24px 1fr; column-gap: 6px; align-items: center; padding: 6px 8px; background: #2b2b2b; color: #fff; text-shadow: var(--sombra); box-shadow: inset 2px 2px 0 #101010, inset -2px -2px 0 #5a5a5a; }
   .cifra b { font-weight: 400; overflow-wrap: anywhere; }
   .cifra i { grid-column: 1 / -1; font-style: normal; color: #b0b0b0; }
   .vida b { color: var(--rojo); }

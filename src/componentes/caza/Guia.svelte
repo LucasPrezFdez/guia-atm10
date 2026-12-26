@@ -21,8 +21,8 @@
   const deCataclysm = $derived(j.mod === 'cataclysm' && !!g.brujula);
   const nombreDe = (c: Cosa) => (c.n && c.n > 1 ? `${c.n} ` : '') + (c.nombre ?? nombre(c.o));
 
-  const partes = $derived([['equipo', 'Equipo'], ['encontrar', 'Encontrar'], ...(g.llega.length ? [['llegar', 'Llegar']] : []), ...(g.invoca.length ? [['invocar', 'Empezar']] : []), ['pelea', 'Pelea'], ['premio', 'Premio']]);
-  let activa = $state('equipo'), tecnicos = $state(false);
+  const partes = $derived([['equipo', 'Equipo'], ['encontrar', 'Buscar'], ...(g.llega.length ? [['llegar', 'Llegar']] : []), ...(g.invoca.length ? [['invocar', 'Empezar']] : []), ['pelea', 'Pelea'], ...(j.ataques.length ? [['ataques', 'Ataques']] : []), ['premio', 'Premio']]);
+  let activa = $state('equipo'), botin = $state(false);
   // Se ilumina el último bloque que ya ha pasado por arriba. «Encontrar» está al lado de «Equipo»: nunca le toca
   function mira() {
     if (!hoja) return;
@@ -51,6 +51,7 @@
 
 <div class="guia">
   <section class="panel listo"><p><b>¿Puedes ir ya?</b> <Texto t={g.listo} /></p>{#if puesto}<p><b>¿Por qué ahora?</b> <Texto t={puesto.porque} /></p>{/if}</section>
+  <section class="panel" id="g-datos"><h2>Sus estadísticas</h2><FichaJefe {j} parte="cifras" /><p class="nota">2 puntos son un corazón. El daño es sin tu armadura, en dificultad normal.</p></section>
   <section class="panel equipo" id="g-equipo"><h2>Qué llevar</h2>{@render cosas(g.lleva)}</section>
   <section class="panel busca" id="g-encontrar"><h2>Cómo encontrarlo</h2>{@render pasos(g.encuentra)}
     {#if g.brujula}<div class="via"><Ranura hueco={{ o: [BRUJULA] }} tam={32} /><span><i>¿Tienes la Explorer's Compass? Busca</i><b>{g.brujula}</b></span></div>{/if}
@@ -69,6 +70,7 @@
     <div class="momento cab"><span>Si pasa esto</span><span>Haz esto</span></div>
     {#each g.pelea as m}<div class="momento"><span><Texto t={m.si} objetos={false} /></span><span><Texto t={m.haz} /></span></div>{/each}
   </section>
+  {#if j.ataques.length}<section class="panel" id="g-ataques"><h2>Todos sus ataques</h2><FichaJefe {j} parte="ataques" /></section>{/if}
   <section class="muerte"><Icono clave="i/minecraft:skeleton_skull" tam={48} /><div><b>El error que mata</b><Texto t={g.error} negro /></div></section>
   <section class="panel" id="g-premio"><h2>Qué ganas</h2><div class:una={g.ganas.length === 1}>{@render cosas(g.ganas)}</div>{#if g.repetir}<p class="repetir"><b>¿Otra vez?</b> <Texto t={g.repetir} /></p>{/if}</section>
   <button class="boton final" onclick={acaba}>
@@ -80,7 +82,7 @@
       {#each METODOS as m (m.nombre)}<div class="metodo"><Ranura hueco={{ o: [m.icono] }} tam={32} /><div><b>{m.nombre}</b><p><Texto t={m.para} /></p><ul>{#each [...m.pasos, ...m.datos] as x}<li><Texto t={x} /></li>{/each}</ul></div></div>{/each}
     </details>
   {/if}
-  <details class="panel" bind:open={tecnicos}><summary>Datos técnicos: vida, defensa y todos sus ataques</summary>{#if tecnicos}<FichaJefe {j} tecnica />{/if}</details>
+  <details class="panel" bind:open={botin}><summary>Todo lo que suelta y su tutorial</summary>{#if botin}<FichaJefe {j} parte="botin" />{/if}</details>
 </div>
 
 <style>
@@ -99,6 +101,7 @@
   .guia .busca { grid-column: span 7; }
   .guia .panel { color: #202020; }
   .listo b, .repetir b, .vuelas b { color: #2f3fb0; }
+  .nota { color: var(--panel-suave); }
   h2 { font-size: 24px; line-height: 32px; color: #202020; padding-bottom: 4px; }
   .objs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
   .equipo .objs, .una .objs { grid-template-columns: 1fr; }
