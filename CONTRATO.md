@@ -19,7 +19,7 @@ Orígenes, **solo lectura** (`<CurseForge>` es la carpeta `curseforge/minecraft`
 
 ## Fichas
 
-`src/lib/arenas.json` (cómo llegar a las arenas de L_Ender's Cataclysm), `src/lib/bosses.json` (jefes) y `src/lib/conceptos.json` (lo que no es un objeto pero hay que saber hacer) están escritos a mano y van dentro de la app. Las cifras de los jefes salen del código, la configuración y los botines de ATM10 8.7: hay que repasarlas al actualizar el modpack. `node tools/datos/comprobar-fichas.mjs` avisa si citan algo que ya no existe o si dos fichas usan el mismo nombre.
+`src/lib/caza/caza.json` (caza de bosses: el orden y la guía de cada uno), `src/lib/bosses.json` (jefes) y `src/lib/conceptos.json` (lo que no es un objeto pero hay que saber hacer) están escritos a mano y van dentro de la app. Las cifras de los jefes salen del código, la configuración y los botines de ATM10 8.7: hay que repasarlas al actualizar el modpack. `node tools/datos/comprobar-fichas.mjs` avisa si citan algo que ya no existe o si dos fichas usan el mismo nombre.
 
 `src/lib/ars/` es la guía de hechizos de Ars Nouveau: `glifos.json` (fichas con sus medidas), `lanzadores.json` (objetos que lanzan hechizos), `mana.json` (reglas, maná y focos), `hechizos.json` (hechizos hechos) y `motor.ts`, con las reglas del mod: qué se puede juntar, cuánto cuesta, qué hace y dónde cabe. Las cifras salen del código y la configuración de ATM10 8.7: hay que repasarlas al actualizar. `npm run comprobar-ars` valida cada hechizo con ese mismo motor.
 

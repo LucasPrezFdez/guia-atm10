@@ -9,6 +9,7 @@
   import Icono from '../componentes/Icono.svelte';
   import Conectar from '../componentes/Conectar.svelte';
   import Texto from '../componentes/Texto.svelte';
+  import { cazado, ORDEN, tocaAhora } from '../lib/caza/caza.svelte';
   import { CONCEPTOS, JEFES } from '../lib/fichas.svelte';
   import { GLIFOS, HECHIZOS } from '../lib/ars/ars.svelte';
   import Consejo from '../componentes/Consejo.svelte';
@@ -29,6 +30,7 @@
     if (!sabe) { estado = 'espera'; return; }
     api.siguientes(untrack(() => [...hechas()]), 6).then((m) => { if (mio === turno) { siguientes = m; estado = 'listo'; } }).catch(() => { if (mio === turno) estado = 'fallo'; });
   });
+  const toca = $derived(tocaAhora());
   const etapa = $derived(ETAPAS[etapaActual()]);
   const objetivo = $derived(etapa.objetivos.find((o) => !cumplido(o)));
   const capitulo = (id: string) => datos.capitulos.find((c) => c.id === id)?.titulo ?? '';
@@ -94,9 +96,14 @@
       <span><b>Armaduras y equipo</b><i>Monta tu armadura pieza a pieza y mira al momento qué da y qué hace. Con todas las del modpack</i></span>
       <span class="muestra">{#each ['allthemodium:unobtainium_helmet', 'allthearcanistgear:unobtainium_robes', 'mekanism:mekasuit_bodyarmor', 'minecraft:netherite_leggings', 'iceandfire:dragonsteel_fire_boots'] as o (o)}<Icono clave={'i/' + o} tam={48} />{/each}</span>
     </button>
+    <button class="tema libro" style:--f={fondo('cat-dimensiones')} onclick={() => { suena('pagina'); ir({ p: 'caza', id: toca }); }}>
+      <Icono clave="i/minecraft:netherite_sword" tam={64} />
+      <span><b>Caza de bosses</b><i>En orden, uno por uno: qué llevar, cómo llegar y cómo matarlo.{#if toca} Te toca: {JEFES.find((j) => j.id === toca)?.nombre}{/if}</i></span>
+      <span class="muestra">{#each ORDEN.filter((x) => !cazado(x)).slice(0, 5) as x (x)}<Icono clave={'i/' + JEFES.find((j) => j.id === x)!.icono} tam={48} />{/each}</span>
+    </button>
     <button class="tema libro" style:--f={fondo('cat-dimensiones')} onclick={() => { suena('pagina'); ir({ p: 'bosses' }); }}>
       <Icono clave="i/minecraft:wither_skeleton_skull" tam={64} />
-      <span><b>Bosses</b><i>{JEFES.length} fichas: su vida, su daño, sus ataques, qué sueltan y cómo ganarles</i></span>
+      <span><b>Bosses</b><i>{JEFES.length} fichas con su vida, su daño, sus ataques y qué sueltan</i></span>
       <span class="muestra">{#each JEFES.filter((j) => j.tipo === 'jefe').slice(0, 5) as j (j.id)}<Icono clave={'i/' + j.icono} tam={48} />{/each}</span>
     </button>
     <button class="tema libro" style:--f={fondo('cat-magia')} onclick={() => { suena('pagina'); ir({ p: 'hechizos' }); }}>

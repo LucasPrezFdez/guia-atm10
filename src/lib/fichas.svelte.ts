@@ -76,8 +76,8 @@ export function trocea(texto: string, tutorial = ''): Trozo[] {
   let i = 0;
   for (const m of texto.matchAll(MENCION)) {
     const clave = POR_TUTORIAL[tutorial]?.[m[0]] ?? claves.get(m[0]);
-    // «Warden Tendril» o «Wild Blaze» son otra cosa
-    if (!clave || (clave.startsWith('b/') && (/^ [A-Z][a-z]/.test(texto.slice(m.index + m[0].length)) || /\b(Guardian|Possessed|Wild|Unbound|Baby|Modern|Shiny|Weak|Strong|Better|YUNG's) $/.test(texto.slice(0, m.index))))) continue;
+    // «Warden Tendril» o «Wild Blaze» son otra cosa; «Wither's Compass», también
+    if (!clave || (clave.startsWith('b/') && (/^(?:['’]s)? [A-Z][a-z]/.test(texto.slice(m.index + m[0].length)) || /\b(Guardian|Possessed|Wild|Unbound|Baby|Modern|Shiny|Weak|Strong|Better|YUNG's) $/.test(texto.slice(0, m.index))))) continue;
     if (m.index > i) l.push({ t: texto.slice(i, m.index) });
     l.push({ t: m[0], clave });
     i = m.index + m[0].length;

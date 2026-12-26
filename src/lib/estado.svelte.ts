@@ -25,6 +25,7 @@ export type Ruta =
   | { p: 'hechizos'; vista?: 'hechizos' | 'crear' | 'glifos' | 'objetos' | 'mana'; tema?: string; id?: string; busca?: string; glifos?: string[] }
   | { p: 'equipo'; vista?: 'armar' | 'mia' | 'todas' | 'mejoras'; id?: string; busca?: string }
   | { p: 'bosses'; id?: string }
+  | { p: 'caza'; id?: string }
   | { p: 'glosario' }
   | { p: 'jugador' }
   | { p: 'ajustes' };
@@ -109,7 +110,7 @@ export const tutorialDe = (id: string) => datos.tutoriales.find((t) => t.id === 
 // guardados, solo como mucho dos tutoriales fijados sin el «t/»: esos pasan a la lista.
 const barraGuardada = leerLista('fijados').map((x) => (!x || x.includes('/') ? x : 't/' + x));
 if (localStorage.getItem('guardados') === null) guardar('guardados', barraGuardada.filter(Boolean));
-export const marcas = $state({ guardados: leerLista('guardados'), barra: [barraGuardada[0] ?? '', barraGuardada[1] ?? ''], vistos: leerLista('vistos'), obtenidos: leerLista('obtenidos'), ruta: leerLista('ruta-hechos') });
+export const marcas = $state({ guardados: leerLista('guardados'), barra: [barraGuardada[0] ?? '', barraGuardada[1] ?? ''], vistos: leerLista('vistos'), obtenidos: leerLista('obtenidos'), ruta: leerLista('ruta-hechos'), caza: leerLista('caza-hechos') });
 const guardadosSet = $derived(new Set(marcas.guardados));
 export const estaGuardado = (clave: string) => guardadosSet.has(clave);
 /** Guarda un mod, o lo quita si ya estaba. Nunca echa a otro: la lista no tiene límite. */
@@ -150,6 +151,11 @@ export function marcarVisto(id: string) { marcas.vistos = [id, ...marcas.vistos.
 export function alternarObtenido(id: string) {
   marcas.obtenidos = marcas.obtenidos.includes(id) ? marcas.obtenidos.filter((x) => x !== id) : [...marcas.obtenidos, id];
   guardar('obtenidos', marcas.obtenidos);
+}
+/** Marca un boss como cazado, o lo quita */
+export function alternarBoss(id: string) {
+  marcas.caza = marcas.caza.includes(id) ? marcas.caza.filter((x) => x !== id) : [...marcas.caza, id];
+  guardar('caza-hechos', marcas.caza);
 }
 /** Objetivos de la ruta marcados a mano; los que demuestra una misión no se guardan */
 export function alternarObjetivo(id: string) {

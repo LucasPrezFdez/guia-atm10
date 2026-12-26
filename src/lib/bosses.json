@@ -949,7 +949,7 @@
    "dimension": "Overworld",
    "donde": "Cursed Pyramid, en Desert. Está en la parte de abajo, muy por debajo del suelo.",
    "invocar": "Duerme en su sala y es invencible. Haz clic derecho en él con el Necklace of the Desert (se gasta).",
-   "repetir": "Al morir deja un Boss Respawner: haz clic derecho con un Eye of Desert.",
+   "repetir": "Al morir deja un Boss Respawner: haz clic derecho con un Eye of Desert. Vuelve a salir dormido: hace falta otro Necklace of the Desert.",
    "ataques": [ { "nombre": "Mordisco", "dano": "202,5 + 10 % de tu vida máxima", "que": "Muerde lo que tiene delante, hasta unos 7 bloques. Si lo paras con el escudo, te lo desactiva 8 s. Ponte a un lado o detrás."}, { "nombre": "Embestida", "dano": "300 + 20 % de tu vida máxima", "que": "La hace cuando se llena su segunda barra (la rabia), que sube cada vez que falla un ataque. Corre en línea recta y rompe bloques. Apártate y haz que choque con una pared: queda aturdido 6 s."}, { "nombre": "Pisotón", "dano": "135 + 3,8 % de tu vida máxima", "que": "Una onda avanza por el suelo hasta 19 bloques. En la segunda fase da dos pisotones seguidos. Sal de la línea de la onda."}, { "nombre": "Cola contra el suelo", "dano": "150 + 10 % de tu vida máxima, 3 veces", "que": "Tres golpes a unos 10 bloques, con ondas de terremoto de 15 cada una. Las ondas solo te dan si pisas el suelo: salta."}, { "nombre": "Coletazo", "dano": "150 + 10 % de tu vida máxima", "que": "Barrido de unos 8 bloques cuando estás pegado a él. Te lanza y te aturde 5 s."}, { "nombre": "Tormentas de arena", "dano": "7 por toque (mágico)", "que": "Ruge y salen 3 tormentas de arena. Se saltan la armadura y ponen Curse of Desert 10 s. Aléjate de ellas."}, { "nombre": "Monolitos", "dano": "24", "que": "Si estás lejos (más de 12 bloques) o muy por encima, salen monolitos del suelo. También ponen Curse of Desert. No te quedes quieto."}
   ],
    "fases": [ "Al 50 % de vida: ruge y es invencible unos 3 s. Después hace el pisotón doble y se cura 1 por segundo siempre."
@@ -1017,7 +1017,7 @@
    "dimension": "Overworld",
    "donde": "Ancient Factory, bajo tierra (sobre Y -30).",
    "invocar": "Está apagado en su sala y es invencible. Haz clic derecho en él con 1 Nether Star (se gasta).",
-   "repetir": "Al morir deja un Boss Respawner: haz clic derecho con un Eye of Mech.",
+   "repetir": "Al morir deja un Boss Respawner: haz clic derecho con un Eye of Mech. Vuelve a salir apagado: hace falta otra Nether Star.",
    "ataques": [ { "nombre": "Misiles", "dano": "8", "que": "Los lanza con sus tres cabezas. Ponen Wither II 10 s y explotan un poco. Muévete de lado."}, { "nombre": "Láseres", "dano": "5", "que": "Cambia entre misiles y láser cada 15 s más o menos. El láser te quema 5 s."}, { "nombre": "Embestida", "dano": "72-76 + 6 % de tu vida máxima", "que": "Se lanza contra ti y rompe bloques. En la segunda fase puede repetirla. Apártate de lado cuando se prepare."}, { "nombre": "Lluvia de proyectiles", "dano": "11 + explosión", "que": "10 proyectiles que caen (14 en la segunda fase). Ponen Wither II 20 s y dejan humo que quita 3 por toque. Sal de la zona."}, { "nombre": "Misiles que te siguen", "dano": "8 cada uno", "que": "6 misiles que te persiguen y ponen Wither II. En la segunda fase salen más rápido. Escóndete tras una pared."}, { "nombre": "Rayo de la muerte", "dano": "10 por toque + 0,1 % de tu vida máxima", "que": "Tras usar 3 habilidades dispara un rayo de 3 s que se salta la armadura. En la segunda fase también quema. Ponte detrás de algo o corre a su espalda."}, { "nombre": "Explosión al morir", "dano": "Explosión de fuerza 7", "que": "Explota cuando muere. Aléjate en cuanto llegue a 0."}
   ],
    "fases": [ "Al 50 % de vida: ya no le hacen nada las flechas y sus ataques son más rápidos y más seguidos."
@@ -1026,7 +1026,7 @@
   ],
    "debil": [ "Los EMP de la fábrica: lo paran unos 5 s (menos si está con el rayo de la muerte)"
   ],
-   "consejos": [ "Actívalo cerca de los bloques EMP de la Ancient Factory y dales señal de redstone cuando lo tengas al lado (a ti también te quitan 3-5 si estás cerca).", "Necesitas hacer bastante más de 8 de daño por segundo, o se cura más de lo que le quitas.", "Si uno de sus misiles mata a alguien (tú, un golem, una mascota), se cura unos 50: no lleves mascotas.", "Bebe leche o lleva algo que quite el Wither."
+   "consejos": [ "En su sala hay 2 bloques EMP que funcionan, una sola vez cada uno: lo paran unos 5 s. Se activan con la Lever de su columna.", "Necesitas hacer bastante más de 8 de daño por segundo, o se cura más de lo que le quitas.", "Si uno de sus misiles mata a alguien (tú, un golem, una mascota), se cura unos 50: no lleves mascotas.", "Bebe leche o lleva algo que quite el Wither."
   ],
    "necesita": [ "minecraft:nether_star"
   ],
@@ -1090,7 +1090,7 @@
    "donde": "Ruined Citadel, en las islas exteriores (End Highlands y End Midlands).",
    "invocar": "Está allí: acércate a menos de 6 bloques del Altar of Void y aparece.",
    "repetir": "Al morir deja un Boss Respawner: haz clic derecho con un Eye of Void.",
-   "ataques": [ { "nombre": "Puñetazos", "dano": "128", "que": "Golpea lo que tiene delante, hasta unos 6 bloques."}, { "nombre": "Segundo golpe", "dano": "128", "que": "Sigue a un puñetazo. Te empuja y te aturde 2 s. Apártate tras el primero."}, { "nombre": "Puñetazo de gravedad", "dano": "128 + 5 % de tu vida máxima", "que": "Tira de ti desde 12 bloques y luego pega."}, { "nombre": "Golpe explosivo", "dano": "128 + 6 % de tu vida máxima", "que": "Te manda lejos."}, { "nombre": "Gancho", "dano": "179,2 + 10 % de tu vida máxima", "que": "Te lanza al aire y te aturde 3 s. Salen también 9 balas de 6 que ponen Levitation 5 s."}, { "nombre": "Gancho con furia", "dano": "153,6 + 8 % de tu vida máxima (segundo golpe)", "que": "Solo en la segunda fase. Remata con un abanico de runas."}, { "nombre": "Pisotón con runas", "dano": "10 por runa (mágico)", "que": "Salen runas del suelo que se saltan la armadura. En la segunda fase son tres tandas. Muévete entre ellas."}, { "nombre": "Abrazo", "dano": "128 + 5 % de tu vida máxima", "que": "Se teletransporta a tu lado, te agarra y te aturde 3 s."}, { "nombre": "Agujero negro y puño cohete", "dano": "160 + 10 % de tu vida máxima", "que": "Crea un agujero negro que te arrastra y luego se lanza con el puño. Corre en dirección contraria."}, { "nombre": "Caída desde el aire", "dano": "192 + runas", "que": "Solo en la segunda fase, si estás a 16-32 bloques. Aparece encima de ti y cae. Muévete en cuanto desaparezca."}, { "nombre": "Destrucción total", "dano": "140,8", "que": "Al 50 % de vida golpea el suelo y lo rompe en 15×15 bloques: caéis al piso de abajo."}
+   "ataques": [ { "nombre": "Puñetazos", "dano": "128", "que": "Golpea lo que tiene delante, hasta unos 6 bloques."}, { "nombre": "Segundo golpe", "dano": "128", "que": "Sigue a un puñetazo. Te empuja y te aturde 2 s. Apártate tras el primero."}, { "nombre": "Puñetazo de gravedad", "dano": "128 + 5 % de tu vida máxima", "que": "Tira de ti desde 12 bloques y luego pega."}, { "nombre": "Golpe explosivo", "dano": "128 + 6 % de tu vida máxima", "que": "Te manda lejos."}, { "nombre": "Gancho", "dano": "179,2 + 10 % de tu vida máxima", "que": "Te lanza al aire y te aturde 3 s. Salen también 9 balas de 6 que ponen Levitation 5 s."}, { "nombre": "Gancho con furia", "dano": "153,6 + 8 % de tu vida máxima (segundo golpe)", "que": "Solo en la segunda fase. Remata con un abanico de runas."}, { "nombre": "Pisotón con runas", "dano": "10 por runa (mágico)", "que": "Salen runas del suelo que se saltan la armadura. En la segunda fase son tres tandas. Muévete entre ellas."}, { "nombre": "Abrazo", "dano": "128 + 5 % de tu vida máxima", "que": "Se teletransporta a tu lado, te agarra y te aturde 3 s."}, { "nombre": "Agujero negro y puño cohete", "dano": "160 + 10 % de tu vida máxima", "que": "Crea un agujero negro que te arrastra y luego se lanza con el puño. Corre en dirección contraria."}, { "nombre": "Caída desde el aire", "dano": "192 + runas", "que": "Solo en la segunda fase, si estás a 16-32 bloques. Aparece encima de ti y cae. Muévete en cuanto desaparezca."}, { "nombre": "Destrucción total", "dano": "140,8", "que": "Al 50 % de vida golpea el suelo y lo rompe en 31×31 bloques: caéis unos 8 bloques, a otro piso macizo."}
   ],
    "fases": [ "Al 50 % de vida: se le rompe el casco, baja de 20 a 15 de armadura y destroza el suelo (invencible mientras lo hace). Desde ahí le afectan las flechas."
   ],
@@ -1819,7 +1819,7 @@
    "armadura": 4,
    "dureza": 0,
    "dano": 22,
-   "dimension": "The Otherside",
+   "dimension": "Overworld, The Otherside",
    "donde": "Ancient Temple, en las Deeplands. También en los jarrones de los muros de la Ancient City",
    "invocar": "Rompe Ancient Vase de los que ya estaban allí. Un 5 % trae al Stalker (16 % de que salga un enemigo y, de esos, un 31,25 % es él; si no, salen Sculk Leech)",
    "repetir": "Rompe más Ancient Vase",
@@ -2260,7 +2260,7 @@
    "dano": 3,
    "danoTexto": "3 + Poison III; su mirada mata al instante",
    "dimension": "The Other",
-   "donde": "Gorgon Temple, en Soul Sand Valley",
+   "donde": "Gorgon Temple, en The Other Soul Sand Valley",
    "invocar": "Está allí: solo acércate",
    "repetir": "Busca otro Gorgon Temple",
    "ataques": [ { "nombre": "Mirada", "dano": "Muerte instantánea", "que": "Si os miráis a la vez, te convierte en piedra. La armadura no sirve: ponte una Blindfold."}, { "nombre": "Golpe de cerca", "dano": "3 + Poison III 5 s", "que": "Te pega cuando estás a su lado."}
@@ -2377,7 +2377,7 @@
    "armadura": 20,
    "dano": 25,
    "dimension": "The Other",
-   "donde": "Cyclops Cave, en el Desert de The Other; a veces suelto en los demás biomas",
+   "donde": "Cyclops Cave, en The Other Desert; a veces suelto en los demás biomas",
    "invocar": "Está allí: solo acércate",
    "repetir": "Busca otra Cyclops Cave",
    "ataques": [ { "nombre": "Pisotón", "dano": "25", "que": "Levanta el pie y aplasta. Apártate."}, { "nombre": "Patada", "dano": "25", "que": "Te lanza lejos."}, { "nombre": "Comerte", "dano": "50", "que": "Te agarra y a los 1,6 segundos te muerde. No te acerques si no aguantas 50 de golpe."}
@@ -2416,7 +2416,7 @@
   ],
    "inmune": [ "Asfixia", "Bloques que caen", "Fuego", "Lava"
   ],
-   "consejos": [ "En los nidos están en la etapa 3; en las cuevas, en la 4 o la 5. Empieza por un nido.", "En las cuevas duermen: abrir sus cofres o romper su oro los despierta.", "La armadura de Dragon Scales o Dragonsteel completa quita un 70 % del daño de su aliento.", "Saca primero la sangre con Glass Bottle, pero deja un uso con la mano vacía justo a la mitad del cuerpo: ahí sale el corazón (y el huevo si es hembra de etapa 4 o 5).", "Una Iced Dragon Bone Sword le hace 8 de daño extra."
+   "consejos": [ "En los nidos están en la etapa 3; en las cuevas, en la 4 o la 5. Empieza por un nido.", "En The Other duermen en nidos y cuevas. Abrir sus cofres o romper su oro los despierta.", "La armadura de Dragon Scales o Dragonsteel completa quita un 70 % del daño de su aliento.", "Saca primero la sangre con Glass Bottle, pero deja un uso con la mano vacía justo a la mitad del cuerpo: ahí sale el corazón (y el huevo si es hembra de etapa 4 o 5).", "Una Iced Dragon Bone Sword le hace 8 de daño extra."
   ],
    "suelta": [ { "o": "iceandfire:fire_dragon_heart", "n": "1", "p": 1}, { "o": "iceandfire:dragon_skull_fire", "n": "1", "p": 1}, { "o": "iceandfire:dragonscales_red", "n": "Varias (color al azar)", "p": 1}, { "o": "iceandfire:fire_dragon_flesh", "n": "Varias", "p": 1}, { "o": "iceandfire:fire_dragon_blood", "n": "1 por Glass Bottle", "p": 1}, { "o": "iceandfire:dragonbone", "n": "Varios", "p": 1}, { "o": "kubejs:fire_pearl", "n": "4 por tirada", "p": 1}, { "o": "iceandfire:dragonegg_red", "n": "1 (hembra de etapa 4 o 5)", "p": 1}
   ],
@@ -2448,7 +2448,7 @@
   ],
    "inmune": [ "Asfixia", "Bloques que caen"
   ],
-   "consejos": [ "En los nidos están en la etapa 3; en las cuevas, en la 4 o la 5. Empieza por un nido.", "En las cuevas duermen: abrir sus cofres o romper su oro los despierta.", "La armadura de Dragon Scales o Dragonsteel completa quita un 70 % del daño de su aliento.", "Saca primero la sangre con Glass Bottle, pero deja un uso con la mano vacía justo a la mitad del cuerpo: ahí sale el corazón (y el huevo si es hembra de etapa 4 o 5).", "Una Lightning Dragon Bone Sword le hace 4 de daño extra."
+   "consejos": [ "En los nidos están en la etapa 3; en las cuevas, en la 4 o la 5. Empieza por un nido.", "En The Other duermen en nidos y cuevas. Abrir sus cofres o romper su plata los despierta.", "La armadura de Dragon Scales o Dragonsteel completa quita un 70 % del daño de su aliento.", "Saca primero la sangre con Glass Bottle, pero deja un uso con la mano vacía justo a la mitad del cuerpo: ahí sale el corazón (y el huevo si es hembra de etapa 4 o 5).", "Una Lightning Dragon Bone Sword le hace 4 de daño extra."
   ],
    "suelta": [ { "o": "iceandfire:ice_dragon_heart", "n": "1", "p": 1}, { "o": "iceandfire:dragon_skull_ice", "n": "1", "p": 1}, { "o": "iceandfire:dragonscales_blue", "n": "Varias (color al azar)", "p": 1}, { "o": "iceandfire:ice_dragon_flesh", "n": "Varias", "p": 1}, { "o": "iceandfire:ice_dragon_blood", "n": "1 por Glass Bottle", "p": 1}, { "o": "iceandfire:dragonbone", "n": "Varios", "p": 1}, { "o": "kubejs:ice_pearl", "n": "4 por tirada", "p": 1}, { "o": "iceandfire:dragonegg_blue", "n": "1 (hembra de etapa 4 o 5)", "p": 1}
   ],
@@ -2471,7 +2471,7 @@
    "danoTexto": "1-38 según la edad",
    "topes": "La cabeza y la punta de la cola reciben ×1,5 de daño; las alas, la mitad. La armadura va de 1 a 20 según la edad.",
    "dimension": "The Other",
-   "donde": "Nidos y cuevas en Ancient Desert y Desert Hills (The Other)",
+   "donde": "Nidos y cuevas en The Other Desert y The Other Desert Hills",
    "invocar": "Está allí: solo acércate",
    "repetir": "Busca otro nido o cueva",
    "ataques": [ { "nombre": "Mordisco", "dano": "Etapa 1: 1-8 · 2: 8-16 · 3: 16-23 · 4: 23-30 · 5: 31-38", "que": "Muerde de cerca. No te pongas delante."}, { "nombre": "Cola y alas", "dano": "Igual que el mordisco", "que": "Golpea a los lados y te empuja. Cuidado con los barrancos."}, { "nombre": "Atraparte con la boca", "dano": "El doble del mordisco (hasta 76)", "que": "Desde la etapa 2. Te agarra y él se cura la mitad de ese daño."}, { "nombre": "Choque desde el aire", "dano": "3 por etapa (6-15)", "que": "Cae en picado hacia ti. Quítate de su línea."}, { "nombre": "Aliento de rayos", "dano": "Etapa 2: 11 · 3: 16,5 · 4: 22 · 5: 27,5 por golpe", "que": "Pega cada cuarto de segundo y te empuja. Ponte detrás de un muro."}, { "nombre": "Bola de rayos", "dano": "El mismo daño + 2-8 en área", "que": "Desde la etapa 2. Te empuja con fuerza."}, { "nombre": "Rugido", "que": "Etapas 4 y 5. Te da Weakness; los Earplugs te libran del rugido más fuerte."}
@@ -2480,7 +2480,7 @@
   ],
    "inmune": [ "Asfixia", "Bloques que caen", "Rayos: además le curan 15"
   ],
-   "consejos": [ "En los nidos están en la etapa 3; en las cuevas, en la 4 o la 5. Empieza por un nido.", "En las cuevas duermen: abrir sus cofres o romper su oro los despierta.", "La armadura de Dragon Scales o Dragonsteel completa quita un 70 % del daño de su aliento.", "Saca primero la sangre con Glass Bottle, pero deja un uso con la mano vacía justo a la mitad del cuerpo: ahí sale el corazón (y el huevo si es hembra de etapa 4 o 5).", "No uses Channeling ni nada que lance rayos: lo cura."
+   "consejos": [ "En los nidos están en la etapa 3; en las cuevas, en la 4 o la 5. Empieza por un nido.", "En las cuevas duermen; en los nidos están siempre despiertos. Abrir sus cofres o romper sus montones de cobre los despierta.", "La armadura de Dragon Scales o Dragonsteel completa quita un 70 % del daño de su aliento.", "Saca primero la sangre con Glass Bottle, pero deja un uso con la mano vacía justo a la mitad del cuerpo: ahí sale el corazón (y el huevo si es hembra de etapa 4 o 5).", "No uses Channeling ni nada que lance rayos: lo cura."
   ],
    "suelta": [ { "o": "iceandfire:lightning_dragon_heart", "n": "1", "p": 1}, { "o": "iceandfire:dragon_skull_lightning", "n": "1", "p": 1}, { "o": "iceandfire:dragonscales_electric", "n": "Varias (color al azar)", "p": 1}, { "o": "iceandfire:lightning_dragon_flesh", "n": "Varias", "p": 1}, { "o": "iceandfire:lightning_dragon_blood", "n": "1 por Glass Bottle", "p": 1}, { "o": "iceandfire:dragonbone", "n": "Varios", "p": 1}, { "o": "kubejs:lightning_pearl", "n": "4 por tirada", "p": 1}, { "o": "iceandfire:dragonegg_electric", "n": "1 (hembra de etapa 4 o 5)", "p": 1}
   ],
@@ -2555,20 +2555,20 @@
    "icono": "minecraft:goat_horn",
    "vida": 24636,
    "vidaTexto": "24.636 en el portal; 4.106 si sale suelto",
-   "armadura": 50,
+   "armadura": 70,
    "dureza": 25,
-   "dano": 33,
-   "danoTexto": "15-33 en el portal; 10-22 suelto (sin contar su arma)",
-   "topes": "En el portal lleva +50 de armadura y +25 de dureza, más lo que añada tu World Tier.",
+   "dano": 181,
+   "danoTexto": "67-181 en el portal con su arma (15-33 sin ella)",
+   "topes": "En el portal sale con equipo de Netherite, casi siempre con Protection X: entre 70 y 86 de armadura contando tu World Tier.",
    "dimension": "Overworld",
    "donde": "Es la 4.ª y última oleada del Gateway of the Apothic Pinnacle. En World Tier Pinnacle, además, 1 de cada 200 Goat del Overworld es Craig.",
-   "invocar": "Usa la Gate Pearl del Gateway of the Apothic Pinnacle: 2 Sigil of Malice, 1 Warden Tendril, 2 Infused Dragon's Breath, 1 Godforged Pearl y 3 Gem Dust.",
+   "invocar": "Ten activo el World Tier Pinnacle (Ctrl + T): sin él, el portal no abre. Usa la Gate Pearl del Gateway of the Apothic Pinnacle: 2 Sigil of Malice, 1 Warden Tendril, 2 Infused Dragon's Breath, 1 Godforged Pearl y 3 Gem Dust.",
    "repetir": "Otra Gate Pearl igual.",
-   "ataques": [ { "nombre": "Cornada", "dano": "15-33 (+ su arma)", "que": "Es una cabra gigante: baja la cabeza y corre recto desde 4-7 bloques. Lo hace cada 5-15 s. Te rompe el 75 % de la armadura y la mitad de la protección. Pégate a él: de cerca no puede coger carrerilla."}
+   "ataques": [ { "nombre": "Cornada", "dano": "67-181 con su arma", "que": "Es una cabra gigante: baja la cabeza y corre recto desde 4-7 bloques. Lo hace cada 5-15 s. Te rompe el 75 % de la armadura y la mitad de la protección. Pégate a él: de cerca no puede coger carrerilla."}
   ],
    "inmune": [ "Fuego", "Empujones"
   ],
-   "consejos": [ "Tienes 100 s para matarlo o el portal falla. Hacen falta unos 250 de daño por segundo ya con su armadura.", "Lo difícil es el tiempo, no sobrevivir. Lleva mucho daño y algo que ignore armadura.", "No te alejes más de 48 bloques del portal y no mueras: son 3 vidas.", "Antes hay 3 oleadas: Zombie gigantes, Illusioner con Evoker, y 3 Apothic Invader."
+   "consejos": [ "Tienes 100 s para matarlo o el portal falla. Hacen falta unos 250 de daño por segundo ya con su armadura.", "La Draconic Sword se queda corta de tiempo: lleva la Chaotic Sword llena de módulos.", "No te alejes más de 48 bloques del portal y no mueras: son 3 vidas.", "Antes hay 3 oleadas: Zombie gigantes, Illusioner con Evoker, y 3 Apothic Invader."
   ],
    "necesita": [ "gateways:gate_pearl", "apotheosis:sigil_of_malice", "apothic_enchanting:warden_tendril", "apothic_enchanting:infused_breath", "apotheosis:godforged_pearl", "apotheosis:gem_dust"
   ],
@@ -2763,7 +2763,7 @@
   ],
    "debil": [ "Golpes en la cabeza", "Armas Chaotic (contra los cristales)"
   ],
-   "consejos": [ "Todo su daño se salta la armadura, los encantamientos de protección, la Resistance y el escudo de mano. Lo que te salva es el escudo de Draconic Evolution y Absorption.", "Un arco Draconic de tiro rápido es lo mejor para gastar el escudo.", "Quédate cerca de un cristal para que te dispare y sus bolas lo debiliten.", "Al ganar, pica debajo de donde cae el rayo y rompe el Chaos Crystal: ahí están los Chaos Shard."
+   "consejos": [ "Su daño gasta el TRIPLE de escudo de Draconic Evolution: una bola de 91 gasta unos 273, y su explosión gasta más.", "Cada Guardian Crystal explota con potencia 10 al romperse: rómpelos con arco y desde lejos.", "Todo su daño se salta la armadura, los encantamientos de protección, la Resistance y el escudo de mano. Lo que te salva es el escudo de Draconic Evolution y Absorption.", "Un arco Draconic de tiro rápido es lo mejor para gastar el escudo.", "Quédate cerca de un cristal para que te dispare y sus bolas lo debiliten.", "Al ganar, pica debajo de donde cae el rayo y rompe el Chaos Crystal: ahí están los Chaos Shard."
   ],
    "suelta": [ { "o": "draconicevolution:chaos_shard", "n": "5 (al romper el Chaos Crystal)", "p": 1}, { "o": "draconicevolution:dragon_heart", "n": "1", "p": 1}, { "o": "draconicevolution:draconium_dust", "n": "57-70", "p": 1}
   ],
@@ -3222,9 +3222,9 @@
    "dano": 25,
    "danoTexto": "25 (37,5 por debajo de la mitad de vida)",
    "dimension": "Demon Realm",
-   "donde": "Su sala, en la mazmorra infinita (Highway to Hell). Puede salir después del mensaje «A monstrous roar echoes through the corridors…».",
-   "invocar": "Abre la puerta de su sala con una Mine Entrance Key. Lleva otra para la entrada de las Mines.",
-   "repetir": "Busca otra sala suya con otra Mine Entrance Key.",
+   "donde": "Sala de entrada de las Mines, en la mazmorra infinita (Highway to Hell). Puede salir tras abrir 5 puertas, después del mensaje «Strange noises and creatures begin to stir in the depths...».",
+   "invocar": "Abre la entrada de las Mines con una Mine Entrance Key. Sale solo del Trial Spawner del centro al acercarte.",
+   "repetir": "Abre otra entrada de las Mines con otra Mine Entrance Key.",
    "ataques": [ { "nombre": "Zarpazos", "dano": "25 (37,5 en la fase 2)", "que": "Golpea a todo lo que tiene delante, a 3 bloques. Se queda quieto 2 s: aprovecha."}, { "nombre": "Golpe fuerte (solo fase 2)", "dano": "37,5 + Wither II 5 s", "que": "Llega a 4 bloques y te lanza muy alto."}, { "nombre": "Salto con aplastamiento", "dano": "37,5 (49,9 en la fase 2)", "que": "Salta si estás a 5-15 bloques. Al caer golpea a 6 bloques alrededor. Corre hacia un lado."}, { "nombre": "Aullido (solo fase 2)", "que": "Durante 11 s falla el 40 % de los golpes que le das."}
   ],
    "fases": [ "Al 50 % de vida: pega más fuerte y añade el golpe con Wither y el aullido."
@@ -3235,7 +3235,7 @@
   ],
    "necesita": [ "neovitae:mine_entrance_key"
   ],
-   "suelta": [ { "o": "neovitae:mine_key", "n": "2-4", "p": 1}, { "o": "neovitae:frozen_marrow_shard", "n": "1-2", "p": 1}, { "o": "neovitae:tainted_flesh", "n": "1-2", "p": 0.4}, { "o": "neovitae:raw_demonite", "n": "1-2", "p": 0.3}, { "o": "neovitae:ectoplasmic_residue", "n": "1", "p": 0.2}
+   "suelta": [ { "o": "neovitae:mine_key", "n": "2-4", "p": 1}, { "o": "neovitae:ingot_hellforged", "n": "2-4 (del Trial Spawner)", "p": 0.75}, { "o": "neovitae:frozen_marrow_shard", "n": "1-2", "p": 1}, { "o": "neovitae:tainted_flesh", "n": "1-2", "p": 0.4}, { "o": "neovitae:raw_demonite", "n": "1-2", "p": 0.3}, { "o": "neovitae:ectoplasmic_residue", "n": "1", "p": 0.2}
   ],
    "exp": 25,
    "tutorial": "neo-vitae"
@@ -3568,15 +3568,15 @@
    "dano": 14,
    "dimension": "Cualquiera",
    "donde": "En tu círculo de ritual.",
-   "invocar": "Ritual Summon Unbound Marid con Book of Binding: Marid (Bound): Conduit, Prismarine Crystals, Prismarine Shard y Ghast Tear. Para acabar, usa un Trident.",
+   "invocar": "Ritual Summon Unbound Marid con Book of Binding: Marid (Bound): Conduit, Prismarine Crystals, Prismarine Shard y Ghast Tear. Luego haz clic derecho con un Trident: ahí empiezan los 3 minutos y medio.",
    "repetir": "El mismo ritual otra vez.",
-   "ataques": [ { "nombre": "Golpe", "dano": "14", "que": "Corre mucho y pega de cerca."}, { "nombre": "Aparece con Guardian", "que": "Sale con 2 a 7 Guardian. Fuera del agua se mueven dando saltos, pero disparan su rayo."}
+   "ataques": [ { "nombre": "Golpe", "dano": "14", "que": "Corre mucho y pega de cerca."}, { "nombre": "Aparece con Guardian", "que": "Sale con 2 a 7 Guardian (3 a 8 en Hard). Fuera del agua se mueven dando saltos, pero disparan su rayo."}
   ],
    "inmune": [ "Fuego y lava", "Ahogarse", "Congelarse", "Explosiones", "Magia (pociones de daño y parecidos)", "Empujones"
   ],
    "consejos": [ "Las TNT y las pociones no le hacen nada: usa espada o arco.", "No lo invoques en el agua: los Guardian serían más peligrosos."
   ],
-   "necesita": [ "occultism:book_of_binding_bound_marid", "minecraft:conduit", "minecraft:trident", "minecraft:ghast_tear"
+   "necesita": [ "occultism:book_of_binding_bound_marid", "minecraft:conduit", "minecraft:trident", "minecraft:ghast_tear", "minecraft:prismarine_shard", "minecraft:prismarine_crystals"
   ],
    "suelta": [ { "o": "occultism:marid_essence", "n": "1 (Looting ayuda)", "p": 1}
   ],

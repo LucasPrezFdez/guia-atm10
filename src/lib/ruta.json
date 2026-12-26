@@ -80,7 +80,7 @@
     {"id": "twilight", "texto": "Abre el portal al Twilight Forest", "porque": "Es un charco de 2x2 rodeado de flores al que tiras un Diamond. Al final del camino está la Snow Queen, y su trofeo es parte de la Star.", "objeto": "twilightforest:twilight_portal_miniature_structure", "misiones": ["4193303999597249"], "tutorial": "twilight-forest"},
     {"id": "frontier", "texto": "Sube el World Tier a Frontier", "porque": "Se elige con Ctrl + T. Mejora el botín de Apotheosis, a cambio de enemigos más duros.", "objeto": "apotheosis:gem", "misiones": ["2A032EC573B5316C", "37E556B4A730E5AA"], "tutorial": "apotheosis"},
     {"id": "wither", "texto": "Derrota al Wither", "porque": "Da tu primera Nether Star, y cada muerte sube su Data Model, la vía cómoda para sacar miles.", "objeto": "minecraft:nether_star", "misiones": ["69A517AB8A801939"], "tutorial": "progresion-de-atm10-que-hago-ahora"},
-    {"id": "dragon", "texto": "Consigue el Dragon Egg", "porque": "Al End se llega siguiendo Eye of Ender hasta la fortaleza. Sale un huevo cada vez que matas al dragón, y la Dimensional Seed acabará pidiendo 4. Además, el Gatekeeper de Eternal Starlight exige haber matado al dragón.", "objeto": "minecraft:dragon_egg", "misiones": ["6EE5BE5693E8ACE4"], "tutorial": "dimensiones-por-orden-de-dificultad"}
+    {"id": "dragon", "texto": "Consigue el Dragon Egg", "porque": "Al End se llega siguiendo Eye of Ender hasta la fortaleza. Sale un huevo cada vez que matas al dragón, y la Dimensional Seed acabará pidiendo 4. Además, si lo matas tú, el Gatekeeper de Eternal Starlight te da el Orb of Prophecy sin pelear.", "objeto": "minecraft:dragon_egg", "misiones": ["6EE5BE5693E8ACE4"], "tutorial": "dimensiones-por-orden-de-dificultad"}
    ],
    "consejos": [
     "Para Frontier necesitas 4 piezas de armadura y un arma con afijos, todo a la vez.",
@@ -225,7 +225,7 @@
    "consejos": [
     "La receta pide 2.048 EU/t. Cada Runic Attuned Arcane Crystal añade 512 y cada Turbo Upgrade, 64.",
     "La Star lleva 2 Block of Unobtainium - Vibranium Alloy despertados. Cada uno pide 4 Awakened Supremium Essence, 4 Awakened Supremium Gemstone y 4 libros de Unbreaking I, en el mismo altar.",
-    "El Gatekeeper de Eternal Starlight solo pelea si ya has derrotado al Ender Dragon.",
+    "El Gatekeeper de Eternal Starlight te da el Orb of Prophecy sin pelear si ya has matado tú al Ender Dragon. Si no, tienes que ganarle.",
     "El Data Model del Ender Dragon llega a Self Aware con 36 muertes, no con 98 como los demás."
    ],
    "evita": [

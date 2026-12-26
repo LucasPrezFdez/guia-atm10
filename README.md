@@ -32,7 +32,9 @@ Cerrar la ventana no cierra el programa: se queda en la bandeja esperando. Para 
 
 **Ver el crafteo:** pon el ratón sobre cualquier objeto y pulsa Shift. Sale la mesa de crafteo, o la pantalla de la máquina del mod, con cada cosa en su casilla. Mantén la tecla para echar un vistazo, o dale un toque para dejarlo abierto y seguir con los ingredientes. La rueda del ratón pasa de una receta a otra.
 
-**Bosses:** desde el inicio. Vida, daño, armadura, ataques, fases, botín y cómo ganar a cada jefe. En los tutoriales, las misiones y la ruta sus nombres salen en rojo: pasa el ratón para ver las cifras y pulsa para abrir la ficha. Los de L_Ender's Cataclysm llevan además cómo encontrar su arena y llegar a la sala, paso a paso.
+**Bosses:** desde el inicio. Vida, daño, armadura, ataques, fases, botín y cómo ganar a cada jefe. En los tutoriales, las misiones y la ruta sus nombres salen en rojo: pasa el ratón para ver las cifras y pulsa para abrir la ficha.
+
+**Caza de bosses:** desde el inicio. Los bosses del modpack en el orden en que conviene matarlos, cada uno con su guía: qué llevar, cómo encontrarlo, un plano con el camino hasta su sala, cómo invocarlo, qué hacer en la pelea y qué ganas.
 
 **¿Cómo se hace?:** desde el inicio. Lo que no tiene receta: máquinas que se montan, rituales, dimensiones, estructuras y unidades. En los tutoriales sale subrayado con puntos y se abre con un clic. Y cada objeto dice también qué bicho lo suelta, en qué cofres sale o a qué altura está su mena.
 

@@ -1,10 +1,9 @@
 <script lang="ts">
-  import { ajustarRuta, nombreMod, recordar } from '../lib/estado.svelte';
+  import { ajustarRuta, ir, nombreMod, recordar } from '../lib/estado.svelte';
   import { danoDe, JEFES, MUNDO, NOTAS_JEFES, tipoJefe, vidaDe, type Jefe } from '../lib/fichas.svelte';
   import { fondo } from '../lib/fondos';
   import { suena } from '../lib/sonido';
-  import { BRUJULA } from '../lib/arenas';
-  import Arenas from '../componentes/Arenas.svelte';
+  import { arenaDeMinijefe, guiaDe } from '../lib/caza/caza.svelte';
   import FichaJefe from '../componentes/FichaJefe.svelte';
   import Icono from '../componentes/Icono.svelte';
   import Texto from '../componentes/Texto.svelte';
@@ -53,11 +52,6 @@
       </div>
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div class="lista" data-sitio onkeydown={flechas}>
-        {#if !q.trim() && (!mod || mod === 'cataclysm')}
-          <button class="jefe" id="boss-arenas" class:on={id === 'arenas'} aria-current={id === 'arenas' ? 'true' : undefined} onclick={() => elige('arenas')}>
-            <Icono clave={'i/' + BRUJULA} tam={32} /><span><b class="guia">Arenas de Cataclysm</b><i>Cómo llegar a las 8, paso a paso</i></span>
-          </button>
-        {/if}
         {#each lista as x, i (x.id)}
           {#if orden === 'facil' && x.mod !== lista[i - 1]?.mod}<h2>{nombreMod(x.mod)}</h2>{/if}
           <button class="jefe" id="boss-{x.id}" class:on={x.id === id} aria-current={x.id === id ? 'true' : undefined} onclick={() => elige(x.id)}>
@@ -72,19 +66,25 @@
         {#key j.id}
           <article class="panel entra">
             <header><div class="hundido"><Icono clave={'i/' + j.icono} tam={64} /></div><div><h1>{j.nombre}</h1><p>{tipoJefe(j)} de {nombreMod(j.mod)} · {j.dimension}</p></div></header>
-            <FichaJefe {j} />
+            {#if guiaDe(j.id)}
+              <button class="boton irguia" onclick={() => { suena('pagina'); ir({ p: 'caza', id: j.id }); }}><Icono clave="i/minecraft:netherite_sword" tam={24} />Cómo ir a por él, paso a paso</button>
+              <FichaJefe {j} tecnica />
+            {:else}
+              {@const arena = arenaDeMinijefe(j.id)}
+              {#if arena && guiaDe(arena)}<button class="boton irguia" onclick={() => { suena('pagina'); ir({ p: 'caza', id: arena }); }}><Icono clave="i/minecraft:netherite_sword" tam={24} />Cómo llegar a {guiaDe(arena)!.lugar}</button>{/if}
+              <FichaJefe {j} />
+            {/if}
           </article>
         {/key}
-      {:else if id === 'arenas'}<Arenas />
       {:else}
         <article class="panel"><h1>Elige un boss</h1><p>A la izquierda están todos, con su vida y el daño de su golpe normal. En los tutoriales y las misiones, sus nombres salen en rojo: pasa el ratón para ver las cifras o pulsa para abrir la ficha.</p></article>
       {/if}
-      <section class="panel notas"><h3>Vale para todos</h3><ul>{#each NOTAS_JEFES as n}<li><Texto t={n} objetos={false} /></li>{/each}</ul>
+      <details class="panel notas"><summary>Vale para todos los bosses, y los World Tier</summary><ul>{#each NOTAS_JEFES as n}<li><Texto t={n} objetos={false} /></li>{/each}</ul>
         <h3>{MUNDO.titulo}</h3>
         <div class="tabla"><table>
           <tbody>{#each MUNDO.filas[0] as t, c}<tr><th>{t}</th>{#each MUNDO.filas.slice(1) as f}{#if c}<td>{f[c]}</td>{:else}<th>{f[c]}</th>{/if}{/each}</tr>{/each}</tbody>
         </table></div>
-      </section>
+      </details>
     </div>
   </div>
 </div>
@@ -109,14 +109,15 @@
   .jefe b, .jefe i { font-weight: 400; font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .jefe i { color: #a8a8a8; }
   .v { color: #ff8a8a; }
-  .jefe .guia { color: var(--amarillo); }
   .hoja { flex: 1; min-width: 0; overflow: auto; padding: 16px 20px calc(var(--hud) + 24px); }
   .hoja > * { max-width: 920px; padding-bottom: 10px; }
   header { display: flex; gap: 16px; align-items: center; padding: 4px 0; }
   header .hundido { flex: none; }
   .hoja h1 { font-size: 24px; line-height: 32px; color: #202020; }
   header p { color: #2f3fb0; }
-  .notas { margin-top: 12px; }
+  .irguia { width: 100%; margin: 6px 0; white-space: normal; }
+  .notas { margin-top: 12px; color: #202020; }
+  .notas summary { cursor: pointer; }
   .notas h3 { color: #202020; }
   .notas ul { margin: 0; padding-left: 20px; list-style: square; }
   .notas h3:not(:first-child) { padding-top: 12px; }

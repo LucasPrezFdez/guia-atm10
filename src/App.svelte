@@ -20,6 +20,7 @@
   import Hechizos from './paginas/Hechizos.svelte';
   import Equipo from './paginas/Equipo.svelte';
   import Bosses from './paginas/Bosses.svelte';
+  import Caza from './paginas/Caza.svelte';
   import Glosario from './paginas/Glosario.svelte';
   import Estrella from './paginas/Estrella.svelte';
   import Ruta from './paginas/Ruta.svelte';
@@ -125,7 +126,8 @@
     {:else if nav.ruta.p === 'encantamientos'}<Encantamientos grupo={nav.ruta.grupo} busca={nav.ruta.busca} />
     {:else if nav.ruta.p === 'hechizos'}<Hechizos ruta={nav.ruta} />
     {:else if nav.ruta.p === 'equipo'}<Equipo ruta={nav.ruta} />
-    {:else if nav.ruta.p === 'bosses'}<Bosses id={nav.ruta.id} />
+    {:else if nav.ruta.p === 'bosses' && nav.ruta.id !== 'arenas'}<Bosses id={nav.ruta.id} />
+    {:else if nav.ruta.p === 'caza' || nav.ruta.p === 'bosses'}<Caza id={nav.ruta.id} />
     {:else if nav.ruta.p === 'glosario'}<Glosario />
     {:else if nav.ruta.p === 'jugador'}<Jugador />
     {:else}<Ajustes />{/if}
