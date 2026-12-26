@@ -168,7 +168,7 @@ export const ENCANTAMIENTOS: Encantamiento[] = [
   e('dungeons_arise:purification', 'Purification', 'armadura', 4, 3, 'Te quita el veneno y el Wither al poco de tenerlos, con una onda que daña a los de cerca.'),
   e('ars_nouveau:mana_boost', 'Mana Boost', 'armadura', 7, 3, 'Más maná máximo para Ars Nouveau.', [['Maná por pieza', v(25, 25, '', '+')]], { top: 1 }),
   e('ars_nouveau:mana_regen', 'Mana Regen', 'armadura', 7, 3, 'El maná de Ars Nouveau se recupera antes.', [['Recuperación por pieza', v(2, 2, '', '+')]], { top: 1 }),
-  e('ars_additions:spellweave', 'Spellweave', 'armadura', 27, 3, 'Es de Ars Additions: prepara una armadura normal para llevar los hilos de Ars Nouveau. ⚠️ Sin confirmar'),
+  e('ars_additions:spellweave', 'Spellweave', 'armadura', 27, 3, 'Abre un hueco para un hilo de Ars Nouveau en una armadura que no es de Ars, incluida la de Allthemodium, Vibranium y Unobtainium.', [['Nivel del hueco', (n) => String([1, 2, 3, 4, 4][n - 1] ?? 5)]]),
   e('respiration', 'Respiration', 'casco', 7, 3, 'Aguantas más bajo el agua.', [['Aire para', seg(30, 15)]], { top: 1 }),
   e('aqua_affinity', 'Aqua Affinity', 'casco', 1, 1, 'Picas bajo el agua a velocidad normal.', [], { top: 1 }),
   e('tombstone:spectral_conjurer', 'Spectral Conjurer', 'casco', 13, 10, 'Al recibir un golpe puede aparecer un lobo fantasma que te defiende.', [['Probabilidad', pct(5)], ['Se queda', seg(5)]]),

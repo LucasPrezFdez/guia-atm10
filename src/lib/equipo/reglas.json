@@ -1,0 +1,1499 @@
+{"gemas":[
+{"id":"apotheosis:core/ballast","nombre":"Ballast Gem","unica":false,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"chestplate":{"cracked":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.1,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.2,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.3,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.4,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.5,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.7,"op":"suma"}]}},"leggings":{"cracked":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.1,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.2,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.3,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.4,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.5,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.7,"op":"suma"}]}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier."},
+{"id":"apotheosis:core/brawlers","nombre":"Brawler's Gem","unica":false,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"chestplate":{"cracked":{"atr":[{"a":"minecraft:generic.max_health","n":1,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.max_health","n":2,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.max_health","n":4,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.max_health","n":6,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.max_health","n":8,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.max_health","n":12,"op":"suma"}]}},"leggings":{"cracked":{"atr":[{"a":"minecraft:generic.max_health","n":1,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.max_health","n":2,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.max_health","n":4,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.max_health","n":6,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.max_health","n":8,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.max_health","n":12,"op":"suma"}]}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier."},
+{"id":"apotheosis:core/combatant","nombre":"Gem of the Combatant","unica":true,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"chestplate":{"cracked":{"t":"Recibes un 5 % menos de daño físico.","red":{"tipo":"physical","n":0.05}},"chipped":{"t":"Recibes un 7,5 % menos de daño físico.","red":{"tipo":"physical","n":0.075}},"flawed":{"t":"Recibes un 12,5 % menos de daño físico.","red":{"tipo":"physical","n":0.125}},"normal":{"t":"Recibes un 17,5 % menos de daño físico.","red":{"tipo":"physical","n":0.175}},"flawless":{"t":"Recibes un 22,5 % menos de daño físico.","red":{"tipo":"physical","n":0.225}},"perfect":{"t":"Recibes un 27,5 % menos de daño físico.","red":{"tipo":"physical","n":0.275}}},"leggings":{"cracked":{"t":"Recibes un 5 % menos de daño físico.","red":{"tipo":"physical","n":0.05}},"chipped":{"t":"Recibes un 7,5 % menos de daño físico.","red":{"tipo":"physical","n":0.075}},"flawed":{"t":"Recibes un 12,5 % menos de daño físico.","red":{"tipo":"physical","n":0.125}},"normal":{"t":"Recibes un 17,5 % menos de daño físico.","red":{"tipo":"physical","n":0.175}},"flawless":{"t":"Recibes un 22,5 % menos de daño físico.","red":{"tipo":"physical","n":0.225}},"perfect":{"t":"Recibes un 27,5 % menos de daño físico.","red":{"tipo":"physical","n":0.275}}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier."},
+{"id":"apotheosis:core/guardian","nombre":"Guardian Gem","unica":false,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"chestplate":{"cracked":{"atr":[{"a":"minecraft:generic.armor","n":0.5,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.armor","n":1,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.armor","n":2.5,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.armor","n":4,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.armor","n":6,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.armor","n":8,"op":"suma"}]}},"leggings":{"cracked":{"atr":[{"a":"minecraft:generic.armor","n":0.5,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.armor","n":1,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.armor","n":2.5,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.armor","n":4,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.armor","n":6,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.armor","n":8,"op":"suma"}]}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier."},
+{"id":"apotheosis:core/lightning","nombre":"Lightning Gem","unica":false,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"leggings":{"cracked":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.1,"op":"total"}]},"chipped":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.225,"op":"total"}]},"flawed":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.375,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.45,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.55,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.7,"op":"total"}]}},"boots":{"cracked":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.1,"op":"total"}]},"chipped":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.225,"op":"total"}]},"flawed":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.375,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.45,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.55,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.movement_speed","n":0.7,"op":"total"}]}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier."},
+{"id":"apotheosis:core/lunar","nombre":"Lunar Gem","unica":false,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"chestplate":{"cracked":{"atr":[{"a":"minecraft:generic.gravity","n":-0.1,"op":"total"}]},"chipped":{"atr":[{"a":"minecraft:generic.gravity","n":-0.25,"op":"total"}]},"flawed":{"atr":[{"a":"minecraft:generic.gravity","n":-0.45,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.gravity","n":-0.65,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.gravity","n":-0.85,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.gravity","n":-1.04,"op":"total"}]}},"leggings":{"cracked":{"atr":[{"a":"minecraft:generic.gravity","n":-0.1,"op":"total"}]},"chipped":{"atr":[{"a":"minecraft:generic.gravity","n":-0.25,"op":"total"}]},"flawed":{"atr":[{"a":"minecraft:generic.gravity","n":-0.45,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.gravity","n":-0.65,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.gravity","n":-0.85,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.gravity","n":-1.04,"op":"total"}]}},"boots":{"cracked":{"atr":[{"a":"neoforge:swim_speed","n":0.1,"op":"base"}]},"chipped":{"atr":[{"a":"neoforge:swim_speed","n":0.2,"op":"base"}]},"flawed":{"atr":[{"a":"neoforge:swim_speed","n":0.3,"op":"base"}]},"normal":{"atr":[{"a":"neoforge:swim_speed","n":0.45,"op":"base"}]},"flawless":{"atr":[{"a":"neoforge:swim_speed","n":0.6,"op":"base"}]},"perfect":{"atr":[{"a":"neoforge:swim_speed","n":0.8,"op":"base"}]}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier.","nota":"Al 104 % la gravedad queda en negativo: con la pureza perfect flotas hacia arriba."},
+{"id":"apotheosis:core/samurai","nombre":"Gem of the Samurai","unica":true,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"leggings":{"cracked":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.1,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.025,"op":"total"}]},"chipped":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.15,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.05,"op":"total"}]},"flawed":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.175,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.075,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.225,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.1,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.275,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.125,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.35,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.15,"op":"total"}]}},"boots":{"cracked":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.1,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.025,"op":"total"}]},"chipped":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.15,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.05,"op":"total"}]},"flawed":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.175,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.075,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.225,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.1,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.275,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.125,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.35,"op":"total"},{"a":"minecraft:generic.movement_speed","n":-0.15,"op":"total"}]}},"helmet":{"cracked":{"atr":[{"a":"apothic_attributes:arrow_velocity","n":0.075,"op":"total"}]},"chipped":{"atr":[{"a":"apothic_attributes:arrow_velocity","n":0.15,"op":"total"}]},"flawed":{"atr":[{"a":"apothic_attributes:arrow_velocity","n":0.25,"op":"total"}]},"normal":{"atr":[{"a":"apothic_attributes:arrow_velocity","n":0.375,"op":"total"}]},"flawless":{"atr":[{"a":"apothic_attributes:arrow_velocity","n":0.425,"op":"total"}]},"perfect":{"atr":[{"a":"apothic_attributes:arrow_velocity","n":0.5,"op":"total"}]}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier."},
+{"id":"apotheosis:core/slipstream","nombre":"Slipstream Gem","unica":true,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"boots":{"cracked":{"atr":[{"a":"apothic_attributes:dodge_chance","n":0.025,"op":"suma"}]},"chipped":{"atr":[{"a":"apothic_attributes:dodge_chance","n":0.05,"op":"suma"}]},"flawed":{"atr":[{"a":"apothic_attributes:dodge_chance","n":0.075,"op":"suma"}]},"normal":{"atr":[{"a":"apothic_attributes:dodge_chance","n":0.1,"op":"suma"}]},"flawless":{"atr":[{"a":"apothic_attributes:dodge_chance","n":0.125,"op":"suma"}]},"perfect":{"atr":[{"a":"apothic_attributes:dodge_chance","n":0.15,"op":"suma"}]}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier."},
+{"id":"apotheosis:core/solar","nombre":"Solar Gem","unica":false,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"chestplate":{"cracked":{"atr":[{"a":"minecraft:generic.gravity","n":0.1,"op":"total"}]},"chipped":{"atr":[{"a":"minecraft:generic.gravity","n":0.25,"op":"total"}]},"flawed":{"atr":[{"a":"minecraft:generic.gravity","n":0.45,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.gravity","n":0.65,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.gravity","n":0.85,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.gravity","n":1.04,"op":"total"}]}},"leggings":{"cracked":{"atr":[{"a":"minecraft:generic.gravity","n":0.1,"op":"total"}]},"chipped":{"atr":[{"a":"minecraft:generic.gravity","n":0.25,"op":"total"}]},"flawed":{"atr":[{"a":"minecraft:generic.gravity","n":0.45,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.gravity","n":0.65,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.gravity","n":0.85,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.gravity","n":1.04,"op":"total"}]}},"boots":{"cracked":{"atr":[{"a":"minecraft:generic.step_height","n":0.25,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.step_height","n":0.5,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.step_height","n":1,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.step_height","n":1.5,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.step_height","n":2,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.step_height","n":3,"op":"suma"}]}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier."},
+{"id":"apotheosis:core/splendor","nombre":"Splendor Gem","unica":false,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"helmet":{"cracked":{"atr":[{"a":"minecraft:generic.luck","n":0.5,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.luck","n":1.25,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.luck","n":2,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.luck","n":2.25,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.luck","n":3.5,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.luck","n":5,"op":"suma"}]}},"chestplate":{"cracked":{"atr":[{"a":"minecraft:generic.luck","n":0.5,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.luck","n":1.25,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.luck","n":2,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.luck","n":2.25,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.luck","n":3.5,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.luck","n":5,"op":"suma"}]}},"leggings":{"cracked":{"atr":[{"a":"minecraft:generic.luck","n":0.5,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.luck","n":1.25,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.luck","n":2,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.luck","n":2.25,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.luck","n":3.5,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.luck","n":5,"op":"suma"}]}},"boots":{"cracked":{"atr":[{"a":"minecraft:generic.luck","n":0.5,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.luck","n":1.25,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.luck","n":2,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.luck","n":2.25,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.luck","n":3.5,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.luck","n":5,"op":"suma"}]}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier."},
+{"id":"apotheosis:core/tyrannical","nombre":"Tyrannical Gem","unica":true,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"chestplate":{"cracked":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.5,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.armor_toughness","n":1,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.armor_toughness","n":2,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.armor_toughness","n":3,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.armor_toughness","n":4,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.armor_toughness","n":6,"op":"suma"}]}},"leggings":{"cracked":{"atr":[{"a":"minecraft:generic.armor_toughness","n":0.5,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.armor_toughness","n":1,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.armor_toughness","n":2,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.armor_toughness","n":3,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.armor_toughness","n":4,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.armor_toughness","n":6,"op":"suma"}]}},"boots":{"cracked":{"atr":[{"a":"minecraft:generic.max_health","n":0.05,"op":"total"},{"a":"apothic_attributes:life_steal","n":-0.025,"op":"suma"}]},"chipped":{"atr":[{"a":"minecraft:generic.max_health","n":0.075,"op":"total"},{"a":"apothic_attributes:life_steal","n":-0.05,"op":"suma"}]},"flawed":{"atr":[{"a":"minecraft:generic.max_health","n":0.125,"op":"total"},{"a":"apothic_attributes:life_steal","n":-0.075,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.max_health","n":0.175,"op":"total"},{"a":"apothic_attributes:life_steal","n":-0.1,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.max_health","n":0.225,"op":"total"},{"a":"apothic_attributes:life_steal","n":-0.125,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.max_health","n":0.4,"op":"total"},{"a":"apothic_attributes:life_steal","n":-0.2,"op":"suma"}]}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier.","nota":"En las botas sube la vida, pero resta robo de vida; el robo de vida no baja de 0."},
+{"id":"apotheosis:core/warlord","nombre":"Gem of the Warlord","unica":false,"dimensiones":[],"tiers":["haven","frontier","ascent","summit","pinnacle"],"por":{"chestplate":{"cracked":{"atr":[{"a":"minecraft:generic.max_health","n":0.05,"op":"base"}]},"chipped":{"atr":[{"a":"minecraft:generic.max_health","n":0.1,"op":"base"}]},"flawed":{"atr":[{"a":"minecraft:generic.max_health","n":0.15,"op":"base"}]},"normal":{"atr":[{"a":"minecraft:generic.max_health","n":0.2,"op":"base"}]},"flawless":{"atr":[{"a":"minecraft:generic.max_health","n":0.25,"op":"base"}]},"perfect":{"atr":[{"a":"minecraft:generic.max_health","n":0.35,"op":"base"}]}},"helmet":{"cracked":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.05,"op":"total"}]},"chipped":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.1,"op":"total"}]},"flawed":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.125,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.15,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.175,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.225,"op":"total"}]}}},"como":"Se engarza en un hueco (socket). Sale en cualquier dimensión y World Tier."},
+{"id":"apotheosis:overworld/earth","nombre":"Gem of the Earth","unica":true,"dimensiones":["minecraft:overworld"],"tiers":["frontier","ascent","summit","pinnacle"],"por":{"chestplate":{"flawed":{"t":"+1 a Protection, solo si la pieza ya lo lleva.","ench":{"minecraft:protection":1},"exige":true},"normal":{"t":"+2 a Protection, solo si la pieza ya lo lleva.","ench":{"minecraft:protection":2},"exige":true},"flawless":{"t":"+3 a Protection, solo si la pieza ya lo lleva.","ench":{"minecraft:protection":3},"exige":true},"perfect":{"t":"+4 a Protection, solo si la pieza ya lo lleva.","ench":{"minecraft:protection":4},"exige":true}},"leggings":{"flawed":{"t":"+1 a Protection, solo si la pieza ya lo lleva.","ench":{"minecraft:protection":1},"exige":true},"normal":{"t":"+2 a Protection, solo si la pieza ya lo lleva.","ench":{"minecraft:protection":2},"exige":true},"flawless":{"t":"+3 a Protection, solo si la pieza ya lo lleva.","ench":{"minecraft:protection":3},"exige":true},"perfect":{"t":"+4 a Protection, solo si la pieza ya lo lleva.","ench":{"minecraft:protection":4},"exige":true}}},"como":"Se engarza en un hueco (socket). Sale en el Overworld, desde Frontier."},
+{"id":"apotheosis:overworld/royalty","nombre":"Gem of the Royal Family","unica":true,"dimensiones":["minecraft:overworld"],"tiers":["frontier","ascent","summit","pinnacle"],"por":{"helmet":{"flawed":{"atr":[{"a":"minecraft:generic.max_health","n":0.05,"op":"total"},{"a":"minecraft:generic.knockback_resistance","n":0.05,"op":"total"},{"a":"minecraft:generic.movement_speed","n":0.05,"op":"total"},{"a":"minecraft:generic.attack_damage","n":0.05,"op":"total"},{"a":"minecraft:generic.attack_knockback","n":0.05,"op":"total"},{"a":"minecraft:generic.attack_speed","n":0.05,"op":"total"},{"a":"minecraft:generic.armor","n":0.05,"op":"total"},{"a":"minecraft:generic.armor_toughness","n":0.05,"op":"total"},{"a":"minecraft:generic.luck","n":0.05,"op":"total"},{"a":"minecraft:generic.step_height","n":0.05,"op":"total"},{"a":"minecraft:player.block_interaction_range","n":0.05,"op":"total"},{"a":"minecraft:player.entity_interaction_range","n":0.05,"op":"total"},{"a":"apothic_attributes:armor_pierce","n":0.05,"op":"total"},{"a":"apothic_attributes:armor_shred","n":0.05,"op":"total"},{"a":"apothic_attributes:arrow_damage","n":0.05,"op":"total"},{"a":"apothic_attributes:arrow_velocity","n":0.05,"op":"total"},{"a":"apothic_attributes:cold_damage","n":0.05,"op":"total"},{"a":"apothic_attributes:crit_chance","n":0.05,"op":"total"},{"a":"apothic_attributes:crit_damage","n":0.05,"op":"total"},{"a":"apothic_attributes:current_hp_damage","n":0.05,"op":"total"},{"a":"apothic_attributes:dodge_chance","n":0.05,"op":"total"},{"a":"apothic_attributes:experience_gained","n":0.05,"op":"total"},{"a":"apothic_attributes:fire_damage","n":0.05,"op":"total"},{"a":"apothic_attributes:ghost_health","n":0.05,"op":"total"},{"a":"apothic_attributes:healing_received","n":0.05,"op":"total"},{"a":"apothic_attributes:life_steal","n":0.05,"op":"total"},{"a":"apothic_attributes:mining_speed","n":0.05,"op":"total"},{"a":"apothic_attributes:overheal","n":0.05,"op":"total"},{"a":"apothic_attributes:prot_pierce","n":0.05,"op":"total"},{"a":"apothic_attributes:prot_shred","n":0.05,"op":"total"},{"a":"neoforge:swim_speed","n":0.05,"op":"total"}],"t":"Multiplica casi todos tus atributos por 1,05."},"normal":{"atr":[{"a":"minecraft:generic.max_health","n":0.075,"op":"total"},{"a":"minecraft:generic.knockback_resistance","n":0.075,"op":"total"},{"a":"minecraft:generic.movement_speed","n":0.075,"op":"total"},{"a":"minecraft:generic.attack_damage","n":0.075,"op":"total"},{"a":"minecraft:generic.attack_knockback","n":0.075,"op":"total"},{"a":"minecraft:generic.attack_speed","n":0.075,"op":"total"},{"a":"minecraft:generic.armor","n":0.075,"op":"total"},{"a":"minecraft:generic.armor_toughness","n":0.075,"op":"total"},{"a":"minecraft:generic.luck","n":0.075,"op":"total"},{"a":"minecraft:generic.step_height","n":0.075,"op":"total"},{"a":"minecraft:player.block_interaction_range","n":0.075,"op":"total"},{"a":"minecraft:player.entity_interaction_range","n":0.075,"op":"total"},{"a":"apothic_attributes:armor_pierce","n":0.075,"op":"total"},{"a":"apothic_attributes:armor_shred","n":0.075,"op":"total"},{"a":"apothic_attributes:arrow_damage","n":0.075,"op":"total"},{"a":"apothic_attributes:arrow_velocity","n":0.075,"op":"total"},{"a":"apothic_attributes:cold_damage","n":0.075,"op":"total"},{"a":"apothic_attributes:crit_chance","n":0.075,"op":"total"},{"a":"apothic_attributes:crit_damage","n":0.075,"op":"total"},{"a":"apothic_attributes:current_hp_damage","n":0.075,"op":"total"},{"a":"apothic_attributes:dodge_chance","n":0.075,"op":"total"},{"a":"apothic_attributes:experience_gained","n":0.075,"op":"total"},{"a":"apothic_attributes:fire_damage","n":0.075,"op":"total"},{"a":"apothic_attributes:ghost_health","n":0.075,"op":"total"},{"a":"apothic_attributes:healing_received","n":0.075,"op":"total"},{"a":"apothic_attributes:life_steal","n":0.075,"op":"total"},{"a":"apothic_attributes:mining_speed","n":0.075,"op":"total"},{"a":"apothic_attributes:overheal","n":0.075,"op":"total"},{"a":"apothic_attributes:prot_pierce","n":0.075,"op":"total"},{"a":"apothic_attributes:prot_shred","n":0.075,"op":"total"},{"a":"neoforge:swim_speed","n":0.075,"op":"total"}],"t":"Multiplica casi todos tus atributos por 1,075."},"flawless":{"atr":[{"a":"minecraft:generic.max_health","n":0.1,"op":"total"},{"a":"minecraft:generic.knockback_resistance","n":0.1,"op":"total"},{"a":"minecraft:generic.movement_speed","n":0.1,"op":"total"},{"a":"minecraft:generic.attack_damage","n":0.1,"op":"total"},{"a":"minecraft:generic.attack_knockback","n":0.1,"op":"total"},{"a":"minecraft:generic.attack_speed","n":0.1,"op":"total"},{"a":"minecraft:generic.armor","n":0.1,"op":"total"},{"a":"minecraft:generic.armor_toughness","n":0.1,"op":"total"},{"a":"minecraft:generic.luck","n":0.1,"op":"total"},{"a":"minecraft:generic.step_height","n":0.1,"op":"total"},{"a":"minecraft:player.block_interaction_range","n":0.1,"op":"total"},{"a":"minecraft:player.entity_interaction_range","n":0.1,"op":"total"},{"a":"apothic_attributes:armor_pierce","n":0.1,"op":"total"},{"a":"apothic_attributes:armor_shred","n":0.1,"op":"total"},{"a":"apothic_attributes:arrow_damage","n":0.1,"op":"total"},{"a":"apothic_attributes:arrow_velocity","n":0.1,"op":"total"},{"a":"apothic_attributes:cold_damage","n":0.1,"op":"total"},{"a":"apothic_attributes:crit_chance","n":0.1,"op":"total"},{"a":"apothic_attributes:crit_damage","n":0.1,"op":"total"},{"a":"apothic_attributes:current_hp_damage","n":0.1,"op":"total"},{"a":"apothic_attributes:dodge_chance","n":0.1,"op":"total"},{"a":"apothic_attributes:experience_gained","n":0.1,"op":"total"},{"a":"apothic_attributes:fire_damage","n":0.1,"op":"total"},{"a":"apothic_attributes:ghost_health","n":0.1,"op":"total"},{"a":"apothic_attributes:healing_received","n":0.1,"op":"total"},{"a":"apothic_attributes:life_steal","n":0.1,"op":"total"},{"a":"apothic_attributes:mining_speed","n":0.1,"op":"total"},{"a":"apothic_attributes:overheal","n":0.1,"op":"total"},{"a":"apothic_attributes:prot_pierce","n":0.1,"op":"total"},{"a":"apothic_attributes:prot_shred","n":0.1,"op":"total"},{"a":"neoforge:swim_speed","n":0.1,"op":"total"}],"t":"Multiplica casi todos tus atributos por 1,1."},"perfect":{"atr":[{"a":"minecraft:generic.max_health","n":0.15,"op":"total"},{"a":"minecraft:generic.knockback_resistance","n":0.15,"op":"total"},{"a":"minecraft:generic.movement_speed","n":0.15,"op":"total"},{"a":"minecraft:generic.attack_damage","n":0.15,"op":"total"},{"a":"minecraft:generic.attack_knockback","n":0.15,"op":"total"},{"a":"minecraft:generic.attack_speed","n":0.15,"op":"total"},{"a":"minecraft:generic.armor","n":0.15,"op":"total"},{"a":"minecraft:generic.armor_toughness","n":0.15,"op":"total"},{"a":"minecraft:generic.luck","n":0.15,"op":"total"},{"a":"minecraft:generic.step_height","n":0.15,"op":"total"},{"a":"minecraft:player.block_interaction_range","n":0.15,"op":"total"},{"a":"minecraft:player.entity_interaction_range","n":0.15,"op":"total"},{"a":"apothic_attributes:armor_pierce","n":0.15,"op":"total"},{"a":"apothic_attributes:armor_shred","n":0.15,"op":"total"},{"a":"apothic_attributes:arrow_damage","n":0.15,"op":"total"},{"a":"apothic_attributes:arrow_velocity","n":0.15,"op":"total"},{"a":"apothic_attributes:cold_damage","n":0.15,"op":"total"},{"a":"apothic_attributes:crit_chance","n":0.15,"op":"total"},{"a":"apothic_attributes:crit_damage","n":0.15,"op":"total"},{"a":"apothic_attributes:current_hp_damage","n":0.15,"op":"total"},{"a":"apothic_attributes:dodge_chance","n":0.15,"op":"total"},{"a":"apothic_attributes:experience_gained","n":0.15,"op":"total"},{"a":"apothic_attributes:fire_damage","n":0.15,"op":"total"},{"a":"apothic_attributes:ghost_health","n":0.15,"op":"total"},{"a":"apothic_attributes:healing_received","n":0.15,"op":"total"},{"a":"apothic_attributes:life_steal","n":0.15,"op":"total"},{"a":"apothic_attributes:mining_speed","n":0.15,"op":"total"},{"a":"apothic_attributes:overheal","n":0.15,"op":"total"},{"a":"apothic_attributes:prot_pierce","n":0.15,"op":"total"},{"a":"apothic_attributes:prot_shred","n":0.15,"op":"total"},{"a":"neoforge:swim_speed","n":0.15,"op":"total"}],"t":"Multiplica casi todos tus atributos por 1,15."}}},"como":"Se engarza en un hueco (socket). Sale en el Overworld, desde Frontier."},
+{"id":"apotheosis:overworld/verdant_ruin","nombre":"Gem of the Verdant Ruin","unica":true,"dimensiones":["minecraft:overworld"],"tiers":["frontier","ascent","summit","pinnacle"],"por":{"chestplate":{"flawed":{"t":"Recibes un 12,5 % menos de daño mágico.","red":{"tipo":"magic","n":0.125}},"normal":{"t":"Recibes un 15 % menos de daño mágico.","red":{"tipo":"magic","n":0.15}},"flawless":{"t":"Recibes un 17,5 % menos de daño mágico.","red":{"tipo":"magic","n":0.175}},"perfect":{"t":"Recibes un 20 % menos de daño mágico.","red":{"tipo":"magic","n":0.2}}},"boots":{"flawed":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.05,"op":"total"},{"a":"minecraft:generic.attack_knockback","n":-0.075,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.1,"op":"total"},{"a":"minecraft:generic.attack_knockback","n":-0.1,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.15,"op":"total"},{"a":"minecraft:generic.attack_knockback","n":-0.125,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.knockback_resistance","n":0.2,"op":"total"},{"a":"minecraft:generic.attack_knockback","n":-0.15,"op":"total"}]}}},"como":"Se engarza en un hueco (socket). Sale en el Overworld, desde Frontier."},
+{"id":"apotheosis:the_nether/blood_lord","nombre":"Gem of the Ravenous Blood Lord","unica":true,"dimensiones":["minecraft:the_nether"],"tiers":["ascent","summit","pinnacle"],"por":{"helmet":{"flawed":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.25,"op":"total"},{"a":"minecraft:generic.max_health","n":-0.3,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.35,"op":"total"},{"a":"minecraft:generic.max_health","n":-0.4,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.45,"op":"total"},{"a":"minecraft:generic.max_health","n":-0.5,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.6,"op":"total"},{"a":"minecraft:generic.max_health","n":-0.65,"op":"total"}]}},"chestplate":{"flawed":{"atr":[{"a":"apothic_attributes:healing_received","n":0.2,"op":"base"}]},"normal":{"atr":[{"a":"apothic_attributes:healing_received","n":0.3,"op":"base"}]},"flawless":{"atr":[{"a":"apothic_attributes:healing_received","n":0.4,"op":"base"}]},"perfect":{"atr":[{"a":"apothic_attributes:healing_received","n":0.5,"op":"base"}]}}},"como":"Se engarza en un hueco (socket). Sale en el Nether, desde Ascent."},
+{"id":"apotheosis:the_nether/inferno","nombre":"Gem of the Incandescent Inferno","unica":true,"dimensiones":["minecraft:the_nether"],"tiers":["ascent","summit","pinnacle"],"por":{"chestplate":{"flawed":{"t":"+1 a Berserker's Fury, aunque la pieza no lo lleve.","ench":{"apothic_enchanting:berserkers_fury":1},"exige":false},"normal":{"t":"+1 a Berserker's Fury, aunque la pieza no lo lleve.","ench":{"apothic_enchanting:berserkers_fury":1},"exige":false},"flawless":{"t":"+2 a Berserker's Fury, aunque la pieza no lo lleve.","ench":{"apothic_enchanting:berserkers_fury":2},"exige":false},"perfect":{"t":"+2 a Berserker's Fury, aunque la pieza no lo lleve.","ench":{"apothic_enchanting:berserkers_fury":2},"exige":false}},"helmet":{"flawed":{"atr":[{"a":"apothic_attributes:fire_damage","n":0.5,"op":"total"}]},"normal":{"atr":[{"a":"apothic_attributes:fire_damage","n":0.625,"op":"total"}]},"flawless":{"atr":[{"a":"apothic_attributes:fire_damage","n":0.75,"op":"total"}]},"perfect":{"atr":[{"a":"apothic_attributes:fire_damage","n":0.9,"op":"total"}]}}},"como":"Se engarza en un hueco (socket). Sale en el Nether, desde Ascent.","nota":"En el casco multiplica el daño de fuego: sin otra fuente de daño de fuego no hace nada."},
+{"id":"apotheosis:the_nether/molten_breach","nombre":"Gem of the Molten Breach","unica":true,"dimensiones":["minecraft:the_nether"],"tiers":["ascent","summit","pinnacle"],"por":{"chestplate":{"flawed":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.05,"op":"base"},{"a":"apothic_attributes:healing_received","n":-0.05,"op":"total"}]},"normal":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.1,"op":"base"},{"a":"apothic_attributes:healing_received","n":-0.15,"op":"total"}]},"flawless":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.125,"op":"base"},{"a":"apothic_attributes:healing_received","n":-0.25,"op":"total"}]},"perfect":{"atr":[{"a":"minecraft:generic.attack_damage","n":0.175,"op":"base"},{"a":"apothic_attributes:healing_received","n":-0.35,"op":"total"}]}},"leggings":{"flawed":{"atr":[{"a":"minecraft:generic.scale","n":0.075,"op":"suma"}]},"normal":{"atr":[{"a":"minecraft:generic.scale","n":0.125,"op":"suma"}]},"flawless":{"atr":[{"a":"minecraft:generic.scale","n":0.15,"op":"suma"}]},"perfect":{"atr":[{"a":"minecraft:generic.scale","n":0.25,"op":"suma"}]}}},"como":"Se engarza en un hueco (socket). Sale en el Nether, desde Ascent."},
+{"id":"apotheosis:the_end/endersurge","nombre":"Endersurge Gem","unica":true,"dimensiones":["minecraft:the_end"],"tiers":["summit","pinnacle"],"por":{"helmet":{"flawless":{"t":"+1 a todos los encantamientos que ya tenga la pieza.","ench":{"todos":1},"exige":true},"perfect":{"t":"+2 a todos los encantamientos que ya tenga la pieza.","ench":{"todos":2},"exige":true}},"chestplate":{"flawless":{"t":"+1 a todos los encantamientos que ya tenga la pieza.","ench":{"todos":1},"exige":true},"perfect":{"t":"+2 a todos los encantamientos que ya tenga la pieza.","ench":{"todos":2},"exige":true}},"leggings":{"flawless":{"t":"+1 a todos los encantamientos que ya tenga la pieza.","ench":{"todos":1},"exige":true},"perfect":{"t":"+2 a todos los encantamientos que ya tenga la pieza.","ench":{"todos":2},"exige":true}},"boots":{"flawless":{"t":"+1 a todos los encantamientos que ya tenga la pieza.","ench":{"todos":1},"exige":true},"perfect":{"t":"+2 a todos los encantamientos que ya tenga la pieza.","ench":{"todos":2},"exige":true}}},"como":"Se engarza en un hueco (socket). Sale en el End, desde Summit."},
+{"id":"apotheosis:the_end/mageslayer","nombre":"Gem of the Mageslayer","unica":true,"dimensiones":["minecraft:the_end"],"tiers":["summit","pinnacle"],"por":{"helmet":{"normal":{"t":"Anula un 15 % del daño mágico y te cura esa misma cantidad.","red":{"tipo":"magic","n":0.15}},"flawless":{"t":"Anula un 22,5 % del daño mágico y te cura esa misma cantidad.","red":{"tipo":"magic","n":0.225}},"perfect":{"t":"Anula un 35 % del daño mágico y te cura esa misma cantidad.","red":{"tipo":"magic","n":0.35}}}},"como":"Se engarza en un hueco (socket). Sale en el End, desde Summit."},
+{"id":"apotheosis:twilight/forest","nombre":"Gem of the Twilight Forest","unica":true,"dimensiones":["twilightforest:twilight_forest"],"tiers":["summit","pinnacle"],"por":{"chestplate":{"flawed":{"atr":[{"a":"apothic_attributes:armor_shred","n":0.35,"op":"base"},{"a":"apothic_attributes:armor_pierce","n":-0.15,"op":"base"},{"a":"apothic_attributes:prot_pierce","n":-0.05,"op":"base"}]},"normal":{"atr":[{"a":"apothic_attributes:armor_shred","n":0.5,"op":"base"},{"a":"apothic_attributes:armor_pierce","n":-0.225,"op":"base"},{"a":"apothic_attributes:prot_pierce","n":-0.125,"op":"base"}]},"flawless":{"atr":[{"a":"apothic_attributes:armor_shred","n":0.75,"op":"base"},{"a":"apothic_attributes:armor_pierce","n":-0.325,"op":"base"},{"a":"apothic_attributes:prot_pierce","n":-0.225,"op":"base"}]},"perfect":{"atr":[{"a":"apothic_attributes:armor_shred","n":1,"op":"base"},{"a":"apothic_attributes:armor_pierce","n":-0.4,"op":"base"},{"a":"apothic_attributes:prot_pierce","n":-0.2,"op":"base"}]}}},"como":"Se engarza en un hueco (socket). Sale en el Twilight Forest, desde Summit.","nota":"Multiplica la rotura y la penetración que ya tengas: sin otra fuente no hace nada."},
+{"id":"apotheosis:twilight/queen","nombre":"Gem of the Frozen Queen","unica":true,"dimensiones":["twilightforest:twilight_forest"],"tiers":["summit","pinnacle"],"por":{"chestplate":{"flawed":{"t":"Al recibir un golpe, 5 % de ganar 5 escudos del Twilight Forest. Espera de 300 s."},"normal":{"t":"Al recibir un golpe, 10 % de ganar 5 escudos del Twilight Forest. Espera de 270 s."},"flawless":{"t":"Al recibir un golpe, 12,5 % de ganar 5 escudos del Twilight Forest. Espera de 255 s."},"perfect":{"t":"Al recibir un golpe, 15 % de ganar 5 escudos del Twilight Forest. Espera de 240 s."}},"helmet":{"flawed":{"atr":[{"a":"apothic_attributes:cold_damage","n":0.5,"op":"total"}]},"normal":{"atr":[{"a":"apothic_attributes:cold_damage","n":0.625,"op":"total"}]},"flawless":{"atr":[{"a":"apothic_attributes:cold_damage","n":0.75,"op":"total"}]},"perfect":{"atr":[{"a":"apothic_attributes:cold_damage","n":0.9,"op":"total"}]}}},"como":"Se engarza en un hueco (socket). Sale en el Twilight Forest, desde Summit.","nota":"En el casco multiplica el daño de frío: sin otra fuente de daño de frío no hace nada."}
+]
+,"encantamientos":[
+{"id":"minecraft:protection","atrPorNivel":[],"proteccion":{"tipo":"todo","porNivel":1}},
+{"id":"minecraft:fire_protection","atrPorNivel":[[{"a":"minecraft:generic.burning_time","n":-0.15,"op":"base"}],[{"a":"minecraft:generic.burning_time","n":-0.3,"op":"base"}],[{"a":"minecraft:generic.burning_time","n":-0.45,"op":"base"}],[{"a":"minecraft:generic.burning_time","n":-0.6,"op":"base"}],[{"a":"minecraft:generic.burning_time","n":-0.75,"op":"base"}],[{"a":"minecraft:generic.burning_time","n":-0.9,"op":"base"}],[{"a":"minecraft:generic.burning_time","n":-1.05,"op":"base"}],[{"a":"minecraft:generic.burning_time","n":-1.2,"op":"base"}],[{"a":"minecraft:generic.burning_time","n":-1.35,"op":"base"}]],"proteccion":{"tipo":"fuego","porNivel":2}},
+{"id":"minecraft:blast_protection","atrPorNivel":[[{"a":"minecraft:generic.explosion_knockback_resistance","n":0.15,"op":"suma"}],[{"a":"minecraft:generic.explosion_knockback_resistance","n":0.3,"op":"suma"}],[{"a":"minecraft:generic.explosion_knockback_resistance","n":0.45,"op":"suma"}],[{"a":"minecraft:generic.explosion_knockback_resistance","n":0.6,"op":"suma"}],[{"a":"minecraft:generic.explosion_knockback_resistance","n":0.75,"op":"suma"}],[{"a":"minecraft:generic.explosion_knockback_resistance","n":0.9,"op":"suma"}],[{"a":"minecraft:generic.explosion_knockback_resistance","n":1.05,"op":"suma"}],[{"a":"minecraft:generic.explosion_knockback_resistance","n":1.2,"op":"suma"}],[{"a":"minecraft:generic.explosion_knockback_resistance","n":1.35,"op":"suma"}]],"proteccion":{"tipo":"explosion","porNivel":2}},
+{"id":"minecraft:projectile_protection","atrPorNivel":[],"proteccion":{"tipo":"proyectiles","porNivel":2}},
+{"id":"minecraft:feather_falling","atrPorNivel":[],"proteccion":{"tipo":"caida","porNivel":3}},
+{"id":"minecraft:aqua_affinity","atrPorNivel":[[{"a":"minecraft:player.submerged_mining_speed","n":4,"op":"total"}]]},
+{"id":"minecraft:respiration","atrPorNivel":[[{"a":"minecraft:generic.oxygen_bonus","n":1,"op":"suma"}],[{"a":"minecraft:generic.oxygen_bonus","n":2,"op":"suma"}],[{"a":"minecraft:generic.oxygen_bonus","n":3,"op":"suma"}],[{"a":"minecraft:generic.oxygen_bonus","n":4,"op":"suma"}],[{"a":"minecraft:generic.oxygen_bonus","n":5,"op":"suma"}],[{"a":"minecraft:generic.oxygen_bonus","n":6,"op":"suma"}],[{"a":"minecraft:generic.oxygen_bonus","n":7,"op":"suma"}]]},
+{"id":"minecraft:depth_strider","atrPorNivel":[[{"a":"minecraft:generic.water_movement_efficiency","n":0.3333,"op":"suma"}],[{"a":"minecraft:generic.water_movement_efficiency","n":0.6667,"op":"suma"}],[{"a":"minecraft:generic.water_movement_efficiency","n":1,"op":"suma"}],[{"a":"minecraft:generic.water_movement_efficiency","n":1.3333,"op":"suma"}],[{"a":"minecraft:generic.water_movement_efficiency","n":1.6667,"op":"suma"}],[{"a":"minecraft:generic.water_movement_efficiency","n":2,"op":"suma"}],[{"a":"minecraft:generic.water_movement_efficiency","n":2.3333,"op":"suma"}]]},
+{"id":"minecraft:swift_sneak","atrPorNivel":[[{"a":"minecraft:player.sneaking_speed","n":0.15,"op":"suma"}],[{"a":"minecraft:player.sneaking_speed","n":0.3,"op":"suma"}],[{"a":"minecraft:player.sneaking_speed","n":0.45,"op":"suma"}],[{"a":"minecraft:player.sneaking_speed","n":0.6,"op":"suma"}],[{"a":"minecraft:player.sneaking_speed","n":0.75,"op":"suma"}]]},
+{"id":"minecraft:soul_speed","atrPorNivel":[]},
+{"id":"ars_nouveau:mana_boost","atrPorNivel":[[{"a":"ars_nouveau:ars_nouveau.perk.max_mana","n":25,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.max_mana","n":50,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.max_mana","n":75,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.max_mana","n":100,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.max_mana","n":125,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.max_mana","n":150,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.max_mana","n":175,"op":"suma"}]]},
+{"id":"ars_nouveau:mana_regen","atrPorNivel":[[{"a":"ars_nouveau:ars_nouveau.perk.mana_regen","n":2,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.mana_regen","n":4,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.mana_regen","n":6,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.mana_regen","n":8,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.mana_regen","n":10,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.mana_regen","n":12,"op":"suma"}],[{"a":"ars_nouveau:ars_nouveau.perk.mana_regen","n":14,"op":"suma"}]]}
+]
+,"afijos":[
+{"id":"apotheosis:armor/attribute/adamantine","nombre":"Adamantine","piezas":["chestplate","leggings"],"tipo":"stat","por":{"rare":{"atr":[{"a":"minecraft:generic.armor","min":0.15,"max":0.3,"op":"base"}]},"epic":{"atr":[{"a":"minecraft:generic.armor","min":0.15,"max":0.3,"op":"base"}]},"mythic":{"atr":[{"a":"minecraft:generic.armor","min":0.25,"max":0.4,"op":"base"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/aquatic","nombre":"Aquatic","piezas":["boots"],"tipo":"stat","por":{"common":{"atr":[{"a":"neoforge:swim_speed","min":0.2,"max":0.3,"op":"total"}]},"uncommon":{"atr":[{"a":"neoforge:swim_speed","min":0.2,"max":0.3,"op":"total"}]},"rare":{"atr":[{"a":"neoforge:swim_speed","min":0.3,"max":0.5,"op":"total"}]},"epic":{"atr":[{"a":"neoforge:swim_speed","min":0.3,"max":0.5,"op":"total"}]},"mythic":{"atr":[{"a":"neoforge:swim_speed","min":0.4,"max":0.7,"op":"total"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/blessed","nombre":"Blessed","piezas":["helmet","chestplate","leggings","boots"],"tipo":"stat","por":{"common":{"atr":[{"a":"minecraft:generic.max_health","min":2,"max":4,"paso":0.25,"op":"suma"}]},"uncommon":{"atr":[{"a":"minecraft:generic.max_health","min":2,"max":5,"paso":0.25,"op":"suma"}]},"rare":{"atr":[{"a":"minecraft:generic.max_health","min":3,"max":6,"paso":0.25,"op":"suma"}]},"epic":{"atr":[{"a":"minecraft:generic.max_health","min":3,"max":8,"paso":0.25,"op":"suma"}]},"mythic":{"atr":[{"a":"minecraft:generic.max_health","min":5,"max":8,"paso":0.25,"op":"suma"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/elastic","nombre":"Elastic","piezas":["boots"],"tipo":"stat","por":{"common":{"atr":[{"a":"minecraft:generic.step_height","min":0.5,"max":0.5,"op":"suma"}]},"uncommon":{"atr":[{"a":"minecraft:generic.step_height","min":0.5,"max":0.5,"op":"suma"}]},"rare":{"atr":[{"a":"minecraft:generic.step_height","min":0.5,"max":1.5,"paso":0.25,"op":"suma"}]},"epic":{"atr":[{"a":"minecraft:generic.step_height","min":0.5,"max":1.5,"paso":0.25,"op":"suma"}]},"mythic":{"atr":[{"a":"minecraft:generic.step_height","min":1,"max":2,"paso":0.25,"op":"suma"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/fireproof","nombre":"Fireproof","piezas":["helmet"],"tipo":"stat","por":{"uncommon":{"atr":[{"a":"minecraft:generic.burning_time","min":-0.15,"max":-0.35,"paso":-0.05,"op":"base"}]},"rare":{"atr":[{"a":"minecraft:generic.burning_time","min":-0.2,"max":-0.4,"paso":-0.05,"op":"base"}]},"epic":{"atr":[{"a":"minecraft:generic.burning_time","min":-0.35,"max":-0.75,"paso":-0.05,"op":"base"}]},"mythic":{"atr":[{"a":"minecraft:generic.burning_time","min":-0.6,"max":-1,"paso":-0.05,"op":"base"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/fortunate","nombre":"Fortunate","piezas":["helmet","chestplate","leggings","boots"],"tipo":"stat","por":{"common":{"atr":[{"a":"minecraft:generic.luck","min":0.5,"max":1.5,"paso":0.25,"op":"suma"}]},"uncommon":{"atr":[{"a":"minecraft:generic.luck","min":0.5,"max":1.5,"paso":0.25,"op":"suma"}]},"rare":{"atr":[{"a":"minecraft:generic.luck","min":1.5,"max":3,"paso":0.25,"op":"suma"}]},"epic":{"atr":[{"a":"minecraft:generic.luck","min":1.5,"max":3.5,"paso":0.25,"op":"suma"}]},"mythic":{"atr":[{"a":"minecraft:generic.luck","min":3,"max":5,"paso":0.25,"op":"suma"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/gravitational","nombre":"Gravitational","piezas":["chestplate"],"tipo":"stat","por":{"common":{"atr":[{"a":"minecraft:generic.gravity","min":-0.1,"max":-0.2,"paso":-0.01,"op":"total"}]},"uncommon":{"atr":[{"a":"minecraft:generic.gravity","min":-0.1,"max":-0.25,"paso":-0.01,"op":"total"}]},"rare":{"atr":[{"a":"minecraft:generic.gravity","min":-0.15,"max":-0.3,"paso":-0.01,"op":"total"}]},"epic":{"atr":[{"a":"minecraft:generic.gravity","min":-0.15,"max":-0.35,"paso":-0.01,"op":"total"}]},"mythic":{"atr":[{"a":"minecraft:generic.gravity","min":-0.2,"max":-0.5,"paso":-0.01,"op":"total"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/ironforged","nombre":"Ironforged","piezas":["helmet","chestplate","leggings","boots"],"tipo":"stat","por":{"common":{"atr":[{"a":"minecraft:generic.armor","min":1,"max":1.5,"paso":0.25,"op":"suma"}]},"uncommon":{"atr":[{"a":"minecraft:generic.armor","min":1,"max":1.5,"paso":0.25,"op":"suma"}]},"rare":{"atr":[{"a":"minecraft:generic.armor","min":1.5,"max":3,"paso":0.25,"op":"suma"}]},"epic":{"atr":[{"a":"minecraft:generic.armor","min":2,"max":5,"paso":0.25,"op":"suma"}]},"mythic":{"atr":[{"a":"minecraft:generic.armor","min":4,"max":8,"paso":0.25,"op":"suma"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/oxygenated","nombre":"Oxygenated","piezas":["helmet"],"tipo":"stat","por":{"uncommon":{"atr":[{"a":"minecraft:generic.oxygen_bonus","min":0.2,"max":0.3,"op":"suma"}]},"rare":{"atr":[{"a":"minecraft:generic.oxygen_bonus","min":0.35,"max":0.5,"op":"suma"}]},"epic":{"atr":[{"a":"minecraft:generic.oxygen_bonus","min":0.55,"max":0.7,"op":"suma"}]},"mythic":{"atr":[{"a":"minecraft:generic.oxygen_bonus","min":0.85,"max":1.25,"op":"suma"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/spiritual","nombre":"Spiritual","piezas":["chestplate","leggings"],"tipo":"stat","por":{"rare":{"atr":[{"a":"apothic_attributes:healing_received","min":0.1,"max":0.25,"op":"base"}]},"epic":{"atr":[{"a":"apothic_attributes:healing_received","min":0.15,"max":0.3,"op":"base"}]},"mythic":{"atr":[{"a":"apothic_attributes:healing_received","min":0.2,"max":0.4,"op":"base"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/stalwart","nombre":"Stalwart","piezas":["helmet","chestplate","leggings","boots"],"tipo":"stat","por":{"uncommon":{"atr":[{"a":"minecraft:generic.knockback_resistance","min":0.05,"max":0.1,"op":"suma"}]},"rare":{"atr":[{"a":"minecraft:generic.knockback_resistance","min":0.05,"max":0.1,"op":"suma"}]},"epic":{"atr":[{"a":"minecraft:generic.knockback_resistance","min":0.15,"max":0.2,"op":"suma"}]},"mythic":{"atr":[{"a":"minecraft:generic.knockback_resistance","min":0.25,"max":0.35,"op":"suma"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/steel_touched","nombre":"Steel Touched","piezas":["helmet","chestplate","leggings","boots"],"tipo":"stat","por":{"rare":{"atr":[{"a":"minecraft:generic.armor_toughness","min":1,"max":1,"op":"suma"}]},"epic":{"atr":[{"a":"minecraft:generic.armor_toughness","min":1.5,"max":3,"paso":0.25,"op":"suma"}]},"mythic":{"atr":[{"a":"minecraft:generic.armor_toughness","min":2,"max":6,"paso":0.25,"op":"suma"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/timekeeping","nombre":"Timekeeping","piezas":["helmet","chestplate"],"tipo":"stat","por":{"rare":{"atr":[{"a":"apothic_attributes:cooldown_reduction","min":0.01,"max":0.05,"paso":0.005,"op":"suma"}]},"epic":{"atr":[{"a":"apothic_attributes:cooldown_reduction","min":0.05,"max":0.075,"paso":0.005,"op":"suma"}]},"mythic":{"atr":[{"a":"apothic_attributes:cooldown_reduction","min":0.05,"max":0.1,"paso":0.005,"op":"suma"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/unbound","nombre":"Unbound","piezas":["chestplate"],"tipo":"stat","por":{"mythic":{"atr":[{"a":"neoforge:creative_flight","min":1,"max":1,"op":"suma"}]}},"choca":["apotheosis:armor/attribute/winged"],"tiers":["pinnacle"]},
+{"id":"apotheosis:armor/attribute/windswept","nombre":"Windswept","piezas":["leggings","boots"],"tipo":"stat","por":{"common":{"atr":[{"a":"minecraft:generic.movement_speed","min":0.1,"max":0.2,"op":"total"}]},"uncommon":{"atr":[{"a":"minecraft:generic.movement_speed","min":0.1,"max":0.25,"op":"total"}]},"rare":{"atr":[{"a":"minecraft:generic.movement_speed","min":0.15,"max":0.3,"op":"total"}]},"epic":{"atr":[{"a":"minecraft:generic.movement_speed","min":0.15,"max":0.4,"op":"total"}]},"mythic":{"atr":[{"a":"minecraft:generic.movement_speed","min":0.2,"max":0.45,"op":"total"}]}},"choca":[]},
+{"id":"apotheosis:armor/attribute/winged","nombre":"Winged","piezas":["chestplate"],"tipo":"stat","por":{"epic":{"atr":[{"a":"apothic_attributes:elytra_flight","min":1,"max":1,"op":"suma"}]},"mythic":{"atr":[{"a":"apothic_attributes:elytra_flight","min":1,"max":1,"op":"suma"}]}},"choca":["apotheosis:armor/attribute/unbound"]},
+{"id":"apotheosis:armor/dmg_reduction/blast_forged","nombre":"Blast-Forged","piezas":["chestplate","leggings"],"tipo":"basic_effect","por":{"common":{"min":0.05,"max":0.1,"red":{"tipo":"explosion","min":0.05,"max":0.1},"t":"Recibes entre un 5 % y un 10 % menos de daño de explosiones."},"uncommon":{"min":0.1,"max":0.15,"red":{"tipo":"explosion","min":0.1,"max":0.15},"t":"Recibes entre un 10 % y un 15 % menos de daño de explosiones."},"rare":{"min":0.15,"max":0.2,"red":{"tipo":"explosion","min":0.15,"max":0.2},"t":"Recibes entre un 15 % y un 20 % menos de daño de explosiones."},"epic":{"min":0.15,"max":0.25,"red":{"tipo":"explosion","min":0.15,"max":0.25},"t":"Recibes entre un 15 % y un 25 % menos de daño de explosiones."},"mythic":{"min":0.15,"max":0.35,"red":{"tipo":"explosion","min":0.15,"max":0.35},"t":"Recibes entre un 15 % y un 35 % menos de daño de explosiones."}},"choca":[]},
+{"id":"apotheosis:armor/dmg_reduction/blockading","nombre":"Blockading","piezas":["chestplate","leggings"],"tipo":"ability","por":{"common":{"min":0.01,"max":0.05,"red":{"tipo":"physical","min":0.01,"max":0.05},"t":"Recibes entre un 1 % y un 5 % menos de daño físico."},"uncommon":{"min":0.01,"max":0.05,"red":{"tipo":"physical","min":0.01,"max":0.05},"t":"Recibes entre un 1 % y un 5 % menos de daño físico."},"rare":{"min":0.05,"max":0.1,"red":{"tipo":"physical","min":0.05,"max":0.1},"t":"Recibes entre un 5 % y un 10 % menos de daño físico."},"epic":{"min":0.05,"max":0.1,"red":{"tipo":"physical","min":0.05,"max":0.1},"t":"Recibes entre un 5 % y un 10 % menos de daño físico."},"mythic":{"min":0.05,"max":0.15,"red":{"tipo":"physical","min":0.05,"max":0.15},"t":"Recibes entre un 5 % y un 15 % menos de daño físico."}},"choca":["apotheosis:armor/dmg_reduction/runed"]},
+{"id":"apotheosis:armor/dmg_reduction/deflective","nombre":"Deflective","piezas":["helmet","chestplate"],"tipo":"basic_effect","por":{"common":{"min":0.05,"max":0.1,"red":{"tipo":"projectile","min":0.05,"max":0.1},"t":"Recibes entre un 5 % y un 10 % menos de daño de proyectiles."},"uncommon":{"min":0.1,"max":0.15,"red":{"tipo":"projectile","min":0.1,"max":0.15},"t":"Recibes entre un 10 % y un 15 % menos de daño de proyectiles."},"rare":{"min":0.15,"max":0.2,"red":{"tipo":"projectile","min":0.15,"max":0.2},"t":"Recibes entre un 15 % y un 20 % menos de daño de proyectiles."},"epic":{"min":0.15,"max":0.2,"red":{"tipo":"projectile","min":0.15,"max":0.2},"t":"Recibes entre un 15 % y un 20 % menos de daño de proyectiles."},"mythic":{"min":0.15,"max":0.3,"red":{"tipo":"projectile","min":0.15,"max":0.3},"t":"Recibes entre un 15 % y un 30 % menos de daño de proyectiles."}},"choca":[]},
+{"id":"apotheosis:armor/dmg_reduction/feathery","nombre":"Feathery","piezas":["boots"],"tipo":"basic_effect","por":{"common":{"min":0.05,"max":0.1,"red":{"tipo":"fall","min":0.05,"max":0.1},"t":"Recibes entre un 5 % y un 10 % menos de daño de caída."},"uncommon":{"min":0.1,"max":0.15,"red":{"tipo":"fall","min":0.1,"max":0.15},"t":"Recibes entre un 10 % y un 15 % menos de daño de caída."},"rare":{"min":0.15,"max":0.25,"red":{"tipo":"fall","min":0.15,"max":0.25},"t":"Recibes entre un 15 % y un 25 % menos de daño de caída."},"epic":{"min":0.15,"max":0.25,"red":{"tipo":"fall","min":0.15,"max":0.25},"t":"Recibes entre un 15 % y un 25 % menos de daño de caída."},"mythic":{"min":0.15,"max":0.4,"red":{"tipo":"fall","min":0.15,"max":0.4},"t":"Recibes entre un 15 % y un 40 % menos de daño de caída."}},"choca":[]},
+{"id":"apotheosis:armor/dmg_reduction/grounded","nombre":"Grounded","piezas":["helmet","boots"],"tipo":"basic_effect","por":{"common":{"min":0.05,"max":0.1,"red":{"tipo":"lightning","min":0.05,"max":0.1},"t":"Recibes entre un 5 % y un 10 % menos de daño de rayos."},"uncommon":{"min":0.1,"max":0.15,"red":{"tipo":"lightning","min":0.1,"max":0.15},"t":"Recibes entre un 10 % y un 15 % menos de daño de rayos."},"rare":{"min":0.15,"max":0.25,"red":{"tipo":"lightning","min":0.15,"max":0.25},"t":"Recibes entre un 15 % y un 25 % menos de daño de rayos."},"epic":{"min":0.15,"max":0.25,"red":{"tipo":"lightning","min":0.15,"max":0.25},"t":"Recibes entre un 15 % y un 25 % menos de daño de rayos."},"mythic":{"min":0.15,"max":0.4,"red":{"tipo":"lightning","min":0.15,"max":0.4},"t":"Recibes entre un 15 % y un 40 % menos de daño de rayos."}},"choca":[]},
+{"id":"apotheosis:armor/dmg_reduction/runed","nombre":"Runed","piezas":["helmet","chestplate","leggings","boots"],"tipo":"ability","por":{"common":{"min":0.01,"max":0.05,"red":{"tipo":"magic","min":0.01,"max":0.05},"t":"Recibes entre un 1 % y un 5 % menos de daño mágico."},"uncommon":{"min":0.01,"max":0.05,"red":{"tipo":"magic","min":0.01,"max":0.05},"t":"Recibes entre un 1 % y un 5 % menos de daño mágico."},"rare":{"min":0.05,"max":0.1,"red":{"tipo":"magic","min":0.05,"max":0.1},"t":"Recibes entre un 5 % y un 10 % menos de daño mágico."},"epic":{"min":0.05,"max":0.1,"red":{"tipo":"magic","min":0.05,"max":0.1},"t":"Recibes entre un 5 % y un 10 % menos de daño mágico."},"mythic":{"min":0.05,"max":0.15,"red":{"tipo":"magic","min":0.05,"max":0.15},"t":"Recibes entre un 5 % y un 15 % menos de daño mágico."}},"choca":["apotheosis:armor/dmg_reduction/blockading"]},
+{"id":"apotheosis:armor/mob_effect/blinding","nombre":"Blinding","piezas":["helmet"],"tipo":"basic_effect","por":{"uncommon":{"duracion":{"min":40,"max":80,"paso":20},"nivel":{"min":1,"max":1},"espera":300,"t":"Al recibir un golpe, el atacante recibe Blindness I durante 2-4 s. Espera de 15 s."},"rare":{"duracion":{"min":40,"max":80,"paso":20},"nivel":{"min":1,"max":1},"espera":240,"t":"Al recibir un golpe, el atacante recibe Blindness I durante 2-4 s. Espera de 12 s."},"epic":{"duracion":{"min":40,"max":80,"paso":20},"nivel":{"min":1,"max":1},"espera":240,"t":"Al recibir un golpe, el atacante recibe Blindness I durante 2-4 s. Espera de 12 s."},"mythic":{"duracion":{"min":60,"max":100,"paso":20},"nivel":{"min":1,"max":1},"espera":200,"t":"Al recibir un golpe, el atacante recibe Blindness I durante 3-5 s. Espera de 10 s."}},"choca":[],"notaEspera":"La espera es por afijo: dos piezas con el mismo la comparten."},
+{"id":"apotheosis:armor/mob_effect/bolstering","nombre":"Bolstering","piezas":["chestplate","leggings"],"tipo":"basic_effect","por":{"uncommon":{"duracion":{"min":40,"max":100,"paso":20},"nivel":{"min":1,"max":1},"espera":240,"t":"Al recibir un golpe, ganas Resistance I durante 2-5 s. Espera de 12 s."},"rare":{"duracion":{"min":80,"max":120,"paso":20},"nivel":{"min":1,"max":1},"espera":240,"t":"Al recibir un golpe, ganas Resistance I durante 4-6 s. Espera de 12 s."},"epic":{"duracion":{"min":80,"max":140,"paso":20},"nivel":{"min":1,"max":2},"espera":240,"t":"Al recibir un golpe, ganas Resistance de I a II durante 4-7 s. Espera de 12 s."},"mythic":{"duracion":{"min":80,"max":160,"paso":20},"nivel":{"min":1,"max":2},"espera":240,"t":"Al recibir un golpe, ganas Resistance de I a II durante 4-8 s. Espera de 12 s."}},"choca":[],"notaEspera":"La espera es por afijo: dos piezas con el mismo la comparten."},
+{"id":"apotheosis:armor/mob_effect/bursting","nombre":"Bursting","piezas":["chestplate","leggings"],"tipo":"basic_effect","por":{"epic":{"duracion":{"min":200,"max":200},"nivel":{"min":1,"max":1},"espera":300,"t":"Al recibir un golpe, ganas Bursting Vitality I durante 10 s. Espera de 15 s."},"mythic":{"duracion":{"min":200,"max":200},"nivel":{"min":1,"max":2},"espera":300,"t":"Al recibir un golpe, ganas Bursting Vitality de I a II durante 10 s. Espera de 15 s."}},"choca":["apotheosis:armor/mob_effect/revitalizing"],"nota":"Bursting Vitality da +20 % de curación recibida por nivel.","notaEspera":"La espera es por afijo: dos piezas con el mismo la comparten."},
+{"id":"apotheosis:armor/mob_effect/nimble","nombre":"Nimble","piezas":["leggings","boots"],"tipo":"basic_effect","por":{"uncommon":{"duracion":{"min":100,"max":300,"paso":20},"nivel":{"min":1,"max":1},"espera":800,"t":"Al recibir un golpe, ganas Speed I durante 5-15 s. Espera de 40 s."},"rare":{"duracion":{"min":200,"max":400,"paso":20},"nivel":{"min":1,"max":1},"espera":800,"t":"Al recibir un golpe, ganas Speed I durante 10-20 s. Espera de 40 s."},"epic":{"duracion":{"min":200,"max":400,"paso":20},"nivel":{"min":1,"max":3},"espera":700,"t":"Al recibir un golpe, ganas Speed de I a III durante 10-20 s. Espera de 35 s."},"mythic":{"duracion":{"min":200,"max":400,"paso":20},"nivel":{"min":1,"max":3},"espera":600,"t":"Al recibir un golpe, ganas Speed de I a III durante 10-20 s. Espera de 30 s."}},"choca":[],"notaEspera":"La espera es por afijo: dos piezas con el mismo la comparten."},
+{"id":"apotheosis:armor/mob_effect/revitalizing","nombre":"Revitalizing","piezas":["chestplate","leggings"],"tipo":"basic_effect","por":{"epic":{"duracion":{"min":1,"max":1},"nivel":{"min":1,"max":1},"espera":300,"t":"Al recibir un golpe, ganas Instant Health I. Espera de 15 s."},"mythic":{"duracion":{"min":1,"max":1},"nivel":{"min":1,"max":2},"espera":240,"t":"Al recibir un golpe, ganas Instant Health de I a II. Espera de 12 s."}},"choca":["apotheosis:armor/mob_effect/bursting"],"notaEspera":"La espera es por afijo: dos piezas con el mismo la comparten."},
+{"id":"apotheosis:boots/ability/steadfast","nombre":"Steadfast","piezas":["boots"],"tipo":"ability","por":{"mythic":{"t":"Una tecla activa o quita los bonos de velocidad de movimiento y de altura de paso."}},"choca":["apotheosis:boots/ability/unhurried","apotheosis:boots/ability/surefooted"],"tiers":["pinnacle"]},
+{"id":"apotheosis:boots/ability/surefooted","nombre":"Surefooted","piezas":["boots"],"tipo":"ability","por":{"epic":{"t":"Una tecla activa o quita todos los bonos de altura de paso."},"mythic":{"t":"Una tecla activa o quita todos los bonos de altura de paso."}},"choca":["apotheosis:boots/ability/steadfast"]},
+{"id":"apotheosis:boots/ability/unhurried","nombre":"Unhurried","piezas":["boots"],"tipo":"ability","por":{"epic":{"t":"Una tecla activa o quita todos los bonos de velocidad de movimiento."},"mythic":{"t":"Una tecla activa o quita todos los bonos de velocidad de movimiento."}},"choca":["apotheosis:boots/ability/steadfast"]},
+{"id":"apotheosis:generic/attribute/lucky","nombre":"Lucky","piezas":["helmet","chestplate","leggings","boots"],"tipo":"stat","por":{"uncommon":{"atr":[{"a":"minecraft:generic.luck","min":1,"max":1.5,"paso":0.25,"op":"suma"}]},"rare":{"atr":[{"a":"minecraft:generic.luck","min":2,"max":3,"paso":0.25,"op":"suma"}]},"epic":{"atr":[{"a":"minecraft:generic.luck","min":2.5,"max":4,"paso":0.25,"op":"suma"}]},"mythic":{"atr":[{"a":"minecraft:generic.luck","min":3,"max":6,"paso":0.25,"op":"suma"}]}},"choca":[]}
+]
+,"rarezas":{"common":{"nombre":"Common","afijos":{"stat":{"min":1,"max":2},"basic_effect":{"min":0,"max":0},"ability":{"min":0,"max":0}},"engarces":{"min":0,"max":0}},"uncommon":{"nombre":"Uncommon","afijos":{"stat":{"min":2,"max":2},"basic_effect":{"min":0,"max":1},"ability":{"min":0,"max":0}},"engarces":{"min":0,"max":1}},"rare":{"nombre":"Rare","afijos":{"stat":{"min":2,"max":2},"basic_effect":{"min":1,"max":2},"ability":{"min":0,"max":0}},"engarces":{"min":0,"max":2}},"epic":{"nombre":"Epic","afijos":{"stat":{"min":3,"max":3},"basic_effect":{"min":1,"max":2},"ability":{"min":1,"max":1}},"engarces":{"min":1,"max":3}},"mythic":{"nombre":"Mythic","afijos":{"stat":{"min":4,"max":4},"basic_effect":{"min":2,"max":2},"ability":{"min":1,"max":1}},"engarces":{"min":1,"max":4,"t":"95 %: de 1 a 3. 5 %: 4."}}},"mundos":{"haven":{"armadura":0,"dureza":0,"penetracion":0,"penetracionProteccion":0,"reduccion":0},"frontier":{"armadura":4,"dureza":0,"penetracion":0,"penetracionProteccion":0,"reduccion":0},"ascent":{"armadura":8,"dureza":0,"penetracion":5,"penetracionProteccion":0,"reduccion":0},"summit":{"armadura":12,"dureza":10,"penetracion":15,"penetracionProteccion":10,"reduccion":0.1},"pinnacle":{"armadura":16,"dureza":20,"penetracion":25,"penetracionProteccion":20,"reduccion":0.15}},"atributos":{
+ "minecraft:generic.max_health": {
+  "nombre": "Vida máxima",
+  "base": 20,
+  "min": 1,
+  "max": 1000000,
+  "formato": "corazones",
+  "t": "Puntos de vida: 2 puntos son un corazón."
+ },
+ "minecraft:generic.armor": {
+  "nombre": "Armadura",
+  "base": 0,
+  "min": 0,
+  "max": 1000000,
+  "formato": "numero",
+  "t": "Reduce el daño normal: recibes a/(a+armadura) del golpe. Este pack quita el tope de 30."
+ },
+ "minecraft:generic.armor_toughness": {
+  "nombre": "Dureza de armadura",
+  "base": 0,
+  "min": 0,
+  "max": 1000000,
+  "formato": "numero",
+  "t": "No reduce el golpe: quita un 2 % por punto (tope 60 %) a la penetración y rotura de armadura del enemigo. Este pack quita el tope de 20."
+ },
+ "minecraft:generic.knockback_resistance": {
+  "nombre": "Resistencia al empuje",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Reduce el retroceso al recibir golpes. Al 100 % no te mueven."
+ },
+ "minecraft:generic.explosion_knockback_resistance": {
+  "nombre": "Resistencia al empuje de explosiones",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Reduce el empuje de las explosiones, no su daño."
+ },
+ "minecraft:generic.movement_speed": {
+  "nombre": "Velocidad de movimiento",
+  "base": 0.1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "100 % es lo que corre un jugador sin nada.",
+  "escala": 10
+ },
+ "minecraft:generic.movement_efficiency": {
+  "nombre": "Eficiencia de movimiento",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Anula la lentitud de bloques como Soul Sand. Al 100 % no te frenan."
+ },
+ "minecraft:generic.water_movement_efficiency": {
+  "nombre": "Eficiencia en el agua",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Quita el freno del agua al moverte. Al 100 % andas como en tierra."
+ },
+ "minecraft:generic.attack_damage": {
+  "nombre": "Daño de ataque",
+  "base": 1,
+  "min": 0,
+  "max": 1000000,
+  "formato": "numero",
+  "t": "Daño cuerpo a cuerpo. Cada 2 puntos son un corazón."
+ },
+ "minecraft:generic.attack_speed": {
+  "nombre": "Velocidad de ataque",
+  "base": 4,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Golpes por segundo con el ataque cargado."
+ },
+ "minecraft:generic.attack_knockback": {
+  "nombre": "Empuje de ataque",
+  "base": 0,
+  "min": 0,
+  "max": 1000000,
+  "formato": "numero",
+  "t": "Empuje extra de tus golpes."
+ },
+ "minecraft:generic.luck": {
+  "nombre": "Suerte",
+  "base": 0,
+  "min": -1024,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Mejora las tiradas de botín y la calidad de lo que genera Apotheosis."
+ },
+ "minecraft:generic.step_height": {
+  "nombre": "Altura de paso",
+  "base": 0.6,
+  "min": 0,
+  "max": 10,
+  "formato": "numero",
+  "t": "Bloques que subes sin saltar."
+ },
+ "minecraft:generic.scale": {
+  "nombre": "Tamaño",
+  "base": 1,
+  "min": 0.0625,
+  "max": 16,
+  "formato": "numero",
+  "t": "Tamaño del cuerpo. 1 es el normal."
+ },
+ "minecraft:generic.gravity": {
+  "nombre": "Gravedad",
+  "base": 0.08,
+  "min": -1,
+  "max": 1,
+  "formato": "numero",
+  "t": "Fuerza con la que caes. Menos gravedad es saltar más y caer más lento; en negativo subes."
+ },
+ "minecraft:generic.safe_fall_distance": {
+  "nombre": "Caída segura",
+  "base": 3,
+  "min": -1024,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Bloques que caes sin daño."
+ },
+ "minecraft:generic.fall_damage_multiplier": {
+  "nombre": "Multiplicador de daño de caída",
+  "base": 1,
+  "min": 0,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica el daño de caída. A 0 no recibes ninguno."
+ },
+ "minecraft:generic.jump_strength": {
+  "nombre": "Fuerza de salto",
+  "base": 0.42,
+  "min": 0,
+  "max": 32,
+  "formato": "numero",
+  "t": "Impulso del salto."
+ },
+ "minecraft:generic.oxygen_bonus": {
+  "nombre": "Oxígeno extra",
+  "base": 0,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Con n puntos, cada tick solo hay una posibilidad entre n+1 de gastar aire."
+ },
+ "minecraft:generic.burning_time": {
+  "nombre": "Tiempo ardiendo",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica lo que dura el fuego sobre ti. A 0 no ardes."
+ },
+ "minecraft:generic.max_absorption": {
+  "nombre": "Absorción máxima",
+  "base": 0,
+  "min": 0,
+  "max": 2048,
+  "formato": "corazones",
+  "t": "Tope de vida amarilla que puedes tener."
+ },
+ "minecraft:player.block_interaction_range": {
+  "nombre": "Alcance de bloques",
+  "base": 4.5,
+  "min": 0,
+  "max": 64,
+  "formato": "numero",
+  "t": "Bloques de distancia a los que picas y colocas."
+ },
+ "minecraft:player.entity_interaction_range": {
+  "nombre": "Alcance de ataque",
+  "base": 3,
+  "min": 0,
+  "max": 64,
+  "formato": "numero",
+  "t": "Bloques de distancia a los que golpeas."
+ },
+ "minecraft:player.block_break_speed": {
+  "nombre": "Velocidad de picado",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica la velocidad al romper bloques."
+ },
+ "minecraft:player.mining_efficiency": {
+  "nombre": "Eficiencia de minado",
+  "base": 0,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Se suma a la velocidad de la herramienta correcta."
+ },
+ "minecraft:player.submerged_mining_speed": {
+  "nombre": "Picado bajo el agua",
+  "base": 0.2,
+  "min": 0,
+  "max": 20,
+  "formato": "porcentaje",
+  "t": "Velocidad de picado con la cabeza en el agua. Al 100 % es la normal."
+ },
+ "minecraft:player.sneaking_speed": {
+  "nombre": "Velocidad agachado",
+  "base": 0.3,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Velocidad al ir agachado. Al 100 % es la de andar."
+ },
+ "minecraft:player.sweeping_damage_ratio": {
+  "nombre": "Daño de barrido",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Parte del daño que se llevan los enemigos cercanos al barrer."
+ },
+ "neoforge:swim_speed": {
+  "nombre": "Velocidad de nado",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica la velocidad al nadar."
+ },
+ "neoforge:creative_flight": {
+  "nombre": "Vuelo creativo",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "sino",
+  "t": "Si vale más de 0, vuelas como en creativo."
+ },
+ "neoforge:nametag_distance": {
+  "nombre": "Distancia de nombres",
+  "base": 64,
+  "min": 0,
+  "max": 64,
+  "formato": "numero",
+  "t": "Distancia a la que se ve el nombre sobre la cabeza."
+ },
+ "apothic_attributes:armor_pierce": {
+  "nombre": "Penetración de armadura",
+  "base": 0,
+  "min": 0,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Ignora esos puntos de armadura del objetivo. La dureza los reduce."
+ },
+ "apothic_attributes:armor_shred": {
+  "nombre": "Rotura de armadura",
+  "base": 0,
+  "min": 0,
+  "max": 2,
+  "formato": "porcentaje",
+  "t": "Ignora ese porcentaje de la armadura del objetivo. La dureza lo reduce."
+ },
+ "apothic_attributes:prot_pierce": {
+  "nombre": "Penetración de protección",
+  "base": 0,
+  "min": 0,
+  "max": 34,
+  "formato": "numero",
+  "t": "Ignora esos puntos de protección de encantamientos del objetivo."
+ },
+ "apothic_attributes:prot_shred": {
+  "nombre": "Rotura de protección",
+  "base": 0,
+  "min": 0,
+  "max": 0.9,
+  "formato": "porcentaje",
+  "t": "Ignora ese porcentaje de los puntos de protección del objetivo."
+ },
+ "apothic_attributes:arrow_damage": {
+  "nombre": "Daño de flechas",
+  "base": 1,
+  "min": 0,
+  "max": 10,
+  "formato": "porcentaje",
+  "t": "Multiplica el daño de tus flechas."
+ },
+ "apothic_attributes:arrow_velocity": {
+  "nombre": "Velocidad de flechas",
+  "base": 1,
+  "min": 0,
+  "max": 10,
+  "formato": "porcentaje",
+  "t": "Multiplica la velocidad de tus flechas, y con ella su daño."
+ },
+ "apothic_attributes:projectile_damage": {
+  "nombre": "Daño de proyectiles",
+  "base": 1,
+  "min": 0,
+  "max": 10,
+  "formato": "porcentaje",
+  "t": "Multiplica el daño de todos tus proyectiles."
+ },
+ "apothic_attributes:draw_speed": {
+  "nombre": "Velocidad de tensado",
+  "base": 1,
+  "min": 0,
+  "max": 4,
+  "formato": "porcentaje",
+  "t": "Multiplica lo rápido que tensas el arco."
+ },
+ "apothic_attributes:cold_damage": {
+  "nombre": "Daño de frío",
+  "base": 0,
+  "min": 0,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Daño de frío añadido a tus golpes, y ralentiza."
+ },
+ "apothic_attributes:fire_damage": {
+  "nombre": "Daño de fuego",
+  "base": 0,
+  "min": 0,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Daño de fuego añadido a tus golpes. Cada punto prende al objetivo 0,5 s."
+ },
+ "apothic_attributes:crit_chance": {
+  "nombre": "Probabilidad de crítico",
+  "base": 0.05,
+  "min": 0,
+  "max": 10,
+  "formato": "porcentaje",
+  "t": "Probabilidad de golpe crítico. Por encima del 100 % puede encadenar otro."
+ },
+ "apothic_attributes:crit_damage": {
+  "nombre": "Daño crítico",
+  "base": 1.5,
+  "min": 1,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplicador del golpe crítico."
+ },
+ "apothic_attributes:current_hp_damage": {
+  "nombre": "Daño por vida actual",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Daño añadido según la vida que le queda al objetivo."
+ },
+ "apothic_attributes:dodge_chance": {
+  "nombre": "Esquiva",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Probabilidad de anular un golpe cuerpo a cuerpo o un proyectil. No sirve contra magia ni explosiones."
+ },
+ "apothic_attributes:experience_gained": {
+  "nombre": "Experiencia ganada",
+  "base": 1,
+  "min": 0,
+  "max": 1000,
+  "formato": "porcentaje",
+  "t": "Multiplica la experiencia de bichos y bloques."
+ },
+ "apothic_attributes:ghost_health": {
+  "nombre": "Vida fantasma",
+  "base": 0,
+  "min": 0,
+  "max": 1000,
+  "formato": "corazones",
+  "t": "Sin efecto: el propio mod avisa de que está sin implementar."
+ },
+ "apothic_attributes:healing_received": {
+  "nombre": "Curación recibida",
+  "base": 1,
+  "min": 0,
+  "max": 1000,
+  "formato": "porcentaje",
+  "t": "Multiplica toda la vida que recuperas."
+ },
+ "apothic_attributes:life_steal": {
+  "nombre": "Robo de vida",
+  "base": 0,
+  "min": 0,
+  "max": 10,
+  "formato": "porcentaje",
+  "t": "Te cura ese porcentaje del daño cuerpo a cuerpo que haces."
+ },
+ "apothic_attributes:overheal": {
+  "nombre": "Sobrecuración",
+  "base": 0,
+  "min": 0,
+  "max": 10,
+  "formato": "porcentaje",
+  "t": "Convierte ese porcentaje del daño cuerpo a cuerpo en vida amarilla, hasta la mitad de tu vida máxima."
+ },
+ "apothic_attributes:mining_speed": {
+  "nombre": "Velocidad de minado",
+  "base": 1,
+  "min": 0,
+  "max": 10,
+  "formato": "porcentaje",
+  "t": "Multiplica la velocidad al picar."
+ },
+ "apothic_attributes:elytra_flight": {
+  "nombre": "Vuelo de élitros",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "sino",
+  "t": "Si vale más de 0, planeas como con Elytra sin llevarlas."
+ },
+ "apothic_attributes:cooldown_reduction": {
+  "nombre": "Reducción de enfriamiento",
+  "base": 0,
+  "min": -10,
+  "max": 0.95,
+  "formato": "porcentaje",
+  "t": "Acorta los enfriamientos de los afijos y gemas de Apotheosis."
+ },
+ "apothic_enchanting:max_eterna": {
+  "nombre": "Eterna máxima",
+  "base": 100,
+  "min": 0,
+  "max": 100,
+  "formato": "numero",
+  "t": "Tope de Eterna en la mesa de encantar. El World Tier lo baja: 30, 45, 60, 75 y 100."
+ },
+ "ars_nouveau:ars_nouveau.perk.max_mana": {
+  "nombre": "Maná máximo (Ars Nouveau)",
+  "base": 0,
+  "min": 0,
+  "max": 10000,
+  "formato": "numero",
+  "t": "Se suma al maná de Ars Nouveau, que parte de 100, más 15 por glifo y 50 por nivel del libro."
+ },
+ "ars_nouveau:ars_nouveau.perk.mana_regen": {
+  "nombre": "Regeneración de maná (Ars Nouveau)",
+  "base": 0,
+  "min": 0,
+  "max": 2000,
+  "formato": "numero",
+  "t": "Maná extra por segundo. La base del pack es 5, más lo que dan el libro y los glifos."
+ },
+ "ars_nouveau:ars_nouveau.perk.spell_damage": {
+  "nombre": "Daño de hechizos (Ars Nouveau)",
+  "base": 0,
+  "min": 0,
+  "max": 10000,
+  "formato": "numero",
+  "t": "Daño añadido a tus hechizos de Ars Nouveau."
+ },
+ "ars_nouveau:ars_nouveau.perk.warding": {
+  "nombre": "Protección mágica (Ars Nouveau)",
+  "base": 0,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Resta esos puntos a cada golpe mágico, ya reducido por lo demás."
+ },
+ "ars_nouveau:ars_nouveau.perk.feather": {
+  "nombre": "Caída de pluma (Ars Nouveau)",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Quita ese porcentaje del daño de caída."
+ },
+ "ars_nouveau:ars_nouveau.perk.saturation": {
+  "nombre": "Saturación (Ars Nouveau)",
+  "base": 1,
+  "min": 0,
+  "max": 10000,
+  "formato": "porcentaje",
+  "t": "Multiplica la saturación de la comida."
+ },
+ "ars_nouveau:ars_nouveau.perk.wixie": {
+  "nombre": "Duración de pociones (Ars Nouveau)",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica lo que duran los efectos de poción."
+ },
+ "ars_nouveau:ars_nouveau.perk.drygmy": {
+  "nombre": "Botín de bichos (Ars Nouveau)",
+  "base": 0,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Aumenta el botín que sueltan los bichos."
+ },
+ "ars_nouveau:ars_nouveau.perk.weight": {
+  "nombre": "Peso (Ars Nouveau)",
+  "base": 1,
+  "min": 0,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica la gravedad que se te aplica."
+ },
+ "ars_nouveau:sauce.perk.spell_damage_multiplier": {
+  "nombre": "Multiplicador de hechizos (Ars Nouveau)",
+  "base": 1,
+  "min": 0,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica el daño de tus hechizos de Ars Nouveau."
+ },
+ "ars_nouveau:sauce.perk.spell_crit_chance": {
+  "nombre": "Crítico de hechizos (Ars Nouveau)",
+  "base": 0.05,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Probabilidad de que un hechizo haga crítico."
+ },
+ "ars_nouveau:sauce.perk.spell_crit_damage_modifier": {
+  "nombre": "Daño crítico de hechizos (Ars Nouveau)",
+  "base": 0.5,
+  "min": -1,
+  "max": 10,
+  "formato": "porcentaje",
+  "t": "Daño extra del hechizo crítico."
+ },
+ "ars_nouveau:sauce.perk.spell_resistance": {
+  "nombre": "Resistencia a hechizos (Ars Nouveau)",
+  "base": 0,
+  "min": -100,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Quita ese porcentaje del daño de hechizos de Ars Nouveau."
+ },
+ "ars_nouveau:sauce.perk.mana_discount": {
+  "nombre": "Descuento de maná (Ars Nouveau)",
+  "base": 0,
+  "min": -1000000,
+  "max": 1000000,
+  "formato": "numero",
+  "t": "Maná que se resta al coste de cada hechizo."
+ },
+ "irons_spellbooks:max_mana": {
+  "nombre": "Maná máximo (Iron's Spells)",
+  "base": 100,
+  "min": 0,
+  "max": 1000000,
+  "formato": "numero",
+  "t": "Maná de Iron's Spells, aparte del de Ars Nouveau."
+ },
+ "irons_spellbooks:mana_regen": {
+  "nombre": "Regeneración de maná (Iron's Spells)",
+  "base": 1,
+  "min": 0,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica el maná que recuperas; la base es un 1 % del máximo en cada pulso."
+ },
+ "irons_spellbooks:spell_power": {
+  "nombre": "Poder de hechizos (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica la potencia de todos los hechizos."
+ },
+ "irons_spellbooks:spell_resist": {
+  "nombre": "Resistencia a hechizos (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de hechizos: 110 % es un 10 % menos. Pasado el 150 % rinde cada vez menos."
+ },
+ "irons_spellbooks:cast_time_reduction": {
+  "nombre": "Reducción de lanzamiento (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Acorta el tiempo de lanzamiento. Pasado el 150 % rinde cada vez menos."
+ },
+ "irons_spellbooks:cooldown_reduction": {
+  "nombre": "Reducción de enfriamiento (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Acorta la espera entre hechizos: 120 % es un 20 % menos. Pasado el 150 % rinde cada vez menos."
+ },
+ "irons_spellbooks:summon_damage": {
+  "nombre": "Daño de invocaciones (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica el daño de tus invocaciones."
+ },
+ "irons_spellbooks:casting_movespeed": {
+  "nombre": "Velocidad al lanzar (Iron's Spells)",
+  "base": 1,
+  "min": 0,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica tu velocidad mientras lanzas."
+ },
+ "irons_lib:armor_pierce": {
+  "nombre": "Penetración de armadura (Iron's Lib)",
+  "base": 0,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Ignora esos puntos de armadura del objetivo."
+ },
+ "irons_lib:mining_speed": {
+  "nombre": "Velocidad de minado (Iron's Lib)",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica la velocidad al picar."
+ },
+ "irons_lib:experience_gained": {
+  "nombre": "Experiencia ganada (Iron's Lib)",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica la experiencia de bichos y bloques."
+ },
+ "irons_lib:arrow_damage": {
+  "nombre": "Daño de flechas (Iron's Lib)",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica el daño de tus flechas."
+ },
+ "irons_lib:projectile_damage": {
+  "nombre": "Daño de proyectiles (Iron's Lib)",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica el daño de tus proyectiles."
+ },
+ "irons_lib:crit_damage": {
+  "nombre": "Daño crítico (Iron's Lib)",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica el daño del golpe crítico."
+ },
+ "irons_lib:dodge_chance": {
+  "nombre": "Esquiva (Iron's Lib)",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Probabilidad de anular cualquier daño: cuenta lo que pasa del 100 %, así que 110 % es un 10 %."
+ },
+ "irons_lib:healing_received": {
+  "nombre": "Curación recibida (Iron's Lib)",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica la vida que recuperas."
+ },
+ "additionalentityattributes:generic.magic_protection": {
+  "nombre": "Protección mágica",
+  "base": 0,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Resta esos puntos al daño mágico."
+ },
+ "additionalentityattributes:generic.lava_speed": {
+  "nombre": "Velocidad en lava",
+  "base": 0.5,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Velocidad al moverte por la lava. Al 100 % no te frena."
+ },
+ "additionalentityattributes:generic.water_speed": {
+  "nombre": "Velocidad en agua",
+  "base": 0.5,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Velocidad al moverte por el agua. Al 100 % no te frena."
+ },
+ "additionalentityattributes:player.lava_visibility": {
+  "nombre": "Visión en lava",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Distancia que ves dentro de la lava."
+ },
+ "additionalentityattributes:player.water_visibility": {
+  "nombre": "Visión en agua",
+  "base": 96,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Distancia que ves bajo el agua."
+ },
+ "additionalentityattributes:player.critical_bonus_damage": {
+  "nombre": "Daño crítico extra",
+  "base": 0.5,
+  "min": -1,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Daño extra del crítico al caer."
+ },
+ "additionalentityattributes:player.dropped_experience": {
+  "nombre": "Experiencia de bichos",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica la experiencia que sueltan."
+ },
+ "additionalentityattributes:player.collection_range": {
+  "nombre": "Alcance de recogida",
+  "base": 0,
+  "min": -64,
+  "max": 64,
+  "formato": "numero",
+  "t": "Bloques extra a los que recoges objetos."
+ },
+ "additionalentityattributes:player.bonus_loot_count_rolls": {
+  "nombre": "Tiradas de cantidad de botín",
+  "base": 0,
+  "min": 0,
+  "max": 128,
+  "formato": "numero",
+  "t": "Tiradas extra para sacar más cantidad de botín."
+ },
+ "additionalentityattributes:player.bonus_rare_loot_rolls": {
+  "nombre": "Tiradas de botín raro",
+  "base": 0,
+  "min": 0,
+  "max": 128,
+  "formato": "numero",
+  "t": "Tiradas extra para el botín raro."
+ },
+ "additionalentityattributes:generic.mob_detection_range": {
+  "nombre": "Distancia de detección",
+  "base": 0,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Bloques extra a los que te detectan los enemigos."
+ },
+ "artifacts:generic.attack_burning_duration": {
+  "nombre": "Prender al golpear",
+  "base": 0,
+  "min": 0,
+  "max": 60,
+  "formato": "numero",
+  "t": "Tus golpes prenden al objetivo."
+ },
+ "artifacts:generic.drinking_speed": {
+  "nombre": "Velocidad al beber",
+  "base": 1,
+  "min": 1,
+  "max": null,
+  "formato": "porcentaje",
+  "t": "Multiplica lo rápido que bebes."
+ },
+ "artifacts:generic.eating_speed": {
+  "nombre": "Velocidad al comer",
+  "base": 1,
+  "min": 1,
+  "max": null,
+  "formato": "porcentaje",
+  "t": "Multiplica lo rápido que comes."
+ },
+ "artifacts:generic.invincibility_ticks": {
+  "nombre": "Invulnerabilidad extra",
+  "base": 0,
+  "min": 0,
+  "max": 1200,
+  "formato": "numero",
+  "t": "Ticks extra sin recibir daño después de un golpe (20 son 1 s)."
+ },
+ "artifacts:generic.mount_speed": {
+  "nombre": "Velocidad de montura",
+  "base": 1,
+  "min": 1,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica la velocidad del animal que montas."
+ },
+ "artifacts:generic.movement_speed_on_snow": {
+  "nombre": "Velocidad en la nieve",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica la velocidad sobre nieve."
+ },
+ "artifacts:generic.slip_resistance": {
+  "nombre": "Agarre en hielo",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Reduce lo que resbalas en el hielo."
+ },
+ "artifacts:generic.sprinting_speed": {
+  "nombre": "Velocidad al correr",
+  "base": 1,
+  "min": 1,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica la velocidad al correr."
+ },
+ "artifacts:generic.sprinting_step_height": {
+  "nombre": "Altura de paso al correr",
+  "base": 0,
+  "min": 0,
+  "max": 10,
+  "formato": "numero",
+  "t": "Bloques extra que subes sin saltar mientras corres."
+ },
+ "artifacts:player.entity_experience": {
+  "nombre": "Experiencia de bichos (Artifacts)",
+  "base": 1,
+  "min": 0,
+  "max": 64,
+  "formato": "porcentaje",
+  "t": "Multiplica la experiencia que sueltan los bichos."
+ },
+ "artifacts:player.villager_reputation": {
+  "nombre": "Reputación con aldeanos",
+  "base": 0,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Baja los precios de los aldeanos."
+ },
+ "eternal_starlight:generic.fire_resistance": {
+  "nombre": "Resistencia al fuego (Eternal Starlight)",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de fuego."
+ },
+ "eternal_starlight:generic.cold_resistance": {
+  "nombre": "Resistencia al frío (Eternal Starlight)",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de frío."
+ },
+ "eternal_starlight:generic.ether_resistance": {
+  "nombre": "Resistencia al éter (Eternal Starlight)",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de éter."
+ },
+ "eternal_starlight:generic.heal_multiplier": {
+  "nombre": "Multiplicador de curación",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica la vida que recuperas."
+ },
+ "eternal_starlight:generic.enemy_follow_range_multiplier": {
+  "nombre": "Alcance de persecución enemiga",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica la distancia desde la que te siguen los enemigos."
+ },
+ "eternal_starlight:generic.meteor_counterattack_chance": {
+  "nombre": "Contraataque de meteorito",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Probabilidad de responder a un golpe con un meteorito."
+ },
+ "eternal_starlight:generic.thrown_potion_distance": {
+  "nombre": "Alcance de pociones lanzadas",
+  "base": 1,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "Multiplica lo lejos que lanzas pociones."
+ },
+ "eternal_starlight:player.fog_vision": {
+  "nombre": "Visión en niebla",
+  "base": 0,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Mejora lo que ves entre la niebla."
+ },
+ "forbidden_arcanus:generic.magic_protection": {
+  "nombre": "Protección mágica (Forbidden Arcanus)",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Reduce el daño mágico en ese porcentaje."
+ },
+ "forbidden_arcanus:generic.aureal_regeneration": {
+  "nombre": "Regeneración de Aureal",
+  "base": 0,
+  "min": 0,
+  "max": null,
+  "formato": "numero",
+  "t": "Aureal que recuperas con el tiempo."
+ },
+ "neovitae:blood_shield": {
+  "nombre": "Blood Shield",
+  "base": 0,
+  "min": 0,
+  "max": 100,
+  "formato": "numero",
+  "t": "Escudo del Blood Orb en la mano secundaria."
+ },
+ "neovitae:blood_siphon": {
+  "nombre": "Blood Siphon",
+  "base": 0,
+  "min": 0,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Sifón de sangre de Neo Vitae."
+ },
+ "neovitae:sigil_cost_reduction": {
+  "nombre": "Coste de sigilos",
+  "base": 0,
+  "min": 0,
+  "max": 100,
+  "formato": "numero",
+  "t": "Reduce el LP que gastan los sigilos."
+ },
+ "neovitae:bonus_spiritus": {
+  "nombre": "Spiritus extra",
+  "base": 0,
+  "min": 0,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Aumenta el Spiritus que consigues."
+ },
+ "neovitae:bonus_sacrifice": {
+  "nombre": "Sacrificio extra",
+  "base": 0,
+  "min": 0,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Aumenta el LP al sacrificar bichos."
+ },
+ "neovitae:bonus_self_sacrifice": {
+  "nombre": "Autosacrificio extra",
+  "base": 0,
+  "min": 0,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Aumenta el LP al sacrificar tu vida."
+ },
+ "neovitae:player.self_sacrifice_multiplier": {
+  "nombre": "Multiplicador de autosacrificio",
+  "base": 1,
+  "min": 0,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica el LP del autosacrificio."
+ },
+ "cataclysm:additional_critical_damage": {
+  "nombre": "Daño crítico (Cataclysm)",
+  "base": 0,
+  "min": -512,
+  "max": 512,
+  "formato": "numero",
+  "t": "Daño extra en los críticos."
+ },
+ "cataclysm:nature_heal": {
+  "nombre": "Curación natural (Cataclysm)",
+  "base": 0,
+  "min": -256,
+  "max": 1024,
+  "formato": "numero",
+  "t": "Aumenta la regeneración natural de vida."
+ },
+ "cataclysm:eat_speed": {
+  "nombre": "Velocidad al comer (Cataclysm)",
+  "base": 0,
+  "min": -100,
+  "max": 100,
+  "formato": "numero",
+  "t": "Cambia lo rápido que comes."
+ },
+ "cataclysm:charge_time": {
+  "nombre": "Tiempo de carga (Cataclysm)",
+  "base": 0,
+  "min": -100,
+  "max": 512,
+  "formato": "numero",
+  "t": "Cambia el tiempo de carga de sus armas."
+ },
+ "caelus:fall_flying": {
+  "nombre": "Vuelo de élitros (Caelus)",
+  "base": 0.1,
+  "min": 0,
+  "max": 1,
+  "formato": "numero",
+  "t": "Si llega a 1, planeas como con Elytra."
+ },
+ "allthearcanistgear:allthearcanistgear.spectral_sight": {
+  "nombre": "Spectral Sight",
+  "base": 0,
+  "min": 0,
+  "max": 64,
+  "formato": "numero",
+  "t": "Radio en bloques en el que ves brillar a los seres."
+ },
+ "irons_spellbooks:fire_spell_power": {
+  "nombre": "Poder de fuego (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica la potencia de los hechizos de fuego."
+ },
+ "irons_spellbooks:fire_magic_resist": {
+  "nombre": "Resistencia a fuego (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de los hechizos de fuego. Se multiplica con la resistencia general."
+ },
+ "irons_spellbooks:ice_spell_power": {
+  "nombre": "Poder de hielo (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica la potencia de los hechizos de hielo."
+ },
+ "irons_spellbooks:ice_magic_resist": {
+  "nombre": "Resistencia a hielo (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de los hechizos de hielo. Se multiplica con la resistencia general."
+ },
+ "irons_spellbooks:lightning_spell_power": {
+  "nombre": "Poder de rayo (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica la potencia de los hechizos de rayo."
+ },
+ "irons_spellbooks:lightning_magic_resist": {
+  "nombre": "Resistencia a rayo (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de los hechizos de rayo. Se multiplica con la resistencia general."
+ },
+ "irons_spellbooks:holy_spell_power": {
+  "nombre": "Poder de sagrado (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica la potencia de los hechizos de sagrado."
+ },
+ "irons_spellbooks:holy_magic_resist": {
+  "nombre": "Resistencia a sagrado (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de los hechizos de sagrado. Se multiplica con la resistencia general."
+ },
+ "irons_spellbooks:ender_spell_power": {
+  "nombre": "Poder de ender (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica la potencia de los hechizos de ender."
+ },
+ "irons_spellbooks:ender_magic_resist": {
+  "nombre": "Resistencia a ender (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de los hechizos de ender. Se multiplica con la resistencia general."
+ },
+ "irons_spellbooks:blood_spell_power": {
+  "nombre": "Poder de sangre (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica la potencia de los hechizos de sangre."
+ },
+ "irons_spellbooks:blood_magic_resist": {
+  "nombre": "Resistencia a sangre (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de los hechizos de sangre. Se multiplica con la resistencia general."
+ },
+ "irons_spellbooks:evocation_spell_power": {
+  "nombre": "Poder de evocación (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica la potencia de los hechizos de evocación."
+ },
+ "irons_spellbooks:evocation_magic_resist": {
+  "nombre": "Resistencia a evocación (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de los hechizos de evocación. Se multiplica con la resistencia general."
+ },
+ "irons_spellbooks:nature_spell_power": {
+  "nombre": "Poder de naturaleza (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica la potencia de los hechizos de naturaleza."
+ },
+ "irons_spellbooks:nature_magic_resist": {
+  "nombre": "Resistencia a naturaleza (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de los hechizos de naturaleza. Se multiplica con la resistencia general."
+ },
+ "irons_spellbooks:eldritch_spell_power": {
+  "nombre": "Poder de eldritch (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Multiplica la potencia de los hechizos de eldritch."
+ },
+ "irons_spellbooks:eldritch_magic_resist": {
+  "nombre": "Resistencia a eldritch (Iron's Spells)",
+  "base": 1,
+  "min": -100,
+  "max": 100,
+  "formato": "porcentaje",
+  "t": "Reduce el daño de los hechizos de eldritch. Se multiplica con la resistencia general."
+ },
+ "ars_nouveau:sauce.perk.abjuration_power": {
+  "nombre": "Poder: abjuración (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Puntos de daño para los hechizos de abjuración."
+ },
+ "ars_nouveau:sauce.perk.abjuration_resistance": {
+  "nombre": "Resistencia: abjuración (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Multiplica el daño de los hechizos de abjuración por 2^(−puntos/100): 100 puntos, la mitad."
+ },
+ "ars_nouveau:sauce.perk.mana_discount.abjuration": {
+  "nombre": "Descuento de maná: abjuración (Ars Nouveau)",
+  "base": 0,
+  "min": -1000000,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Baja el coste de los hechizos de abjuración."
+ },
+ "ars_nouveau:sauce.perk.air_power": {
+  "nombre": "Poder: aire (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Puntos de daño para los hechizos de aire."
+ },
+ "ars_nouveau:sauce.perk.air_resistance": {
+  "nombre": "Resistencia: aire (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Multiplica el daño de los hechizos de aire por 2^(−puntos/100): 100 puntos, la mitad."
+ },
+ "ars_nouveau:sauce.perk.mana_discount.air": {
+  "nombre": "Descuento de maná: aire (Ars Nouveau)",
+  "base": 0,
+  "min": -1000000,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Baja el coste de los hechizos de aire."
+ },
+ "ars_nouveau:sauce.perk.earth_power": {
+  "nombre": "Poder: tierra (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Puntos de daño para los hechizos de tierra."
+ },
+ "ars_nouveau:sauce.perk.earth_resistance": {
+  "nombre": "Resistencia: tierra (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Multiplica el daño de los hechizos de tierra por 2^(−puntos/100): 100 puntos, la mitad."
+ },
+ "ars_nouveau:sauce.perk.mana_discount.earth": {
+  "nombre": "Descuento de maná: tierra (Ars Nouveau)",
+  "base": 0,
+  "min": -1000000,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Baja el coste de los hechizos de tierra."
+ },
+ "ars_nouveau:sauce.perk.elemental_power": {
+  "nombre": "Poder: elementales (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Puntos de daño para los hechizos de elementales."
+ },
+ "ars_nouveau:sauce.perk.elemental_resistance": {
+  "nombre": "Resistencia: elementales (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Multiplica el daño de los hechizos de elementales por 2^(−puntos/100): 100 puntos, la mitad."
+ },
+ "ars_nouveau:sauce.perk.mana_discount.elemental": {
+  "nombre": "Descuento de maná: elementales (Ars Nouveau)",
+  "base": 0,
+  "min": -1000000,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Baja el coste de los hechizos de elementales."
+ },
+ "ars_nouveau:sauce.perk.fire_power": {
+  "nombre": "Poder: fuego (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Puntos de daño para los hechizos de fuego."
+ },
+ "ars_nouveau:sauce.perk.fire_resistance": {
+  "nombre": "Resistencia: fuego (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Multiplica el daño de los hechizos de fuego por 2^(−puntos/100): 100 puntos, la mitad."
+ },
+ "ars_nouveau:sauce.perk.mana_discount.fire": {
+  "nombre": "Descuento de maná: fuego (Ars Nouveau)",
+  "base": 0,
+  "min": -1000000,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Baja el coste de los hechizos de fuego."
+ },
+ "ars_nouveau:sauce.perk.manipulation_power": {
+  "nombre": "Poder: manipulación (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Puntos de daño para los hechizos de manipulación."
+ },
+ "ars_nouveau:sauce.perk.manipulation_resistance": {
+  "nombre": "Resistencia: manipulación (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Multiplica el daño de los hechizos de manipulación por 2^(−puntos/100): 100 puntos, la mitad."
+ },
+ "ars_nouveau:sauce.perk.mana_discount.manipulation": {
+  "nombre": "Descuento de maná: manipulación (Ars Nouveau)",
+  "base": 0,
+  "min": -1000000,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Baja el coste de los hechizos de manipulación."
+ },
+ "ars_nouveau:sauce.perk.necromancy_power": {
+  "nombre": "Poder: ánima (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Puntos de daño para los hechizos de ánima."
+ },
+ "ars_nouveau:sauce.perk.necromancy_resistance": {
+  "nombre": "Resistencia: ánima (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Multiplica el daño de los hechizos de ánima por 2^(−puntos/100): 100 puntos, la mitad."
+ },
+ "ars_nouveau:sauce.perk.mana_discount.necromancy": {
+  "nombre": "Descuento de maná: ánima (Ars Nouveau)",
+  "base": 0,
+  "min": -1000000,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Baja el coste de los hechizos de ánima."
+ },
+ "ars_nouveau:sauce.perk.water_power": {
+  "nombre": "Poder: agua (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Puntos de daño para los hechizos de agua."
+ },
+ "ars_nouveau:sauce.perk.water_resistance": {
+  "nombre": "Resistencia: agua (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Multiplica el daño de los hechizos de agua por 2^(−puntos/100): 100 puntos, la mitad."
+ },
+ "ars_nouveau:sauce.perk.mana_discount.water": {
+  "nombre": "Descuento de maná: agua (Ars Nouveau)",
+  "base": 0,
+  "min": -1000000,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Baja el coste de los hechizos de agua."
+ },
+ "ars_nouveau:sauce.perk.summon_power": {
+  "nombre": "Poder: invocación (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Puntos de daño para los hechizos de invocación."
+ },
+ "ars_nouveau:sauce.perk.summon_resistance": {
+  "nombre": "Resistencia: invocación (Ars Nouveau)",
+  "base": 0,
+  "min": -1000,
+  "max": 1000,
+  "formato": "numero",
+  "t": "Multiplica el daño de invocaciones por 2^(−puntos/100): 100 puntos, la mitad."
+ },
+ "ars_nouveau:sauce.perk.mana_discount.conjuration": {
+  "nombre": "Descuento de maná: invocación (Ars Nouveau)",
+  "base": 0,
+  "min": -1000000,
+  "max": 1,
+  "formato": "porcentaje",
+  "t": "Baja el coste de los hechizos de invocación."
+ },
+ "minecraft:generic.flying_speed": {
+  "nombre": "Velocidad al volar",
+  "base": 0.4,
+  "min": 0,
+  "max": 1024,
+  "formato": "porcentaje",
+  "t": "100 % es la velocidad normal de vuelo.",
+  "escala": 2.5
+ },
+ "modern_industrialization:quantum_armor": {
+  "nombre": "Piezas cuánticas",
+  "base": 0,
+  "min": 0,
+  "max": 4,
+  "formato": "numero",
+  "t": "Cada una da un 25 % de anular el golpe entero. Con 4, ninguno te afecta."
+ },
+ "justdirethings:phase": {
+  "nombre": "Atravesar bloques",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "sino",
+  "t": "Con su mejora puesta y energía."
+ },
+ "xycraft_machines:hover_flight": {
+  "nombre": "Vuelo del Hover Pack",
+  "base": 0,
+  "min": 0,
+  "max": 1,
+  "formato": "sino",
+  "t": "Vuelas mientras tenga energía."
+ }
+}}

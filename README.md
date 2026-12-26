@@ -38,6 +38,8 @@ Cerrar la ventana no cierra el programa: se queda en la bandeja esperando. Para 
 
 **Hechizos de Ars Nouveau:** desde el inicio. Hechizos ya hechos por temas, con su maná, su daño, lo que hace cada glifo y en qué libros, bastones, armas y torretas caben. **Crea el tuyo** comprueba cualquier combinación con las reglas del juego y calcula lo mismo con tu equipo. También tienen ficha los 188 glifos y todos los objetos que lanzan hechizos.
 
+**Armaduras y equipo:** desde el inicio. **Configurar** monta un equipo pieza a pieza, con sus encantamientos, hilos, módulos, gemas y afijos, y enseña al momento las estadísticas, las pasivas y cuánto te hace un golpe; se guardan todos los que quieras y se comparan entre sí. **Mi armadura** es la de Unobtainium por pasos. También están todas las armaduras del modpack y todo lo que se les puede poner. Con la partida conectada, trae las piezas que llevas puestas.
+
 **Encantamientos:** desde el inicio. Elige qué quieres encantar (espada, pico, casco…) y pulsa los niveles de cada uno para ver cuánto da. El botón **Mesa al 100** enseña en una maqueta dónde va cada estantería.
 
 **Cuando actualices ATM10**, entra en Ajustes y pulsa «Preparar otra vez».
@@ -73,7 +75,7 @@ Los generadores buscan ATM10 donde lo instala CurseForge. Si lo tienes en otro s
 | `ATM10_TUTORIALES` | Carpeta de los tutoriales |
 | `ATM10_SALIDA` | Dónde dejar los datos generados |
 
-Para repetir solo una parte: `npm run datos`, `npm run iconos` o `npm run interfaz`. `node tools/datos/comprobar.mjs` avisa si falta algo y `node tools/datos/comprobar-ruta.mjs` y `node tools/datos/comprobar-fichas.mjs`, si la ruta o las fichas citan algo que ya no existe. `npm run comprobar-ars` repasa que todos los hechizos se puedan escribir en el juego y quepan donde se recomienda. Si un cambio necesita que todo el mundo prepare los datos de nuevo, sube el número de `tools/formato.txt`.
+Para repetir solo una parte: `npm run datos`, `npm run iconos` o `npm run interfaz`. `node tools/datos/comprobar.mjs` avisa si falta algo y `node tools/datos/comprobar-ruta.mjs` y `node tools/datos/comprobar-fichas.mjs`, si la ruta o las fichas citan algo que ya no existe. `npm run comprobar-ars` repasa que todos los hechizos se puedan escribir en el juego y quepan donde se recomienda, y `npm run comprobar-equipo`, que no falte ninguna armadura. Si un cambio necesita que todo el mundo prepare los datos de nuevo, sube el número de `tools/formato.txt`.
 
 | Carpeta | Contenido |
 |---|---|

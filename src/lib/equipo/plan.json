@@ -1,0 +1,57 @@
+[
+  {"id":"netherite","nombre":"Netherite","icono":"minecraft:netherite_ingot","seccion":"parte-1-los-materiales-para-las-dos","pasos":[
+    {"id":"debris","texto":"Saca Ancient Debris en el Nether","detalle":"Entre Y 8 y 24, con pico de diamante.","objeto":"minecraft:ancient_debris"},
+    {"id":"lingotes-netherite","texto":"Junta los Netherite Ingot","detalle":"4 para las piezas. Si solo encuentras una plantilla de cada, 33 contando picos y copias.","objeto":"minecraft:netherite_ingot","lleva":[["minecraft:netherite_ingot",33]]},
+    {"id":"plantilla-netherite","texto":"Consigue el Netherite Upgrade","detalle":"En los cofres de un Bastion Remnant. Seguro en el cofre del tesoro.","objeto":"minecraft:netherite_upgrade_smithing_template","lleva":[["minecraft:netherite_upgrade_smithing_template",1]]},
+    {"id":"pico-netherite","texto":"Hazte el pico de netherite","detalle":"Sin él no puedes minar Allthemodium.","objeto":"minecraft:netherite_pickaxe","lleva":[["minecraft:netherite_pickaxe",1]]}
+  ]},
+  {"id":"allthemodium","nombre":"Allthemodium","icono":"allthemodium:allthemodium_ingot","seccion":"parte-1-los-materiales-para-las-dos","pasos":[
+    {"id":"plantilla-atm","texto":"Cepilla la plantilla de Allthemodium","detalle":"Suspicious Clay de una Ancient City. No rompas el bloque: usa el Brush.","objeto":"allthemodium:allthemodium_upgrade_smithing_template","lleva":[["allthemodium:allthemodium_upgrade_smithing_template",1]]},
+    {"id":"pico-atm","texto":"Haz el pico de Allthemodium","detalle":"El mineral está en los techos de las cuevas del Deep Dark, entre Y -64 y 10.","objeto":"allthemodium:allthemodium_pickaxe","lleva":[["allthemodium:allthemodium_pickaxe",1]]},
+    {"id":"pads","texto":"Haz dos Teleport Pad","detalle":"Uno lleva a la Mining Dimension (Overworld) y otro a The Other (Nether). Shift + clic derecho con las manos vacías.","objeto":"allthemodium:teleport_pad","lleva":[["allthemodium:teleport_pad",2]]},
+    {"id":"lingotes-atm","texto":"Junta los Allthemodium Ingot","detalle":"En la Mining Dimension, alrededor de Y 97. A mano: con quarry se pierde. 33 con una sola plantilla.","objeto":"allthemodium:allthemodium_ingot","lleva":[["allthemodium:allthemodium_ingot",33]]}
+  ]},
+  {"id":"vibranium","nombre":"Vibranium","icono":"allthemodium:vibranium_ingot","seccion":"parte-1-los-materiales-para-las-dos","pasos":[
+    {"id":"plantilla-vib","texto":"Cepilla la plantilla de Vibranium","detalle":"Suspicious Soul Sand de un bastión de tipo Treasure, en el Nether.","objeto":"allthemodium:vibranium_upgrade_smithing_template","lleva":[["allthemodium:vibranium_upgrade_smithing_template",1]]},
+    {"id":"lingotes-vib","texto":"Junta los Vibranium Ingot","detalle":"En The Other, entre Y 0 y 40, con pico de Allthemodium. 26 con una sola plantilla.","objeto":"allthemodium:vibranium_ingot","lleva":[["allthemodium:vibranium_ingot",26]]},
+    {"id":"pico-vib","texto":"Haz el pico de Vibranium","detalle":"Hace falta para el Unobtainium.","objeto":"allthemodium:vibranium_pickaxe","lleva":[["allthemodium:vibranium_pickaxe",1]]}
+  ]},
+  {"id":"unobtainium","nombre":"Unobtainium","icono":"allthemodium:unobtainium_ingot","seccion":"parte-1-los-materiales-para-las-dos","pasos":[
+    {"id":"plantilla-uno","texto":"Consigue la plantilla de Unobtainium","detalle":"The Other, bioma Warped Forest: la suelta el Trial Spawner de la sala Library del Dungeon.","objeto":"allthemodium:unobtainium_upgrade_smithing_template","lleva":[["allthemodium:unobtainium_upgrade_smithing_template",1]]},
+    {"id":"lingotes-uno","texto":"Junta 4 Unobtainium Ingot","detalle":"En el End, bioma End Highlands, en el suelo de las islas.","objeto":"allthemodium:unobtainium_ingot","lleva":[["allthemodium:unobtainium_ingot",4]]}
+  ]},
+  {"id":"forja","nombre":"Mejora las piezas","icono":"minecraft:smithing_table","ruta":"normal","seccion":"parte-2a-armadura-normal","pasos":[
+    {"id":"n-netherite","texto":"Diamante → Netherite","detalle":"En la Smithing Table: plantilla + pieza + 1 lingote. Empieza por la pechera y las botas.","objeto":"minecraft:netherite_chestplate"},
+    {"id":"n-atm","texto":"Netherite → Allthemodium","detalle":"Igual, con la plantilla y el lingote de Allthemodium.","objeto":"allthemodium:allthemodium_chestplate"},
+    {"id":"n-vib","texto":"Allthemodium → Vibranium","detalle":"Igual, con la plantilla y el lingote de Vibranium.","objeto":"allthemodium:vibranium_chestplate"},
+    {"id":"n-uno","texto":"Vibranium → Unobtainium","detalle":"Igual, con la plantilla y el lingote de Unobtainium.","objeto":"allthemodium:unobtainium_chestplate"}
+  ]},
+  {"id":"ars","nombre":"De diamante a elemental","icono":"ars_nouveau:enchanting_apparatus","ruta":"arcanist","seccion":"parte-2b-armadura-arcanist","pasos":[
+    {"id":"a-battlemage","texto":"Diamante → Battlemage","detalle":"En el Enchanting Apparatus, con 4 Magebloom Fiber en los pedestales.","objeto":"ars_nouveau:battlemage_robes"},
+    {"id":"a-tier3","texto":"Súbelas a Tier 2 y Tier 3","detalle":"Tier 2: 2 Blaze Rod y 2.500 de Source. Tier 3: 2 Ender Pearl, 1 Chorus Fruit y 5.000 de Source.","objeto":"minecraft:chorus_fruit"},
+    {"id":"a-chimera","texto":"Mata a la Wilden Chimera","detalle":"Con una basta para las 4 piezas. Rompe bloques: hazlo lejos de tu base.","objeto":"ars_nouveau:wilden_tribute","lleva":[["ars_nouveau:wilden_tribute",1]]},
+    {"id":"a-mastery","texto":"Haz los Mark of Mastery","detalle":"Imbuement Chamber con el Wilden Tribute y las 8 esencias. Salen 5 y las esencias no se gastan.","objeto":"ars_elemental:mark_of_mastery","lleva":[["ars_elemental:mark_of_mastery",4]]},
+    {"id":"a-elemental","texto":"Tier 3 → Elemental","detalle":"1 Mark of Mastery, 1 Netherite Ingot y 2 Earth Essence por pieza. 7.000 de Source.","objeto":"ars_elemental:earth_robes"}
+  ]},
+  {"id":"forja-ars","nombre":"Mejora las piezas","icono":"minecraft:smithing_table","ruta":"arcanist","seccion":"parte-2b-armadura-arcanist","pasos":[
+    {"id":"a-atm","texto":"Elemental → Allthemodium","detalle":"En la Smithing Table: plantilla + pieza + 1 lingote.","objeto":"allthearcanistgear:allthemodium_robes"},
+    {"id":"a-vib","texto":"Allthemodium → Vibranium","detalle":"Igual, con la plantilla y el lingote de Vibranium.","objeto":"allthearcanistgear:vibranium_robes"},
+    {"id":"a-uno","texto":"Vibranium → Unobtainium","detalle":"Igual, con la plantilla y el lingote de Unobtainium.","objeto":"allthearcanistgear:unobtainium_robes"}
+  ]},
+  {"id":"maximo","nombre":"Déjala al máximo","icono":"minecraft:enchanting_table","seccion":"parte-3-dejarla-al-maximo","pasos":[
+    {"id":"m-pinnacle","texto":"Sube a World Tier Pinnacle","detalle":"Sin él, la mesa no llega a 100 de Eterna.","objeto":"apotheosis:gem"},
+    {"id":"m-encantar","texto":"Encanta las 4 piezas","detalle":"Con la pieza limpia y la tercera opción. Lo que falte, con libros en el yunque.","objeto":"minecraft:enchanting_table"},
+    {"id":"m-reforjar","texto":"Reforja a Mythic","detalle":"3 Godforged Pearl, 5 Sigil of Rebirth y 50 niveles. Hay un 5 % de sacar 4 engarces.","objeto":"apotheosis:reforging_table"},
+    {"id":"m-gemas","texto":"Pon las gemas","detalle":"En la Smithing Table. Endersurge primero: sube todos los encantamientos.","objeto":"minecraft:smithing_table"}
+  ]},
+  {"id":"spellweave","nombre":"Un hilo en cada pieza","icono":"ars_nouveau:blank_thread","ruta":"normal","seccion":"parte-3-dejarla-al-maximo","pasos":[
+    {"id":"s-spellweave","texto":"Ponle Spellweave a las 4 piezas","detalle":"Es un encantamiento de Ars Additions: abre un hueco de hilo. En el Enchanting Apparatus sale hasta nivel III.","objeto":"ars_nouveau:enchanting_apparatus"},
+    {"id":"s-subir","texto":"Súbelo a VI","detalle":"Juntando dos iguales en el yunque. El nivel IV da un hueco de nivel 4, que ya vale para Flight, y el VI, uno de nivel 5.","objeto":"minecraft:anvil"},
+    {"id":"s-hilo","texto":"Pon un hilo en cada pieza","detalle":"En la Alteration Table: True Sight, Flight, Vitality y Starbuncle.","objeto":"ars_nouveau:alteration_table"}
+  ]},
+  {"id":"hilos","nombre":"Ponle los hilos","icono":"ars_nouveau:blank_thread","ruta":"arcanist","seccion":"parte-3-dejarla-al-maximo","pasos":[
+    {"id":"h-blank","texto":"Haz 12 Blank Thread","detalle":"6 Magebloom Fiber y 3 Gold Nugget cada uno.","objeto":"ars_nouveau:blank_thread","lleva":[["ars_nouveau:blank_thread",12]]},
+    {"id":"h-hilos","texto":"Conviértelos en el Enchanting Apparatus","detalle":"No gasta Source. En «Configurar» tienes cuál va en cada pieza.","objeto":"ars_nouveau:enchanting_apparatus"},
+    {"id":"h-poner","texto":"Ponlos en la Alteration Table","detalle":"En orden: el primero va al hueco de más nivel. Retira la pieza para que se apliquen.","objeto":"ars_nouveau:alteration_table"}
+  ]}
+]

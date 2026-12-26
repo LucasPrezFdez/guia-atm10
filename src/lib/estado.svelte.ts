@@ -23,6 +23,7 @@ export type Ruta =
   | { p: 'ruta'; etapa?: string }
   | { p: 'encantamientos'; grupo?: Grupo; busca?: string }
   | { p: 'hechizos'; vista?: 'hechizos' | 'crear' | 'glifos' | 'objetos' | 'mana'; tema?: string; id?: string; busca?: string; glifos?: string[] }
+  | { p: 'equipo'; vista?: 'armar' | 'mia' | 'todas' | 'mejoras'; id?: string; busca?: string }
   | { p: 'bosses'; id?: string }
   | { p: 'glosario' }
   | { p: 'jugador' }

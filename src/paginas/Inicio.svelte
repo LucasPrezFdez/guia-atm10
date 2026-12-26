@@ -89,6 +89,11 @@
       </section>
     </div>
 
+    <button class="tema libro" style:--f={fondo('cat-herramientas')} onclick={() => { suena('pagina'); ir({ p: 'equipo' }); }}>
+      <Icono clave="i/minecraft:armor_stand" tam={64} />
+      <span><b>Armaduras y equipo</b><i>Monta tu armadura pieza a pieza y mira al momento qué da y qué hace. Con todas las del modpack</i></span>
+      <span class="muestra">{#each ['allthemodium:unobtainium_helmet', 'allthearcanistgear:unobtainium_robes', 'mekanism:mekasuit_bodyarmor', 'minecraft:netherite_leggings', 'iceandfire:dragonsteel_fire_boots'] as o (o)}<Icono clave={'i/' + o} tam={48} />{/each}</span>
+    </button>
     <button class="tema libro" style:--f={fondo('cat-dimensiones')} onclick={() => { suena('pagina'); ir({ p: 'bosses' }); }}>
       <Icono clave="i/minecraft:wither_skeleton_skull" tam={64} />
       <span><b>Bosses</b><i>{JEFES.length} fichas: su vida, su daño, sus ataques, qué sueltan y cómo ganarles</i></span>

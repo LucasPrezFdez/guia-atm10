@@ -23,6 +23,8 @@ Orígenes, **solo lectura** (`<CurseForge>` es la carpeta `curseforge/minecraft`
 
 `src/lib/ars/` es la guía de hechizos de Ars Nouveau: `glifos.json` (fichas con sus medidas), `lanzadores.json` (objetos que lanzan hechizos), `mana.json` (reglas, maná y focos), `hechizos.json` (hechizos hechos) y `motor.ts`, con las reglas del mod: qué se puede juntar, cuánto cuesta, qué hace y dónde cabe. Las cifras salen del código y la configuración de ATM10 8.7: hay que repasarlas al actualizar. `npm run comprobar-ars` valida cada hechizo con ese mismo motor.
 
+`src/lib/equipo/` son las armaduras: `conjuntos.json` (piezas con sus atributos, pasivas y bonus), `mejoras.json` (hilos, módulos, augments…), `reglas.json` (gemas, afijos, encantamientos y atributos), `plan.json` (los pasos de la armadura de Unobtainium), `de-serie.json` (equipos con los que se empieza) y `motor.ts`, que lo suma todo. Las cifras salen del código y la configuración de ATM10 8.7: hay que repasarlas al actualizar. Los equipos de cada uno se guardan en `localStorage` con la clave `equipos`. `npm run comprobar-equipo` avisa si falta alguna armadura de las etiquetas del modpack.
+
 - Claves: `b/<jefe>`, `c/<concepto>`, `o/<objeto>`, `t/<tutorial>[#sección]`. Cualquier elemento con `data-ficha` abre la ventana rápida con un clic o con la tecla de crafteo; con `data-obj`, solo con la tecla.
 - `alias` vale en todos los tutoriales y `porTutorial` solo en el suyo; los dos mandan sobre el enlace que sale solo del nombre.
 - En los tutoriales enlaza `enlazaHoja` al pintarlos (`src/lib/fichas.svelte.ts`); en el resto de textos, el componente `Texto`.

@@ -3,6 +3,7 @@
   import { api } from '../lib/api';
   import { buscarEncantamientos } from '../lib/encantamientos';
   import { buscarGlifos, buscarHechizos, TIPOS } from '../lib/ars/ars.svelte';
+  import { cargarEquipo, equipoDatos } from '../lib/equipo/equipo.svelte';
   import { CONCEPTOS, danoDe, JEFES, vidaDe } from '../lib/fichas.svelte';
   import { ir, nav, nombreMod, type Ruta } from '../lib/estado.svelte';
   import { modal } from '../lib/acciones';
@@ -17,7 +18,7 @@
   let sel = $state(0);
   let campo: HTMLInputElement;
   let lista = $state<HTMLElement>();
-  onMount(() => { campo.focus(); campo.setSelectionRange(q.length, q.length); });
+  onMount(() => { cargarEquipo().catch(() => {}); campo.focus(); campo.setSelectionRange(q.length, q.length); });
 
   // Intro antes de que lleguen los resultados: se abre el primero en cuanto lleguen, no uno de la búsqueda anterior
   let buscado = '', intro = false;
@@ -42,6 +43,9 @@
   // Los tutoriales que llevan la búsqueda en el nombre van primero; los que solo la citan, al final
   const plano = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const casa = (x: { nombre: string; alias: string[] }) => { const b = plano(q.trim()); return b.length > 1 && [x.nombre, ...x.alias].some((n) => plano(n).includes(b)); };
+  const pideEquipo = $derived(/^(armaduras?|equipo|armor)$/i.test(q.trim()));
+  const arm = $derived<Fila[]>(!r ? [] : pideEquipo ? [{ clave: 'equipo', nombre: 'Armaduras y equipo', sub: 'Todas las del modpack, y monta la tuya', icono: 'i/minecraft:armor_stand', ruta: { p: 'equipo' } }]
+    : (equipoDatos()?.conjuntos ?? []).filter((c) => casa({ nombre: c.nombre, alias: [] })).slice(0, 6).map((c) => ({ clave: 'a' + c.id, nombre: c.nombre, sub: 'Armadura de ' + nombreMod(c.mod), icono: 'i/' + (c.piezas.find((z) => z.h === 'chestplate') ?? c.piezas[0]).id, ruta: { p: 'equipo', vista: 'todas', id: c.id } })));
   const pideJefes = $derived(/^(boss(es)?|jefes?)$/i.test(q.trim()));
   const jef = $derived<Fila[]>(!r ? [] : pideJefes ? [{ clave: 'bosses', nombre: 'Bosses', sub: 'Todos, con su vida, su daño y sus ataques', icono: 'i/minecraft:wither_skeleton_skull', ruta: { p: 'bosses' } }]
     : JEFES.filter(casa).slice(0, 6).map((j) => ({ clave: 'b' + j.id, nombre: j.nombre, sub: [vidaDe(j) && 'Vida: ' + vidaDe(j), danoDe(j) && 'Daño: ' + danoDe(j)].filter(Boolean).join(' · '), icono: 'i/' + j.icono, ruta: { p: 'bosses', id: j.id } })));
@@ -49,7 +53,7 @@
   const grupos = $derived.by(() => {
     const b = plano(q.trim()), directos = tut.filter((t) => plano(t.nombre).includes(b)), citan = tut.filter((t) => !directos.includes(t));
     let ini = 0;
-    return [{ t: 'Bosses', l: jef }, { t: 'Tutoriales', l: directos }, { t: 'Cómo se hace', l: con }, { t: 'Encantamientos', l: enc }, { t: 'Hechizos y glifos de Ars', l: hec }, { t: 'Objetos', l: obj }, { t: 'Misiones', l: mis }, { t: 'También sale en', l: citan }].map((g) => { const x = { ...g, ini }; ini += g.l.length; return x; });
+    return [{ t: 'Bosses', l: jef }, { t: 'Tutoriales', l: directos }, { t: 'Cómo se hace', l: con }, { t: 'Armaduras', l: arm }, { t: 'Encantamientos', l: enc }, { t: 'Hechizos y glifos de Ars', l: hec }, { t: 'Objetos', l: obj }, { t: 'Misiones', l: mis }, { t: 'También sale en', l: citan }].map((g) => { const x = { ...g, ini }; ini += g.l.length; return x; });
   });
   const todas = $derived(grupos.flatMap((g) => g.l));
 
