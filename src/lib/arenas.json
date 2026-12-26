@@ -1,0 +1,717 @@
+{
+ "metodos": [
+  {
+   "nombre": "Ojos de Cataclysm",
+   "icono": "cataclysm:mech_eye",
+   "para": "Empieza por aquí: es barato, no se gasta y llega lejísimos. Cada ojo apunta a su arena.",
+   "pasos": [
+    "Fabrica el ojo de la arena que buscas. Todos llevan un Ender Eye en el centro.",
+    "Ve a la dimensión de esa arena. En otra, el ojo no sale volando.",
+    "Clic derecho: el ojo vuela hacia la arena. Camina en esa dirección.",
+    "Repite cada varios cientos de bloques para corregir el rumbo.",
+    "Si el ojo ya no se aleja 12 bloques, estás encima del punto de la estructura."
+   ],
+   "datos": [
+    "No se rompe ni se gasta al lanzarlo: con uno te vale para siempre. Espera de 3 segundos entre lanzamientos.",
+    "Alcance mucho mayor que la brújula: busca hasta 100 zonas de generación a la redonda, no 100 chunks.",
+    "Apunta a la más cercana aunque ya la hayas explorado. Para otra, aléjate mucho o usa Search for Next de la brújula.",
+    "No da coordenadas ni distancia.",
+    "Eye of Desert: Cursed Pyramid. Eye of Mech: Ancient Factory. Eye of Abyss: Sunken City. Eye of Void: Ruined Citadel. Eye of Flame: Burning Arena. Eye of Curse: Frosted Prison. Eye of Storm: Acropolis. Eye of Monstrous: Soul Black Smith."
+   ]
+  },
+  {
+   "nombre": "Explorer's Compass",
+   "icono": "explorerscompass:explorerscompass",
+   "para": "La más cómoda si vas a buscar varias: te da las coordenadas exactas. Es cara de fabricar.",
+   "pasos": [
+    "Fabrícala: Recovery Compass en el centro, 4 Enderium Gear en cruz y 4 Netherite Ingot en las esquinas.",
+    "Ve a la dimensión de la arena: la brújula solo busca en la dimensión donde estás.",
+    "Clic derecho con ella en la mano y escribe el nombre en el buscador, por ejemplo Acropolis. Con @cataclysm sale todo lo del mod.",
+    "Elige la arena y pulsa Search (o doble clic en ella). Con la brújula en la mano verás Coordinates (X, Z) y Distance.",
+    "Sigue la aguja o ve directo a esas coordenadas.",
+    "¿Ya la has saqueado? Abre la brújula y pulsa Search for Next. Si sale Not Found, muévete unos 2.000 bloques y busca otra vez."
+   ],
+   "datos": [
+    "Busca hasta unos 5.000 bloques, pero salta de zona en zona. Solo es seguro que mire todo lo que hay a unos 1.600-2.500 bloques, según la arena.",
+    "No gasta niveles ni durabilidad.",
+    "Da X y Z, no la altura. El punto es la esquina del chunk donde empieza la estructura, no la sala del jefe.",
+    "Search for Next se salta hasta 100 estructuras ya encontradas. Agachado + clic derecho borra la búsqueda y esa lista."
+   ]
+  },
+  {
+   "nombre": "Nature's Compass",
+   "icono": "naturescompass:naturescompass",
+   "para": "Plan B: te lleva al bioma de la arena cuando aún no tienes la otra brújula o te sale Not Found.",
+   "pasos": [
+    "Fabrícala: Compass en el centro, 4 troncos (cualquier log) en cruz y 4 saplings en las esquinas.",
+    "Ve a la dimensión del bioma.",
+    "Clic derecho, escribe el bioma, elígelo y pulsa Search.",
+    "Ve a las coordenadas y, ya allí, usa el ojo o la Explorer's Compass.",
+    "Si no hay suerte, pulsa Search for Next para ir a otro sitio con ese bioma."
+   ],
+   "datos": [
+    "Alcance real: unos 7.000 bloques a la redonda. No gasta niveles ni durabilidad.",
+    "Biomas: Desert (Cursed Pyramid), Snowy Plains (Frosted Prison), Warm Ocean (Acropolis), cualquier Deep Ocean (Sunken City), Nether Wastes (Burning Arena), End Highlands o End Midlands (Ruined Citadel).",
+    "El bioma no asegura que la arena esté ahí, solo que puede estar."
+   ]
+  },
+  {
+   "nombre": "Volver: Waystone y JourneyMap",
+   "icono": "waystones:waystone",
+   "para": "Para volver a una arena ya encontrada sin repetir el viaje.",
+   "pasos": [
+    "Al llegar, marca el sitio en JourneyMap: abre el mapa con J, pon el cursor encima y pulsa B (Create Waypoint).",
+    "Pon un Waystone junto a la entrada, fuera de la zona de pelea, y haz clic derecho para activarlo.",
+    "Ten otro Waystone activado en casa.",
+    "Viaja de uno a otro con clic derecho en el Waystone, o desde cualquier sitio con un Warp Scroll o un Warp Stone."
+   ],
+   "datos": [
+    "Waystone: 1 Warp Stone, 3 Stone Bricks y 3 Obsidian. El Warp Stone: 1 Emerald, 4 Ender Pearl y 4 Amethyst Shard.",
+    "Warp Scroll (salen 3): 3 Paper, 1 Ender Pearl, 2 Ink Sac y 3 Gold Nugget. Se gasta al usarlo.",
+    "Viajar no cuesta experiencia: el pack tiene los costes desactivados.",
+    "Mejor Waystone que Warp Plate: las placas van por parejas y tienes que llevar un Attuned Shard de una a otra."
+   ]
+  }
+ ],
+ "arenas": [
+  {
+   "id": "ancient-remnant",
+   "lugar": "Cursed Pyramid",
+   "estructura": "cataclysm:cursed_pyramid",
+   "brujula": "Cursed Pyramid",
+   "ojo": "cataclysm:desert_eye",
+   "biomas": [
+    "Desert"
+   ],
+   "altura": "Puerta a ras de suelo. Sala del jefe unos 31-34 bloques por debajo del suelo. La punta está unos 48 por encima.",
+   "tamano": "89 x 89 (107 con los obeliscos), 88 de alto: 49 fuera y 39 bajo tierra",
+   "separacion": "Como mucho una por zona de 1.280 x 1.280 bloques",
+   "reconocer": "Una pirámide enorme de Smooth Sandstone, de casi 50 bloques de alto, con dos obeliscos delante de la puerta.",
+   "lleva": [
+    {
+     "o": "cataclysm:desert_eye",
+     "por": "te guía hasta la pirámide"
+    },
+    {
+     "o": "minecraft:brush",
+     "por": "cepillar la Suspicious Sand y sacar el collar"
+    },
+    {
+     "o": "minecraft:diamond_pickaxe",
+     "por": "abrir el techo por la punta"
+    },
+    {
+     "o": "minecraft:water_bucket",
+     "por": "frenar la caída si no puedes volar"
+    },
+    {
+     "o": "minecraft:torch",
+     "por": "ver en el pozo y en la sala"
+    }
+   ],
+   "pasos": [
+    {
+     "t": "Encuentra la pirámide",
+     "d": "Ve a un Desert y sigue el Eye of Desert. Te lleva a una esquina de la pirámide. Es enorme: se ve de lejos.",
+     "o": "cataclysm:desert_eye"
+    },
+    {
+     "t": "Sube a la punta",
+     "d": "No entres por la puerta. Vuela o sube por la pared de fuera, que tiene forma de escalera, hasta arriba del todo.",
+     "o": "minecraft:smooth_sandstone"
+    },
+    {
+     "t": "Pica el techo",
+     "d": "Baja 3 bloques desde la punta por un lado y pica hacia abajo. A los 3 bloques sales al hueco del pozo central. Ojo: la caída es de unos 76 bloques.",
+     "o": "minecraft:diamond_pickaxe"
+    },
+    {
+     "t": "Coge el collar",
+     "d": "Unos 22 bloques por debajo de la punta hay dos huecos en las paredes del pozo, uno frente al otro. Cepilla toda su Suspicious Sand: 1 bloque de un hueco y 4 del otro dan siempre el Necklace of the Desert.",
+     "o": "cataclysm:necklace_of_the_desert"
+    },
+    {
+     "t": "Baja al fondo",
+     "d": "Sigue bajando por el pozo, unos 60 bloques más. Acaba dentro de la sala grande del jefe, que tiene forma de cruz.",
+     "o": "minecraft:water_bucket"
+    },
+    {
+     "t": "Busca al jefe",
+     "d": "Está al final de uno de los brazos, a unos 36 bloques del centro. A sus lados hay un Kobolediator dormido y un Wadjet: mátalos antes.",
+     "o": "cataclysm:remnant_skull"
+    },
+    {
+     "t": "Despiértalo",
+     "d": "Haz clic derecho en él con el Necklace of the Desert. Se gasta.",
+     "o": "cataclysm:necklace_of_the_desert"
+    }
+   ],
+   "atajo": "Entra por la punta: baja 3 bloques, pica 3 hacia abajo y déjate caer por el pozo central, que llega abierto hasta la sala del jefe. El collar está de camino. Desde los pisos de abajo no puedes picar: el suelo y las paredes del pozo llevan Dungeon Block, que no se rompe.",
+   "ojo_con": [
+    "El pozo mide unos 76 bloques. Lleva vuelo, Slow Falling o un Water Bucket.",
+    "No piques la Suspicious Sand ni el bloque de debajo: pierdes lo que lleva dentro. Usa el Brush.",
+    "Si entras por la puerta hay trampas por todas partes: suelos que se caen, bloques que echan fuego y dardos de veneno.",
+    "Dentro hay muchos Koboleton, 3 Wadjet y 3 Kobolediator."
+   ],
+   "minijefes": [
+    "kobolediator",
+    "wadjet"
+   ]
+  },
+  {
+   "id": "the-harbinger",
+   "lugar": "Ancient Factory",
+   "estructura": "cataclysm:ancient_factory",
+   "brujula": "Ancient Factory",
+   "ojo": "cataclysm:mech_eye",
+   "biomas": [
+    "Lush Caves",
+    "Dripstone Caves",
+    "Deep Dark"
+   ],
+   "altura": "Siempre igual: puerta en Y -25, jefe en Y -26, techo en Y -1",
+   "tamano": "103 x 59, unos 30 de alto (de Y -30 a Y -1)",
+   "separacion": "Como mucho una por zona de 1.792 x 1.792 bloques",
+   "reconocer": "En la superficie no se ve nada. Bajo tierra es un edificio cerrado, forrado de Dungeon Block, con una sola puerta muy grande de Deepslate Bricks.",
+   "lleva": [
+    {
+     "o": "cataclysm:mech_eye",
+     "por": "te guía hasta la fábrica"
+    },
+    {
+     "o": "minecraft:nether_star",
+     "por": "despertar al jefe (se gasta 1)"
+    },
+    {
+     "o": "minecraft:diamond_pickaxe",
+     "por": "bajar y rodear la fábrica"
+    },
+    {
+     "o": "minecraft:torch",
+     "por": "marcar el camino y ver"
+    },
+    {
+     "o": "minecraft:milk_bucket",
+     "por": "quitarte el Wither en la pelea"
+    }
+   ],
+   "pasos": [
+    {
+     "t": "Encuentra la zona",
+     "d": "Usa el Eye of Mech desde la superficie y síguelo. Cuando el ojo ya no se aleje y baje hacia el suelo, estás a menos de 12 bloques del punto. Marca justo donde se hunde.",
+     "o": "cataclysm:mech_eye"
+    },
+    {
+     "t": "Baja a Y -25",
+     "d": "Cava hacia abajo en ese punto hasta Y -25: cae pegado a la pared de la puerta, por fuera. Si topas con Dungeon Block sobre Y -1, es el techo y no se rompe: apártate unos bloques y sigue.",
+     "o": "minecraft:diamond_pickaxe"
+    },
+    {
+     "t": "Busca la puerta",
+     "d": "Mira a la pared y ve hacia tu izquierda, unos 58 bloques. Ahí está la única puerta, de unos 11 bloques de ancho, con el suelo en Y -25. Si no aparece, sigue la pared rodeando la fábrica: solo hay una.",
+     "o": "minecraft:deepslate_bricks"
+    },
+    {
+     "t": "Entra y gira a la derecha",
+     "d": "Entra recto unos 28 bloques hasta la nave grande. Allí gira a la derecha: el jefe está al fondo, a unos 85 bloques.",
+     "o": "minecraft:torch"
+    },
+    {
+     "t": "Pasa al Prowler",
+     "d": "The Prowler está en medio de la nave, unos 30 bloques después del giro. Mátalo antes de despertar al jefe.",
+     "o": "cataclysm:the_prowler_spawn_egg"
+    },
+    {
+     "t": "Despierta al jefe",
+     "d": "Está apagado en un hueco de la pared del fondo. Haz clic derecho en él con 1 Nether Star.",
+     "o": "minecraft:nether_star"
+    }
+   ],
+   "atajo": "No se puede entrar picando: suelo, paredes y techo llevan una capa de Dungeon Block, que no se rompe. Lo más rápido es cavar donde se hunde el Eye of Mech hasta Y -25, ir a la izquierda unos 58 bloques mirando a la pared y entrar por la puerta. Dentro está todo abierto hasta el jefe.",
+   "ojo_con": [
+    "The Prowler y hasta 12 The Watcher repartidos por la fábrica.",
+    "Hay lava dentro, sobre todo en el lado de la puerta. Mira dónde pisas.",
+    "Cavas cerca de cuevas grandes: cuidado con caídas, y con el Warden si es un Deep Dark."
+   ],
+   "minijefes": [
+    "the-prowler"
+   ]
+  },
+  {
+   "id": "the-leviathan",
+   "lugar": "Sunken City",
+   "estructura": "cataclysm:sunken_city",
+   "brujula": "Sunken City",
+   "ojo": "cataclysm:abyss_eye",
+   "biomas": [
+    "Deep Ocean",
+    "Deep Lukewarm Ocean",
+    "Deep Cold Ocean",
+    "Deep Frozen Ocean"
+   ],
+   "altura": "La cúpula asoma hasta Y 93-107. Entrada a Y 25-40. Altar a Y -12.",
+   "tamano": "232 x 159 x 126 bloques",
+   "separacion": "Como mucho una por zona de 1.600 x 1.600 bloques",
+   "reconocer": "Una cúpula de Stone Bricks y Andesite cubierta de agua que sobresale unos 30 bloques del mar; el resto de la ciudad está debajo.",
+   "lleva": [
+    {
+     "o": "cataclysm:abyss_eye",
+     "por": "te lleva a la Sunken City"
+    },
+    {
+     "o": "minecraft:iron_pickaxe",
+     "por": "abrir un agujero en la cúpula"
+    },
+    {
+     "o": "minecraft:heart_of_the_sea",
+     "por": "para el Abyssal Sacrifice; no lo sueltan los mobs de allí"
+    },
+    {
+     "o": "minecraft:diamond_block",
+     "por": "para el Abyssal Sacrifice, con 1 bloque de hierro, oro, esmeralda y amatista"
+    },
+    {
+     "o": "minecraft:crafting_table",
+     "por": "juntar el Abyssal Sacrifice allí mismo"
+    },
+    {
+     "o": "minecraft:potion",
+     "por": "respiración acuática: el altar y la pelea están bajo el agua"
+    }
+   ],
+   "pasos": [
+    {
+     "t": "Prepara la receta",
+     "d": "Lleva 1 bloque de hierro, oro, esmeralda, diamante y amatista, y 1 Heart of the Sea. Lo demás lo sueltan los mobs de la ciudad.",
+     "o": "minecraft:heart_of_the_sea"
+    },
+    {
+     "t": "Encuentra la ciudad",
+     "d": "Lanza el Eye of Abyss y síguelo hasta un océano profundo. Busca la cúpula que sale del agua.",
+     "o": "cataclysm:abyss_eye"
+    },
+    {
+     "t": "Entra",
+     "d": "Por arriba: rompe el centro de la cúpula (ver atajo). O bucea hasta la puerta grande, a Y 25-40, en el extremo del pasillo más largo: desde ahí es todo recto hasta el pozo central, unos 90 bloques.",
+     "o": "minecraft:iron_pickaxe"
+    },
+    {
+     "t": "Consigue el Athame",
+     "d": "Mata a un Deepling Priest o un Deepling Warlock: siempre suelta 1 Athame. Hay 4 en la ciudad, y uno está en el pasillo recto, a unos 15 bloques del pozo.",
+     "o": "cataclysm:athame"
+    },
+    {
+     "t": "Coral Chunk y concha",
+     "d": "Mata a un Coralssus: siempre suelta 1 Coral Chunk. Hay uno en ese mismo pasillo, más cerca de la puerta. La Nautilus Shell la suelta siempre cualquier Deepling normal.",
+     "o": "cataclysm:coral_chunk"
+    },
+    {
+     "t": "Baja al altar",
+     "d": "Fabrica el Abyssal Sacrifice y tírate al pozo del centro, bajo la cúpula. El Altar of Abyss está justo en medio del fondo, a Y -12: unos 34 bloques bajo el agua.",
+     "o": "cataclysm:altar_of_abyss"
+    },
+    {
+     "t": "Invoca",
+     "d": "Haz clic derecho en el altar con el Abyssal Sacrifice, sin agacharte. The Leviathan sale a los 6 segundos.",
+     "o": "cataclysm:abyssal_sacrifice"
+    }
+   ],
+   "atajo": "Ponte en el centro de la cúpula (Y 93), rompe el único bloque de grosor que tiene y déjate caer: son 70 bloques de aire hasta el agua del pozo, sin nada en medio, y el altar está justo debajo.",
+   "ojo_con": [
+    "Hay unos 80 mobs: Deepling, Deepling Angler, Deepling Brute, Deepling Priest o Warlock y Coralssus.",
+    "Si no caes por el centro puedes dar contra el suelo de piedra de alrededor del pozo.",
+    "Las paredes y el suelo del pozo llevan Dungeon Block, que no se rompe: no intentes entrar picando por un lado o por debajo.",
+    "En el pozo hay columnas de burbujas que te mueven: nada por el centro."
+   ],
+   "minijefes": [
+    "coralssus"
+   ]
+  },
+  {
+   "id": "maledictus",
+   "lugar": "Frosted Prison",
+   "estructura": "cataclysm:frosted_prison",
+   "brujula": "Frosted Prison",
+   "ojo": "cataclysm:cursed_eye",
+   "biomas": [
+    "Snowy Plains"
+   ],
+   "altura": "Entrada unos 14 bloques sobre la nieve. Puerta y Cursed Tombstone unos 11 bajo la superficie.",
+   "tamano": "unos 115 x 130 x 115 bloques",
+   "separacion": "Como mucho una por zona de 1.280 x 1.280 bloques",
+   "reconocer": "Una fortaleza enorme de Stone Bricks y Frosted Stone Bricks sobre un monte nevado, con una torre que sube casi 100 bloques.",
+   "lleva": [
+    {
+     "o": "cataclysm:cursed_eye",
+     "por": "te señala la Frosted Prison"
+    },
+    {
+     "o": "cataclysm:strange_key",
+     "por": "abre la Door of Seal; si no tienes, la consigues dentro"
+    },
+    {
+     "o": "minecraft:water_bucket",
+     "por": "para bajar el foso de 20 bloques sin daño"
+    },
+    {
+     "o": "minecraft:torch",
+     "por": "para marcar el camino de vuelta"
+    },
+    {
+     "o": "minecraft:shield",
+     "por": "contra los Draugr del camino"
+    }
+   ],
+   "pasos": [
+    {
+     "t": "Encuentra la prisión",
+     "d": "Usa el Eye of Curse en el Overworld y síguelo. Siempre está en Snowy Plains, y la torre se ve desde lejos.",
+     "o": "cataclysm:cursed_eye"
+    },
+    {
+     "t": "Sube por la escalera",
+     "d": "Rodea el monte hasta ver una escalera de piedra larga y recta que sale de la nieve. Sube unos 14 bloques y sigue recto hacia dentro.",
+     "o": "cataclysm:frosted_stone_bricks"
+    },
+    {
+     "t": "Baja al foso",
+     "d": "Dentro, ve siempre hacia abajo. Llegas a un piso con un gran foso de unos 20 bloques: baja por las escaleras de su esquina o salta con agua.",
+     "o": "minecraft:water_bucket"
+    },
+    {
+     "t": "Consigue la Strange Key",
+     "d": "En el fondo hay una sala larga. En una punta está la Door of Seal y en la otra, a unos 45 bloques en línea recta, hay un Aptrgangr. Mátalo: suelta siempre la Strange Key.",
+     "o": "cataclysm:strange_key"
+    },
+    {
+     "t": "Abre la Door of Seal",
+     "d": "Haz clic derecho en la puerta con la Strange Key en la mano. Tarda unos 7 segundos en abrirse. Mide 5 bloques de ancho.",
+     "o": "cataclysm:door_of_seal"
+    },
+    {
+     "t": "Toca la Cursed Tombstone",
+     "d": "Cruza la sala todo recto, unos 45 bloques desde la puerta y casi al mismo nivel. Haz clic derecho en la Cursed Tombstone y Maledictus sale a los 3 segundos.",
+     "o": "cataclysm:cursed_tombstone"
+    }
+   ],
+   "atajo": "Salta al foso con un cubo de agua: caes al lado de la sala de la puerta. No intentes picar hasta la tumba: la sala del jefe está forrada de un bloque irrompible y solo se entra por la Door of Seal.",
+   "ojo_con": [
+    "Hay Draugr, Royal Draugr y Elite Draugr por toda la prisión.",
+    "Hay 6 Aptrgangr en total. Con matar uno te vale: todos sueltan la Strange Key.",
+    "Carámbanos en los techos: no te pares debajo.",
+    "El foso tiene unos 20 bloques de caída."
+   ],
+   "minijefes": [
+    "aptrgangr"
+   ]
+  },
+  {
+   "id": "scylla",
+   "lugar": "Acropolis",
+   "estructura": "cataclysm:acropolis",
+   "brujula": "Acropolis",
+   "ojo": "cataclysm:storm_eye",
+   "biomas": [
+    "Warm Ocean"
+   ],
+   "altura": "Empieza bajo el mar (Y 35) y llega a Y 291. Scylla está a Y 241.",
+   "tamano": "209 x 103 x 257 bloques",
+   "separacion": "Como mucho una por zona de 1.280 x 1.280 bloques",
+   "reconocer": "Una torre de pisos de Azure Seastone con cascadas que sale del mar y se ensancha mucho en el cielo.",
+   "lleva": [
+    {
+     "o": "cataclysm:storm_eye",
+     "por": "te lleva a la Acropolis"
+    },
+    {
+     "o": "minecraft:elytra",
+     "por": "subir directo a la cima, con cohetes u otra forma de volar"
+    },
+    {
+     "o": "minecraft:firework_rocket",
+     "por": "impulso para la elytra"
+    },
+    {
+     "o": "minecraft:water_bucket",
+     "por": "no morir si te caes"
+    },
+    {
+     "o": "minecraft:cobblestone",
+     "por": "tapar huecos o hacer una columna si no vuelas"
+    }
+   ],
+   "pasos": [
+    {
+     "t": "Encuentra la Acropolis",
+     "d": "Lanza el Eye of Storm y síguelo hasta un Warm Ocean. No busques solo en el cielo: la base sale del mar.",
+     "o": "cataclysm:storm_eye"
+    },
+    {
+     "t": "Sube volando",
+     "d": "Es lo más rápido: sube por fuera hasta pasar de Y 245, unos 180 bloques sobre el mar.",
+     "o": "minecraft:elytra"
+    },
+    {
+     "t": "Sin volar: cascadas",
+     "d": "Nada hacia arriba por las cascadas. La primera va del mar hasta Y 126. Luego anda por cada piso hasta la siguiente: pisos a Y 127, 142, 157, 183 y 214, y la última te deja arriba, a Y 240.",
+     "o": "minecraft:water_bucket"
+    },
+    {
+     "t": "Busca la plaza redonda",
+     "d": "Scylla está justo en el centro de una plaza redonda, a Y 241, entre los edificios de arriba. No tiene techo: puedes aterrizar al lado."
+    },
+    {
+     "t": "Despiértala",
+     "d": "Haz clic derecho en Scylla para empezar. No gasta nada.",
+     "o": "cataclysm:scylla_spawn_egg"
+    },
+    {
+     "t": "Para repetir",
+     "d": "Al morir deja un Boss Respawner. Haz clic derecho en él con otro Eye of Storm.",
+     "o": "cataclysm:boss_respawner"
+    }
+   ],
+   "atajo": "Vuela por fuera hasta Y 245 y aterriza en el centro de la plaza redonda: está al aire libre y te saltas todos los pisos.",
+   "ojo_con": [
+    "Hay unos 110 mobs por los pisos: Urchinkin, Drowned Host, Cindaria, Hippocamtus y 3 Clawdian.",
+    "El suelo de la plaza lleva Dungeon Block por dentro: no se rompe, así que no puedes entrar picando desde abajo.",
+    "Es muy fácil caerse: entre pisos hay huecos de decenas de bloques."
+   ],
+   "minijefes": [
+    "clawdian"
+   ]
+  },
+  {
+   "id": "ignis",
+   "lugar": "Burning Arena",
+   "estructura": "cataclysm:burning_arena",
+   "brujula": "Burning Arena",
+   "ojo": "cataclysm:flame_eye",
+   "biomas": [
+    "Nether Wastes"
+   ],
+   "altura": "Siempre igual: planta baja a Y 32, Ignited Revenant a Y 54, arena a Y 65 y Altar of Fire a Y 66",
+   "tamano": "85 x 85 x 82 (de Y 22 a Y 103)",
+   "separacion": "Como mucho una por zona de 1.280 x 1.280 bloques",
+   "reconocer": "Un coliseo redondo enorme de Nether Bricks y Polished Basalt, con la arena abierta por arriba y cuatro torres en los lados.",
+   "lleva": [
+    {
+     "o": "cataclysm:flame_eye",
+     "por": "te guía hasta la arena"
+    },
+    {
+     "o": "minecraft:potion",
+     "por": "resistencia al fuego: hay lava por dentro"
+    },
+    {
+     "o": "minecraft:diamond_pickaxe",
+     "por": "abrirte paso por la Netherrack"
+    },
+    {
+     "o": "cataclysm:burning_ashes",
+     "por": "si ya tienes, vas directo al altar"
+    }
+   ],
+   "pasos": [
+    {
+     "t": "Sigue el ojo",
+     "d": "Lanza el Eye of Flame en el Nether y síguelo. Solo sale en Nether Wastes.",
+     "o": "cataclysm:flame_eye"
+    },
+    {
+     "t": "Entra por arriba",
+     "d": "Ponte a Y 70-95 y baja dentro del coliseo. Caes en la arena, a Y 65. Es el tercer piso.",
+     "o": "minecraft:nether_bricks"
+    },
+    {
+     "t": "Baja al segundo piso",
+     "d": "En dos lados opuestos de la arena hay escaleras que bajan a Y 54. Son 11 bloques de bajada.",
+     "o": "minecraft:nether_brick_stairs"
+    },
+    {
+     "t": "Mata a un Ignited Revenant",
+     "d": "Hay dos, uno en cada punta del segundo piso, al pie de esas escaleras. Cada uno suelta 1 Burning Ashes.",
+     "o": "cataclysm:burning_ashes"
+    },
+    {
+     "t": "Vuelve a la arena",
+     "d": "Sube por la misma escalera hasta Y 65. El Altar of Fire está justo en el centro, a Y 66.",
+     "o": "cataclysm:altar_of_fire"
+    },
+    {
+     "t": "Invoca a Ignis",
+     "d": "Haz clic derecho en el altar con las Burning Ashes, sin agacharte. Ignis sale a los 6 s, justo encima. Apártate.",
+     "o": "cataclysm:burning_ashes"
+    }
+   ],
+   "atajo": "Vuela y entra por arriba: caes al lado del Altar of Fire. Si ya llevas Burning Ashes, no hace falta pisar los otros pisos. Si entras por abajo, sube por las escaleras de caracol de la torre central, de Y 32 a Y 54.",
+   "ojo_con": [
+    "En la torre central cae una columna de lava, con las escaleras alrededor. En el segundo piso ese hueco está en el centro.",
+    "El suelo de la planta baja tiene canales de lava.",
+    "Los dos Ignited Revenant están en el segundo piso, cerca de las escaleras.",
+    "El Altar of Fire quema si te subes encima."
+   ],
+   "minijefes": [
+    "ignited-revenant"
+   ]
+  },
+  {
+   "id": "netherite-monstrosity",
+   "lugar": "Soul Black Smith",
+   "estructura": "cataclysm:soul_black_smith",
+   "brujula": "Soul Black Smith",
+   "ojo": "cataclysm:monstrous_eye",
+   "biomas": [
+    "Nether Wastes",
+    "Crimson Forest",
+    "Warped Forest",
+    "Soul Sand Valley"
+   ],
+   "altura": "Siempre igual: patio a Y 37 y jefe dormido a Y 45",
+   "tamano": "55 x 86 x 83 (de Y 22 a Y 104)",
+   "separacion": "Como mucho una por zona de 960 x 960 bloques",
+   "reconocer": "Una fragua enorme de Polished Blackstone Bricks con un patio de columnas sin techo delante y, detrás, una torre llena de lava con Soul Campfire arriba, a Y 94.",
+   "lleva": [
+    {
+     "o": "cataclysm:monstrous_eye",
+     "por": "te guía hasta la fragua"
+    },
+    {
+     "o": "minecraft:potion",
+     "por": "resistencia al fuego: hay lava delante del jefe"
+    },
+    {
+     "o": "minecraft:diamond_pickaxe",
+     "por": "abrirte paso por la Netherrack"
+    },
+    {
+     "o": "minecraft:cobblestone",
+     "por": "tapar el canal de lava"
+    }
+   ],
+   "pasos": [
+    {
+     "t": "Sigue el ojo",
+     "d": "Lanza el Eye of Monstrous en el Nether y síguelo. Vale cualquier bioma menos Basalt Deltas.",
+     "o": "cataclysm:monstrous_eye"
+    },
+    {
+     "t": "Baja al patio",
+     "d": "El patio no tiene techo propio. Entra por arriba, a Y 60-75, y baja hasta el suelo, a Y 37.",
+     "o": "minecraft:polished_blackstone_bricks"
+    },
+    {
+     "t": "Busca la fragua",
+     "d": "En un extremo del patio está el edificio grande, con dos cascadas de lava en la fachada. El jefe está arriba, entre las dos.",
+     "o": "minecraft:lava_bucket"
+    },
+    {
+     "t": "Sube por un lateral",
+     "d": "A cada lado de la fachada hay una escalera de Y 37 a Y 46. Arriba, ve hacia el centro.",
+     "o": "minecraft:polished_blackstone_stairs"
+    },
+    {
+     "t": "Cruza la lava",
+     "d": "Delante del jefe hay un canal de lava de 1 bloque y luego una fila de Soul Fire. Salta o tápalo.",
+     "o": "minecraft:cobblestone"
+    },
+    {
+     "t": "Despiértala",
+     "d": "Duerme en un hueco al fondo, a Y 45. No hay que invocarla: despierta si te ve a menos de 16 bloques o si le pegas.",
+     "o": "cataclysm:netherite_monstrosity_spawn_egg"
+    }
+   ],
+   "atajo": "Desde el patio, vuela (o sube 8 bloques) entre las dos cascadas de lava de la fachada: sales justo delante del jefe, sin usar las escaleras.",
+   "ojo_con": [
+    "Prepárate antes de subir: en la entrada de su sala ya estás a menos de 16 bloques.",
+    "Las dos cascadas de lava de la fachada caen hasta el patio.",
+    "Canal de lava y Soul Fire justo delante del jefe.",
+    "Debajo de ella hay otra sala, a Y 37, con un Netherite Ministrosity. Ese no es el jefe."
+   ],
+   "minijefes": []
+  },
+  {
+   "id": "ender-guardian",
+   "lugar": "Ruined Citadel",
+   "estructura": "cataclysm:ruined_citadel",
+   "brujula": "Ruined Citadel",
+   "ojo": "cataclysm:void_eye",
+   "biomas": [
+    "End Highlands",
+    "End Midlands"
+   ],
+   "altura": "Suelo del edificio en Y 53. Altar of Void en Y 38, justo debajo.",
+   "tamano": "67 x 67 x 43 bloques, con el laberinto y la arena",
+   "separacion": "Como mucho una por zona de 800 x 800 bloques",
+   "reconocer": "Un edificio cuadrado y ancho de End Stone Bricks y Purpur, en ruinas, con pilares en los bordes; no es una torre alta como la End City.",
+   "lleva": [
+    {
+     "o": "cataclysm:void_eye",
+     "por": "te señala la Ruined Citadel; úsalo ya en el End"
+    },
+    {
+     "o": "minecraft:ender_pearl",
+     "por": "para cruzar el End Gateway y saltar entre islas"
+    },
+    {
+     "o": "minecraft:elytra",
+     "por": "para volar entre islas, si ya la tienes"
+    },
+    {
+     "o": "minecraft:diamond_pickaxe",
+     "por": "para cavar hasta la arena; el techo tiene Obsidian Bricks"
+    },
+    {
+     "o": "minecraft:end_stone",
+     "por": "bloques para hacer puentes sobre el vacío"
+    },
+    {
+     "o": "minecraft:milk_bucket",
+     "por": "quita el Levitation de los Shulkers"
+    }
+   ],
+   "pasos": [
+    {
+     "t": "Sal a las islas exteriores",
+     "d": "Mata al Ender Dragon para que salga el End Gateway. Tira una Ender Pearl dentro y apareces en las islas de fuera.",
+     "o": "minecraft:ender_pearl"
+    },
+    {
+     "t": "Sigue el Eye of Void",
+     "d": "Úsalo en el End y ve hacia donde vuele. Está en End Highlands o End Midlands, y nunca pegada a una End City.",
+     "o": "cataclysm:void_eye"
+    },
+    {
+     "t": "Ve al centro",
+     "d": "El edificio es cuadrado, de 67 bloques de lado. El Altar of Void está justo debajo del centro, 15 bloques más abajo que el suelo.",
+     "o": "minecraft:purpur_block"
+    },
+    {
+     "t": "Cava hacia abajo",
+     "d": "Pasas el suelo, un piso de laberinto de 5 bloques de alto y otro suelo. Después hay una caída de unos 6 bloques hasta la arena.",
+     "o": "minecraft:diamond_pickaxe"
+    },
+    {
+     "t": "Si no quieres cavar",
+     "d": "En el suelo del edificio hay una Iron Trapdoor con una Lever al lado: ábrela y caes unos 8 bloques al laberinto. Allí busca 4 Iron Trapdoor juntas y cerradas, sin palanca. Pícalas: por ese hueco se cae a un lado de la arena.",
+     "o": "minecraft:iron_trapdoor"
+    },
+    {
+     "t": "Despierta al jefe",
+     "d": "La arena es redonda, de unos 40 bloques de ancho. Acércate a menos de 6 bloques del Altar of Void, en el centro, y aparece el Ender Guardian. No hace falta ningún objeto.",
+     "o": "cataclysm:altar_of_void"
+    }
+   ],
+   "atajo": "Ponte cerca del centro del edificio y cava recto hacia abajo: son unos 15 bloques. Todo se puede picar menos el Altar of Void. Hazlo a un lado del centro para no caer junto al altar antes de estar listo.",
+   "ojo_con": [
+    "Hay 3 Ender Golem dormidos: uno en el edificio de arriba y dos en el laberinto, uno de ellos casi encima del altar. Si cavas por el centro, caes en su sala.",
+    "Bloques trampa en el suelo: unos explotan, otros sacan runas y otros te teletransportan a unos pocos bloques.",
+    "Shulkers en el edificio y junto a los cofres. También salen Endermaptera.",
+    "El jefe aparece solo por acercarte: entra ya curado y equipado."
+   ],
+   "minijefes": [
+    "ender-golem"
+   ]
+  }
+ ]
+}

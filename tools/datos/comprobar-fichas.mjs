@@ -1,4 +1,4 @@
-// Comprueba que lo que citan src/lib/bosses.json, src/lib/conceptos.json y tools/datos/origenes.json existe en
+// Comprueba que lo que citan src/lib/bosses.json, src/lib/arenas.json, src/lib/conceptos.json y tools/datos/origenes.json existe en
 // datos/atm10.db (solo lectura). Pasarlo al actualizar ATM10: node tools/datos/comprobar-fichas.mjs
 import fs from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
@@ -30,6 +30,15 @@ for (const j of jefes) {
   if (j.vida == null && !j.vidaTexto && !j.fases?.length) E('b/' + j.id, 'sin vida ni explicación');
   for (const o of [...(j.necesita ?? []), ...j.suelta.map((s) => s.o)]) objeto(o, 'b/' + j.id);
 }
+const { arenas, metodos } = lee('../../src/lib/arenas.json'), porId = new Map(jefes.map((j) => [j.id, j]));
+for (const a of arenas) {
+  const d = 'arena ' + a.id;
+  if (!porId.has(a.id)) E(d, 'no hay ningún jefe con ese id');
+  for (const k of ['lugar', 'brujula', 'altura', 'tamano', 'separacion', 'reconocer', 'biomas', 'lleva', 'pasos', 'ojo_con']) if (!a[k]?.length) E(d, `falta «${k}»`);
+  for (const o of [a.ojo, ...a.lleva.map((x) => x.o), ...a.pasos.map((x) => x.o).filter(Boolean)]) objeto(o, d);
+  for (const m of a.minijefes) if (!porId.has(m)) E(d, `no existe el minijefe ${m}`);
+}
+for (const m of metodos) objeto(m.icono, m.nombre);
 for (const c of conceptos) { ficha(c, 'c/' + c.id, ['nombre', 'que', 'como']); for (const o of c.objetos) objeto(o, 'c/' + c.id); }
 function clave(k, d) {
   if (k.startsWith('o/')) objeto(k.slice(2), d);

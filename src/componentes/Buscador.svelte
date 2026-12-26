@@ -5,6 +5,7 @@
   import { buscarGlifos, buscarHechizos, TIPOS } from '../lib/ars/ars.svelte';
   import { cargarEquipo, equipoDatos } from '../lib/equipo/equipo.svelte';
   import { CONCEPTOS, danoDe, JEFES, vidaDe } from '../lib/fichas.svelte';
+  import { arenaDe, BRUJULA } from '../lib/arenas';
   import { ir, nav, nombreMod, type Ruta } from '../lib/estado.svelte';
   import { modal } from '../lib/acciones';
   import { suena } from '../lib/sonido';
@@ -47,8 +48,9 @@
   const arm = $derived<Fila[]>(!r ? [] : pideEquipo ? [{ clave: 'equipo', nombre: 'Armaduras y equipo', sub: 'Todas las del modpack, y monta la tuya', icono: 'i/minecraft:armor_stand', ruta: { p: 'equipo' } }]
     : (equipoDatos()?.conjuntos ?? []).filter((c) => casa({ nombre: c.nombre, alias: [] })).slice(0, 6).map((c) => ({ clave: 'a' + c.id, nombre: c.nombre, sub: 'Armadura de ' + nombreMod(c.mod), icono: 'i/' + (c.piezas.find((z) => z.h === 'chestplate') ?? c.piezas[0]).id, ruta: { p: 'equipo', vista: 'todas', id: c.id } })));
   const pideJefes = $derived(/^(boss(es)?|jefes?)$/i.test(q.trim()));
+  const pideArenas = $derived(/^(arenas?|cata(clysm)?|l_ender.*)$/i.test(q.trim()));
   const jef = $derived<Fila[]>(!r ? [] : pideJefes ? [{ clave: 'bosses', nombre: 'Bosses', sub: 'Todos, con su vida, su daño y sus ataques', icono: 'i/minecraft:wither_skeleton_skull', ruta: { p: 'bosses' } }]
-    : JEFES.filter(casa).slice(0, 6).map((j) => ({ clave: 'b' + j.id, nombre: j.nombre, sub: [vidaDe(j) && 'Vida: ' + vidaDe(j), danoDe(j) && 'Daño: ' + danoDe(j)].filter(Boolean).join(' · '), icono: 'i/' + j.icono, ruta: { p: 'bosses', id: j.id } })));
+    : [...(pideArenas ? [{ clave: 'arenas', nombre: 'Arenas de Cataclysm', sub: 'Cómo llegar a las 8, paso a paso', icono: 'i/' + BRUJULA, ruta: { p: 'bosses', id: 'arenas' } as Ruta }] : []), ...JEFES.filter((j) => casa(j) || (arenaDe(j.id) && casa({ nombre: arenaDe(j.id)!.lugar, alias: [] }))).slice(0, 6).map((j) => ({ clave: 'b' + j.id, nombre: j.nombre, sub: [vidaDe(j) && 'Vida: ' + vidaDe(j), danoDe(j) && 'Daño: ' + danoDe(j)].filter(Boolean).join(' · '), icono: 'i/' + j.icono, ruta: { p: 'bosses', id: j.id } as Ruta }))]);
   const con = $derived<Fila[]>(!r ? [] : CONCEPTOS.filter(casa).slice(0, 6).map((c) => ({ clave: 'c' + c.id, nombre: c.nombre, sub: c.que, icono: 'i/' + c.icono, ficha: 'c/' + c.id })));
   const grupos = $derived.by(() => {
     const b = plano(q.trim()), directos = tut.filter((t) => plano(t.nombre).includes(b)), citan = tut.filter((t) => !directos.includes(t));

@@ -3,6 +3,8 @@
   import { danoDe, JEFES, MUNDO, NOTAS_JEFES, tipoJefe, vidaDe, type Jefe } from '../lib/fichas.svelte';
   import { fondo } from '../lib/fondos';
   import { suena } from '../lib/sonido';
+  import { BRUJULA } from '../lib/arenas';
+  import Arenas from '../componentes/Arenas.svelte';
   import FichaJefe from '../componentes/FichaJefe.svelte';
   import Icono from '../componentes/Icono.svelte';
   import Texto from '../componentes/Texto.svelte';
@@ -51,6 +53,11 @@
       </div>
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div class="lista" data-sitio onkeydown={flechas}>
+        {#if !q.trim() && (!mod || mod === 'cataclysm')}
+          <button class="jefe" id="boss-arenas" class:on={id === 'arenas'} aria-current={id === 'arenas' ? 'true' : undefined} onclick={() => elige('arenas')}>
+            <Icono clave={'i/' + BRUJULA} tam={32} /><span><b class="guia">Arenas de Cataclysm</b><i>Cómo llegar a las 8, paso a paso</i></span>
+          </button>
+        {/if}
         {#each lista as x, i (x.id)}
           {#if orden === 'facil' && x.mod !== lista[i - 1]?.mod}<h2>{nombreMod(x.mod)}</h2>{/if}
           <button class="jefe" id="boss-{x.id}" class:on={x.id === id} aria-current={x.id === id ? 'true' : undefined} onclick={() => elige(x.id)}>
@@ -68,6 +75,7 @@
             <FichaJefe {j} />
           </article>
         {/key}
+      {:else if id === 'arenas'}<Arenas />
       {:else}
         <article class="panel"><h1>Elige un boss</h1><p>A la izquierda están todos, con su vida y el daño de su golpe normal. En los tutoriales y las misiones, sus nombres salen en rojo: pasa el ratón para ver las cifras o pulsa para abrir la ficha.</p></article>
       {/if}
@@ -101,6 +109,7 @@
   .jefe b, .jefe i { font-weight: 400; font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .jefe i { color: #a8a8a8; }
   .v { color: #ff8a8a; }
+  .jefe .guia { color: var(--amarillo); }
   .hoja { flex: 1; min-width: 0; overflow: auto; padding: 16px 20px calc(var(--hud) + 24px); }
   .hoja > * { max-width: 920px; padding-bottom: 10px; }
   header { display: flex; gap: 16px; align-items: center; padding: 4px 0; }

@@ -4,12 +4,15 @@
   import { danoDe, tipoJefe, vidaDe, type Jefe } from '../lib/fichas.svelte';
   import { ayuda, num } from '../lib/acciones';
   import { suena } from '../lib/sonido';
+  import { arenaDe, viveEn } from '../lib/arenas';
   import Icono from './Icono.svelte';
+  import Llegar from './Llegar.svelte';
   import Ranura from './Ranura.svelte';
   import Texto from './Texto.svelte';
 
   let { j, corta = false }: { j: Jefe; corta?: boolean } = $props();
   const pic = (x: string) => `url(http://icono.localhost/mc/gui/hud/${x}.png)`;
+  const arena = $derived(arenaDe(j.id));
   const tutorial = $derived(tutorialDe(j.tutorial ?? ''));
   // Cuántos golpes sin armadura aguanta el jugador, con su vida de verdad si está jugando
   const vida = $derived((enPartida() && juego.partida?.vidaMax) || 20);
@@ -34,6 +37,11 @@
   {#if j.inmune?.length}<div><dt>Le da igual</dt><dd><Texto t={j.inmune.join(' · ')} /></dd></div>{/if}
   {#if j.debil?.length}<div><dt>Punto débil</dt><dd class="bien"><Texto t={j.debil.join(' · ')} /></dd></div>{/if}
 </dl>
+
+{#if arena && !corta}<Llegar a={arena} />{/if}
+{#if !corta}{#each viveEn(j.id) as a (a.id)}
+  <button class="boton" onclick={() => { suena('pagina'); ir({ p: 'bosses', id: a.id }); }}><Icono clave={'i/' + a.ojo} tam={24} />Cómo llegar a {a.lugar}</button>
+{/each}{/if}
 
 {#if j.ataques.length}
   <h3>Ataques</h3>
